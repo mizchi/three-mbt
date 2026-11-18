@@ -7,7 +7,7 @@ pub type MeshStandardMaterial
 ///|
 #module("@mizchi/three-mbt/constructors")
 extern "js" fn MeshStandardMaterial::ffi_create_MeshStandardMaterial(
-  color : Int,
+  color : Int32,
   roughness : Double,
   metalness : Double,
   flat_shading : Bool,
@@ -15,10 +15,10 @@ extern "js" fn MeshStandardMaterial::ffi_create_MeshStandardMaterial(
 
 ///|
 pub fn MeshStandardMaterial::MeshStandardMaterial(
-  color : Int,
-  roughness? : Double = 1,
-  metalness? : Double = 0,
-  flat_shading? : Bool = false,
+  color : Int32,
+  roughness~ : Double = 1,
+  metalness~ : Double = 0,
+  flat_shading~ : Bool = false,
 ) -> MeshStandardMaterial {
   MeshStandardMaterial::ffi_create_MeshStandardMaterial(
     color, roughness, metalness, flat_shading,
@@ -533,7 +533,9 @@ pub extern "js" fn MeshStandardMaterial::set_fog(
   #| (self, value) => { self.fog = value; }
 
 ///|
-pub extern "js" fn MeshStandardMaterial::id(self : MeshStandardMaterial) -> Int =
+pub extern "js" fn MeshStandardMaterial::id(
+  self : MeshStandardMaterial,
+) -> Int32 =
   #| (self) => self.id
 
 ///|

@@ -8,7 +8,7 @@ pub type TetrahedronGeometry
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn TetrahedronGeometry::TetrahedronGeometry(
   radius : Double,
-  detail : Int,
+  detail : Int32,
 ) -> TetrahedronGeometry = "tetrahedronGeometry"
 
 ///|
@@ -17,7 +17,7 @@ pub fn TetrahedronGeometry::as_buffer_geometry(
 ) -> BufferGeometry = "%identity"
 
 ///|
-pub extern "js" fn TetrahedronGeometry::id(self : TetrahedronGeometry) -> Int =
+pub extern "js" fn TetrahedronGeometry::id(self : TetrahedronGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -66,7 +66,7 @@ pub extern "js" fn TetrahedronGeometry::has_attribute(
 ///|
 pub extern "js" fn TetrahedronGeometry::set_indices(
   self : TetrahedronGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

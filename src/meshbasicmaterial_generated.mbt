@@ -7,7 +7,7 @@ pub type MeshBasicMaterial
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn MeshBasicMaterial::MeshBasicMaterial(
-  color : Int,
+  color : Int32,
 ) -> MeshBasicMaterial = "meshBasicMaterial"
 
 ///|
@@ -282,7 +282,7 @@ pub extern "js" fn MeshBasicMaterial::set_fog(
   #| (self, value) => { self.fog = value; }
 
 ///|
-pub extern "js" fn MeshBasicMaterial::id(self : MeshBasicMaterial) -> Int =
+pub extern "js" fn MeshBasicMaterial::id(self : MeshBasicMaterial) -> Int32 =
   #| (self) => self.id
 
 ///|

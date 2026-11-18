@@ -6,9 +6,9 @@ import {
 }
 
 // Values
-pub fn render_environment(String) -> @js_async.Promise[FixedArray[Int]]
+pub fn render_environment(String) -> @js_async.Promise[FixedArray[Int32]]
 
-pub fn render_transmission(String) -> @js_async.Promise[FixedArray[Int]]
+pub fn render_transmission(String) -> @js_async.Promise[FixedArray[Int32]]
 
 // Errors
 

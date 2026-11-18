@@ -7,9 +7,9 @@ pub type NURBSVolume
 ///|
 #module("@mizchi/three-mbt/parametric")
 extern "js" fn NURBSVolume::ffi_create_NURBSVolume(
-  degree_u : Int,
-  degree_v : Int,
-  degree_w : Int,
+  degree_u : Int32,
+  degree_v : Int32,
+  degree_w : Int32,
   knots_u : FixedArray[Double],
   knots_v : FixedArray[Double],
   knots_w : FixedArray[Double],
@@ -18,9 +18,9 @@ extern "js" fn NURBSVolume::ffi_create_NURBSVolume(
 
 ///|
 pub fn NURBSVolume::NURBSVolume(
-  degree_u : Int,
-  degree_v : Int,
-  degree_w : Int,
+  degree_u : Int32,
+  degree_v : Int32,
+  degree_w : Int32,
   knots_u : FixedArray[Double],
   knots_v : FixedArray[Double],
   knots_w : FixedArray[Double],
@@ -60,7 +60,7 @@ pub fn NURBSVolume::get_point(
 }
 
 ///|
-pub extern "js" fn NURBSVolume::degree_u(self : NURBSVolume) -> Int =
+pub extern "js" fn NURBSVolume::degree_u(self : NURBSVolume) -> Int32 =
   #| (self) => self.degree1
 
 ///|
@@ -70,7 +70,7 @@ pub extern "js" fn NURBSVolume::knots_u(
   #| (self) => self.knots1.slice()
 
 ///|
-pub extern "js" fn NURBSVolume::degree_v(self : NURBSVolume) -> Int =
+pub extern "js" fn NURBSVolume::degree_v(self : NURBSVolume) -> Int32 =
   #| (self) => self.degree2
 
 ///|
@@ -80,7 +80,7 @@ pub extern "js" fn NURBSVolume::knots_v(
   #| (self) => self.knots2.slice()
 
 ///|
-pub extern "js" fn NURBSVolume::degree_w(self : NURBSVolume) -> Int =
+pub extern "js" fn NURBSVolume::degree_w(self : NURBSVolume) -> Int32 =
   #| (self) => self.degree3
 
 ///|
@@ -98,9 +98,9 @@ pub extern "js" fn NURBSVolume::control_points(
 ///|
 extern "js" fn NURBSVolume::ffi_set_control_point(
   self : NURBSVolume,
-  u : Int,
-  v : Int,
-  w : Int,
+  u : Int32,
+  v : Int32,
+  w : Int32,
   point : Vector4,
 ) -> JsResult[Unit] =
   #| (self, u, v, w, point) => { try { return { ok: true, value: (() => { const target=self.controlPoints[u]?.[v]?.[w];if(!target||![point.x,point.y,point.z,point.w].every(Number.isFinite)||point.w<=0)throw new RangeError("Invalid control point or index");target.copy(point); })() }; } catch (error) { return { ok: false, error: String(error) }; } }
@@ -108,9 +108,9 @@ extern "js" fn NURBSVolume::ffi_set_control_point(
 ///|
 pub fn NURBSVolume::set_control_point(
   self : NURBSVolume,
-  u : Int,
-  v : Int,
-  w : Int,
+  u : Int32,
+  v : Int32,
+  w : Int32,
   point : Vector4,
 ) -> Unit raise ModelingError {
   match self.ffi_set_control_point(u, v, w, point).into_result() {

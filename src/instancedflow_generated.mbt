@@ -7,8 +7,8 @@ pub type InstancedFlow
 ///|
 #module("@mizchi/three-mbt/modeling-edit")
 pub extern "js" fn InstancedFlow::InstancedFlow(
-  count : Int,
-  curve_count : Int,
+  count : Int32,
+  curve_count : Int32,
   geometry : BufferGeometry,
   material : Material,
 ) -> InstancedFlow = "instancedFlow"
@@ -23,16 +23,16 @@ pub extern "js" fn InstancedFlow::object(self : InstancedFlow) -> InstancedMesh 
 ///|
 extern "js" fn InstancedFlow::ffi_set_curve(
   self : InstancedFlow,
-  index : Int,
-  curve_index : Int,
+  index : Int32,
+  curve_index : Int32,
 ) -> JsResult[Unit] =
   #| (self, index, curve_index) => { try { return { ok: true, value: (() => { if (index < 0 || index >= self.object3D.count || curve_index < 0 || curve_index >= self.curveArray.length || !self.curveArray[curve_index]) throw new RangeError("Instance index or initialized curve required"); self.setCurve(index, curve_index); })() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
 ///|
 pub fn InstancedFlow::set_curve(
   self : InstancedFlow,
-  index : Int,
-  curve_index : Int,
+  index : Int32,
+  curve_index : Int32,
 ) -> Unit raise ModelingError {
   match self.ffi_set_curve(index, curve_index).into_result() {
     Ok(value) => value
@@ -43,7 +43,7 @@ pub fn InstancedFlow::set_curve(
 ///|
 extern "js" fn InstancedFlow::ffi_move_individual_along_curve(
   self : InstancedFlow,
-  index : Int,
+  index : Int32,
   amount : Double,
 ) -> JsResult[Unit] =
   #| (self, index, amount) => { try { return { ok: true, value: (() => { if (index < 0 || index >= self.object3D.count || !self.curveArray[self.whichCurve[index]]) throw new RangeError("Instance index or initialized curve required"); self.moveIndividualAlongCurve(index, amount); })() }; } catch (error) { return { ok: false, error: String(error) }; } }
@@ -51,7 +51,7 @@ extern "js" fn InstancedFlow::ffi_move_individual_along_curve(
 ///|
 pub fn InstancedFlow::move_individual_along_curve(
   self : InstancedFlow,
-  index : Int,
+  index : Int32,
   amount : Double,
 ) -> Unit raise ModelingError {
   match self.ffi_move_individual_along_curve(index, amount).into_result() {

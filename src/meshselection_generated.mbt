@@ -166,7 +166,7 @@ pub fn MeshSelection::transformed_geometry(
 extern "js" fn MeshSelection::ffi_extruded_geometry(
   self : MeshSelection,
   offset : Vector3,
-  side_material : Int,
+  side_material : Int32,
 ) -> JsResult[BufferGeometry] =
   #| (self, offset, side_material) => { try { return { ok: true, value: (() => self.extrudedGeometry(offset, side_material))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
@@ -174,7 +174,7 @@ extern "js" fn MeshSelection::ffi_extruded_geometry(
 pub fn MeshSelection::extruded_geometry(
   self : MeshSelection,
   offset : Vector3,
-  side_material : Int,
+  side_material : Int32,
 ) -> BufferGeometry raise ModelingError {
   match self.ffi_extruded_geometry(offset, side_material).into_result() {
     Ok(value) => value
@@ -204,7 +204,7 @@ pub fn MeshSelection::split_edges_geometry(
 extern "js" fn MeshSelection::ffi_beveled_geometry(
   self : MeshSelection,
   width : Double,
-  bevel_material : Int,
+  bevel_material : Int32,
 ) -> JsResult[BufferGeometry] =
   #| (self, width, bevel_material) => { try { return { ok: true, value: (() => self.beveledGeometry(width, bevel_material))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
@@ -212,7 +212,7 @@ extern "js" fn MeshSelection::ffi_beveled_geometry(
 pub fn MeshSelection::beveled_geometry(
   self : MeshSelection,
   width : Double,
-  bevel_material : Int,
+  bevel_material : Int32,
 ) -> BufferGeometry raise ModelingError {
   match self.ffi_beveled_geometry(width, bevel_material).into_result() {
     Ok(value) => value

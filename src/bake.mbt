@@ -39,13 +39,13 @@ pub fn bake_flow_geometry(flow : Flow) -> BufferGeometry raise ModelingError {
 #module("@mizchi/three-mbt/bake")
 extern "js" fn bake_flow_instance_ffi(
   flow : InstancedFlow,
-  index : Int,
+  index : Int32,
 ) -> JsResult[BufferGeometry] = "bakeFlowInstanceGeometry"
 
 ///|
 pub fn bake_flow_instance_geometry(
   flow : InstancedFlow,
-  index : Int,
+  index : Int32,
 ) -> BufferGeometry raise ModelingError {
   match bake_flow_instance_ffi(flow, index).into_result() {
     Ok(value) => value

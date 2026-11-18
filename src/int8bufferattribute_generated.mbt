@@ -7,8 +7,8 @@ pub type Int8BufferAttribute
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn Int8BufferAttribute::Int8BufferAttribute(
-  values : FixedArray[Int],
-  item_size : Int,
+  values : FixedArray[Int32],
+  item_size : Int32,
   normalized : Bool,
 ) -> Int8BufferAttribute = "typedInt8BufferAttribute"
 

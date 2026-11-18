@@ -7,7 +7,7 @@ pub type PointLight
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn PointLight::PointLight(
-  color : Int,
+  color : Int32,
   intensity : Double,
   distance : Double,
   decay : Double,
@@ -87,7 +87,7 @@ pub extern "js" fn PointLight::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn PointLight::id(self : PointLight) -> Int =
+pub extern "js" fn PointLight::id(self : PointLight) -> Int32 =
   #| (self) => self.id
 
 ///|

@@ -8,7 +8,7 @@ pub type GridHelper
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn GridHelper::GridHelper(
   size : Double,
-  divisions : Int,
+  divisions : Int32,
 ) -> GridHelper = "gridHelper"
 
 ///|
@@ -41,7 +41,7 @@ pub extern "js" fn GridHelper::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn GridHelper::id(self : GridHelper) -> Int =
+pub extern "js" fn GridHelper::id(self : GridHelper) -> Int32 =
   #| (self) => self.id
 
 ///|

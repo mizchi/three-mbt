@@ -39,7 +39,7 @@ extern "js" fn SplineCurve::ffi_get_point(
 pub fn SplineCurve::get_point(
   self : SplineCurve,
   t : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_point(t, target)
 }
@@ -57,7 +57,7 @@ extern "js" fn SplineCurve::ffi_get_point_at(
 pub fn SplineCurve::get_point_at(
   self : SplineCurve,
   u : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_point_at(u, target)
 }
@@ -75,7 +75,7 @@ extern "js" fn SplineCurve::ffi_get_tangent(
 pub fn SplineCurve::get_tangent(
   self : SplineCurve,
   t : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_tangent(t, target)
 }
@@ -93,7 +93,7 @@ extern "js" fn SplineCurve::ffi_get_tangent_at(
 pub fn SplineCurve::get_tangent_at(
   self : SplineCurve,
   u : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_tangent_at(u, target)
 }
@@ -101,14 +101,14 @@ pub fn SplineCurve::get_tangent_at(
 ///|
 pub extern "js" fn SplineCurve::get_points(
   self : SplineCurve,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector2] =
   #| (self, divisions) => self.getPoints(divisions)
 
 ///|
 pub extern "js" fn SplineCurve::get_spaced_points(
   self : SplineCurve,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector2] =
   #| (self, divisions) => self.getSpacedPoints(divisions)
 

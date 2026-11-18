@@ -17,7 +17,7 @@ extern "js" fn Curve2::ffi_get_point(
 pub fn Curve2::get_point(
   self : Curve2,
   t : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_point(t, target)
 }
@@ -35,7 +35,7 @@ extern "js" fn Curve2::ffi_get_point_at(
 pub fn Curve2::get_point_at(
   self : Curve2,
   u : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_point_at(u, target)
 }
@@ -53,7 +53,7 @@ extern "js" fn Curve2::ffi_get_tangent(
 pub fn Curve2::get_tangent(
   self : Curve2,
   t : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_tangent(t, target)
 }
@@ -71,7 +71,7 @@ extern "js" fn Curve2::ffi_get_tangent_at(
 pub fn Curve2::get_tangent_at(
   self : Curve2,
   u : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_tangent_at(u, target)
 }
@@ -79,14 +79,14 @@ pub fn Curve2::get_tangent_at(
 ///|
 pub extern "js" fn Curve2::get_points(
   self : Curve2,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector2] =
   #| (self, divisions) => self.getPoints(divisions)
 
 ///|
 pub extern "js" fn Curve2::get_spaced_points(
   self : Curve2,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector2] =
   #| (self, divisions) => self.getSpacedPoints(divisions)
 
@@ -99,20 +99,20 @@ pub extern "js" fn Curve2::update_arc_lengths(self : Curve2) -> Unit =
   #| (self) => self.updateArcLengths()
 
 ///|
-pub extern "js" fn Curve2::arc_length_divisions(self : Curve2) -> Int =
+pub extern "js" fn Curve2::arc_length_divisions(self : Curve2) -> Int32 =
   #| (self) => self.arcLengthDivisions
 
 ///|
 pub extern "js" fn Curve2::set_arc_length_divisions(
   self : Curve2,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.arcLengthDivisions = value; }
 
 ///|
 pub extern "js" fn Curve2::get_lengths(
   self : Curve2,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Double] =
   #| (self, divisions) => self.getLengths(divisions).slice()
 

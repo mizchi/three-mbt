@@ -7,14 +7,14 @@ fn sample_scene(
 ) -> Bytes {
   renderer.set_render_target(Some(target))
   renderer.render(scene, camera)
-  let pixel = Bytes::new(4)
+  let pixel = Bytes::make(4, b'\x00')
   renderer.read_render_target_pixels(target, 8, 8, 1, 1, pixel)
   renderer.set_render_target(None)
   pixel
 }
 
 ///|
-pub fn sample_textures(base : String) -> @js_async.Promise[FixedArray[Int]] {
+pub fn sample_textures(base : String) -> @js_async.Promise[FixedArray[Int32]] {
   @js_async.Promise::from_async(async fn() {
     let renderer = @three.WebGLRenderer(antialias=false)
     defer {

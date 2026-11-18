@@ -37,7 +37,7 @@ pub extern "js" fn BufferGeometry::set_morph_attributes(
   #| (self, name, attributes) => { Object.defineProperty(self.morphAttributes, name, { value: attributes.slice(), writable: true, enumerable: true, configurable: true }); }
 
 ///|
-pub extern "js" fn BufferGeometry::id(self : BufferGeometry) -> Int =
+pub extern "js" fn BufferGeometry::id(self : BufferGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -104,7 +104,7 @@ pub extern "js" fn BufferGeometry::has_attribute(
 ///|
 pub extern "js" fn BufferGeometry::set_indices(
   self : BufferGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 
@@ -220,17 +220,17 @@ pub extern "js" fn BufferGeometry::to_non_indexed(
 ///|
 pub extern "js" fn BufferGeometry::set_draw_range(
   self : BufferGeometry,
-  start : Int,
-  count : Int,
+  start : Int32,
+  count : Int32,
 ) -> Unit =
   #| (self, start, count) => self.setDrawRange(start, count)
 
 ///|
 pub extern "js" fn BufferGeometry::add_group(
   self : BufferGeometry,
-  start : Int,
-  count : Int,
-  material_index : Int,
+  start : Int32,
+  count : Int32,
+  material_index : Int32,
 ) -> Unit =
   #| (self, start, count, material_index) => self.addGroup(start, count, material_index)
 
@@ -316,7 +316,7 @@ pub extern "js" fn BufferGeometry::copy(
 ///|
 pub extern "js" fn BufferGeometry::draw_range_start(
   self : BufferGeometry,
-) -> Int =
+) -> Int32 =
   #| (self) => self.drawRange.start
 
 ///|

@@ -18,7 +18,7 @@ pub extern "js" fn LoadingManager::set_on_load(
 ///|
 pub extern "js" fn LoadingManager::set_on_progress(
   self : LoadingManager,
-  callback : (String, Int, Int) -> Unit,
+  callback : (String, Int32, Int32) -> Unit,
 ) -> Unit =
   #| (self, callback) => { self.onProgress = callback; }
 
@@ -39,7 +39,7 @@ pub extern "js" fn LoadingManager::set_url_modifier(
 ///|
 pub extern "js" fn LoadingManager::set_on_start(
   self : LoadingManager,
-  callback : (String, Int, Int) -> Unit,
+  callback : (String, Int32, Int32) -> Unit,
 ) -> Unit =
   #| (self, callback) => { self.onStart = callback; }
 

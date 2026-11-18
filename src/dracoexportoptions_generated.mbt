@@ -11,26 +11,26 @@ pub extern "js" fn DRACOExportOptions::DRACOExportOptions() -> DRACOExportOption
 ///|
 pub extern "js" fn DRACOExportOptions::encode_speed(
   self : DRACOExportOptions,
-) -> Int =
+) -> Int32 =
   #| (self) => self.encodeSpeed
 
 ///|
 pub extern "js" fn DRACOExportOptions::set_encode_speed(
   self : DRACOExportOptions,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.encodeSpeed = value; }
 
 ///|
 pub extern "js" fn DRACOExportOptions::decode_speed(
   self : DRACOExportOptions,
-) -> Int =
+) -> Int32 =
   #| (self) => self.decodeSpeed
 
 ///|
 pub extern "js" fn DRACOExportOptions::set_decode_speed(
   self : DRACOExportOptions,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.decodeSpeed = value; }
 
@@ -89,10 +89,10 @@ pub extern "js" fn DRACOExportOptions::set_export_color(
 ///|
 pub extern "js" fn DRACOExportOptions::set_quantization(
   self : DRACOExportOptions,
-  position : Int,
-  normal : Int,
-  color : Int,
-  uv : Int,
-  generic : Int,
+  position : Int32,
+  normal : Int32,
+  color : Int32,
+  uv : Int32,
+  generic : Int32,
 ) -> Unit =
   #| (self, position, normal, color, uv, generic) => { self.quantization = [position,normal,color,uv,generic]; }

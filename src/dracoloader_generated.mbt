@@ -18,7 +18,7 @@ pub extern "js" fn DRACOLoader::set_decoder_path(
 ///|
 pub extern "js" fn DRACOLoader::set_worker_limit(
   self : DRACOLoader,
-  limit : Int,
+  limit : Int32,
 ) -> DRACOLoader =
   #| (self, limit) => self.setWorkerLimit(limit)
 

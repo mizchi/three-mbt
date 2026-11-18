@@ -39,14 +39,14 @@ pub fn Shape::as_curve_path2(self : Shape) -> CurvePath2 = "%identity"
 ///|
 pub extern "js" fn Shape::extract_points(
   self : Shape,
-  divisions : Int,
+  divisions : Int32,
 ) -> ShapePoints =
   #| (self, divisions) => self.extractPoints(divisions)
 
 ///|
 pub extern "js" fn Shape::get_points_holes(
   self : Shape,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[FixedArray[Vector2]] =
   #| (self, divisions) => self.getPointsHoles(divisions)
 
@@ -134,7 +134,7 @@ extern "js" fn Shape::ffi_get_point(
 pub fn Shape::get_point(
   self : Shape,
   t : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_point(t, target)
 }
@@ -152,7 +152,7 @@ extern "js" fn Shape::ffi_get_point_at(
 pub fn Shape::get_point_at(
   self : Shape,
   u : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_point_at(u, target)
 }
@@ -170,7 +170,7 @@ extern "js" fn Shape::ffi_get_tangent(
 pub fn Shape::get_tangent(
   self : Shape,
   t : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_tangent(t, target)
 }
@@ -188,7 +188,7 @@ extern "js" fn Shape::ffi_get_tangent_at(
 pub fn Shape::get_tangent_at(
   self : Shape,
   u : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_tangent_at(u, target)
 }
@@ -196,14 +196,14 @@ pub fn Shape::get_tangent_at(
 ///|
 pub extern "js" fn Shape::get_points(
   self : Shape,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector2] =
   #| (self, divisions) => self.getPoints(divisions)
 
 ///|
 pub extern "js" fn Shape::get_spaced_points(
   self : Shape,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector2] =
   #| (self, divisions) => self.getSpacedPoints(divisions)
 

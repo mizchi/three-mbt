@@ -16,7 +16,7 @@ pub fn ConvexGeometry::as_buffer_geometry(
 ) -> BufferGeometry = "%identity"
 
 ///|
-pub extern "js" fn ConvexGeometry::id(self : ConvexGeometry) -> Int =
+pub extern "js" fn ConvexGeometry::id(self : ConvexGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -63,7 +63,7 @@ pub extern "js" fn ConvexGeometry::has_attribute(
 ///|
 pub extern "js" fn ConvexGeometry::set_indices(
   self : ConvexGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

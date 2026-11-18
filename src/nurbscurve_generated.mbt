@@ -7,7 +7,7 @@ pub type NURBSCurve
 ///|
 #module("@mizchi/three-mbt/modeling-edit")
 pub extern "js" fn NURBSCurve::NURBSCurve(
-  degree : Int,
+  degree : Int32,
   knots : FixedArray[Double],
   control_points : FixedArray[Vector4],
 ) -> NURBSCurve = "nURBSCurve"
@@ -16,7 +16,7 @@ pub extern "js" fn NURBSCurve::NURBSCurve(
 pub fn NURBSCurve::as_curve3(self : NURBSCurve) -> Curve3 = "%identity"
 
 ///|
-pub extern "js" fn NURBSCurve::degree(self : NURBSCurve) -> Int =
+pub extern "js" fn NURBSCurve::degree(self : NURBSCurve) -> Int32 =
   #| (self) => self.degree
 
 ///|
@@ -30,24 +30,24 @@ pub extern "js" fn NURBSCurve::control_points(
   #| (self) => self.controlPoints.slice()
 
 ///|
-pub extern "js" fn NURBSCurve::start_knot(self : NURBSCurve) -> Int =
+pub extern "js" fn NURBSCurve::start_knot(self : NURBSCurve) -> Int32 =
   #| (self) => self.startKnot
 
 ///|
 pub extern "js" fn NURBSCurve::set_start_knot(
   self : NURBSCurve,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.startKnot = value; }
 
 ///|
-pub extern "js" fn NURBSCurve::end_knot(self : NURBSCurve) -> Int =
+pub extern "js" fn NURBSCurve::end_knot(self : NURBSCurve) -> Int32 =
   #| (self) => self.endKnot
 
 ///|
 pub extern "js" fn NURBSCurve::set_end_knot(
   self : NURBSCurve,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.endKnot = value; }
 
@@ -131,7 +131,7 @@ extern "js" fn NURBSCurve::ffi_get_point(
 pub fn NURBSCurve::get_point(
   self : NURBSCurve,
   t : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_point(t, target)
 }
@@ -149,7 +149,7 @@ extern "js" fn NURBSCurve::ffi_get_point_at(
 pub fn NURBSCurve::get_point_at(
   self : NURBSCurve,
   u : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_point_at(u, target)
 }
@@ -167,7 +167,7 @@ extern "js" fn NURBSCurve::ffi_get_tangent(
 pub fn NURBSCurve::get_tangent(
   self : NURBSCurve,
   t : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_tangent(t, target)
 }
@@ -185,7 +185,7 @@ extern "js" fn NURBSCurve::ffi_get_tangent_at(
 pub fn NURBSCurve::get_tangent_at(
   self : NURBSCurve,
   u : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_tangent_at(u, target)
 }
@@ -193,14 +193,14 @@ pub fn NURBSCurve::get_tangent_at(
 ///|
 pub extern "js" fn NURBSCurve::get_points(
   self : NURBSCurve,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector3] =
   #| (self, divisions) => self.getPoints(divisions)
 
 ///|
 pub extern "js" fn NURBSCurve::get_spaced_points(
   self : NURBSCurve,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector3] =
   #| (self, divisions) => self.getSpacedPoints(divisions)
 
@@ -215,7 +215,7 @@ pub extern "js" fn NURBSCurve::update_arc_lengths(self : NURBSCurve) -> Unit =
 ///|
 pub extern "js" fn NURBSCurve::compute_frenet_frames(
   self : NURBSCurve,
-  segments : Int,
+  segments : Int32,
   closed : Bool,
 ) -> FrenetFrames =
   #| (self, segments, closed) => self.computeFrenetFrames(segments, closed)

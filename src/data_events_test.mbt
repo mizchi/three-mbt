@@ -83,7 +83,7 @@ test "Animation finished and loop events expose action and direction" {
   ])
   let mixer = @three.AnimationMixer(object)
   let action = mixer.clip_action(clip).set_loop(LoopOnce, 1).play()
-  let events : Array[Int] = []
+  let events : Array[Int32] = []
   let finished = mixer.on_finished(fn(event_action, direction) {
     event_action.set_paused(true)
     events.push(direction)
@@ -93,7 +93,7 @@ test "Animation finished and loop events expose action and direction" {
   assert_true(action.paused())
   finished.unsubscribe()
   action.reset().set_loop(LoopRepeat, 3).play() |> ignore
-  let loop_events : Array[Int] = []
+  let loop_events : Array[Int32] = []
   let loop_listener = mixer.on_loop(fn(_action, count) {
     loop_events.push(count)
   })

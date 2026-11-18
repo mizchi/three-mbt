@@ -8,24 +8,24 @@ pub type Data3DTexture
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn Data3DTexture::Data3DTexture(
   bytes : Bytes,
-  width : Int,
-  height : Int,
-  depth : Int,
+  width : Int32,
+  height : Int32,
+  depth : Int32,
 ) -> Data3DTexture = "data3DTexture"
 
 ///|
 pub fn Data3DTexture::as_texture(self : Data3DTexture) -> Texture = "%identity"
 
 ///|
-pub extern "js" fn Data3DTexture::width(self : Data3DTexture) -> Int =
+pub extern "js" fn Data3DTexture::width(self : Data3DTexture) -> Int32 =
   #| (self) => self.image.width
 
 ///|
-pub extern "js" fn Data3DTexture::height(self : Data3DTexture) -> Int =
+pub extern "js" fn Data3DTexture::height(self : Data3DTexture) -> Int32 =
   #| (self) => self.image.height
 
 ///|
-pub extern "js" fn Data3DTexture::depth(self : Data3DTexture) -> Int =
+pub extern "js" fn Data3DTexture::depth(self : Data3DTexture) -> Int32 =
   #| (self) => self.image.depth
 
 ///|

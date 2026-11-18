@@ -10,7 +10,7 @@ pub extern "js" fn ArrowHelper::ArrowHelper(
   direction : Vector3,
   origin : Vector3,
   length : Double,
-  color : Int,
+  color : Int32,
 ) -> ArrowHelper = "arrowHelper"
 
 ///|
@@ -66,7 +66,7 @@ pub extern "js" fn ArrowHelper::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn ArrowHelper::id(self : ArrowHelper) -> Int =
+pub extern "js" fn ArrowHelper::id(self : ArrowHelper) -> Int32 =
   #| (self) => self.id
 
 ///|

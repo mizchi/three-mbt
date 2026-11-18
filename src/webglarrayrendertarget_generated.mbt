@@ -7,9 +7,9 @@ pub type WebGLArrayRenderTarget
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn WebGLArrayRenderTarget::WebGLArrayRenderTarget(
-  width : Int,
-  height : Int,
-  depth : Int,
+  width : Int32,
+  height : Int32,
+  depth : Int32,
 ) -> WebGLArrayRenderTarget = "webGLArrayRenderTarget"
 
 ///|
@@ -26,14 +26,14 @@ pub extern "js" fn WebGLArrayRenderTarget::texture(
 ///|
 pub extern "js" fn WebGLArrayRenderTarget::depth(
   self : WebGLArrayRenderTarget,
-) -> Int =
+) -> Int32 =
   #| (self) => self.depth
 
 ///|
 pub extern "js" fn WebGLArrayRenderTarget::set_size(
   self : WebGLArrayRenderTarget,
-  width : Int,
-  height : Int,
-  depth : Int,
+  width : Int32,
+  height : Int32,
+  depth : Int32,
 ) -> Unit =
   #| (self, width, height, depth) => self.setSize(width, height, depth)

@@ -32,7 +32,7 @@ pub extern "js" fn LoftGeometry::sections(
   #| (self) => self.parameters.sections.map(row=>row.map(point=>point.clone()))
 
 ///|
-pub extern "js" fn LoftGeometry::id(self : LoftGeometry) -> Int =
+pub extern "js" fn LoftGeometry::id(self : LoftGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -79,7 +79,7 @@ pub extern "js" fn LoftGeometry::has_attribute(
 ///|
 pub extern "js" fn LoftGeometry::set_indices(
   self : LoftGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

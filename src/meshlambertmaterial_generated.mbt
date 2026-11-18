@@ -7,7 +7,7 @@ pub type MeshLambertMaterial
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn MeshLambertMaterial::MeshLambertMaterial(
-  color : Int,
+  color : Int32,
 ) -> MeshLambertMaterial = "meshLambertMaterial"
 
 ///|
@@ -497,7 +497,7 @@ pub extern "js" fn MeshLambertMaterial::set_flat_shading(
   #| (self, value) => { self.flatShading = value; }
 
 ///|
-pub extern "js" fn MeshLambertMaterial::id(self : MeshLambertMaterial) -> Int =
+pub extern "js" fn MeshLambertMaterial::id(self : MeshLambertMaterial) -> Int32 =
   #| (self) => self.id
 
 ///|

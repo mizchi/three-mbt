@@ -80,7 +80,7 @@ pub extern "js" fn MathUtils::smootherstep(
 
 ///|
 #module("@mizchi/three-mbt/statics")
-pub extern "js" fn MathUtils::rand_int(low : Int, high : Int) -> Int = "MathUtils_rand_int"
+pub extern "js" fn MathUtils::rand_int(low : Int32, high : Int32) -> Int32 = "MathUtils_rand_int"
 
 ///|
 #module("@mizchi/three-mbt/statics")
@@ -92,7 +92,7 @@ pub extern "js" fn MathUtils::rand_float_spread(range : Double) -> Double = "Mat
 
 ///|
 #module("@mizchi/three-mbt/statics")
-pub extern "js" fn MathUtils::seeded_random(seed : Int) -> Double = "MathUtils_seeded_random"
+pub extern "js" fn MathUtils::seeded_random(seed : Int32) -> Double = "MathUtils_seeded_random"
 
 ///|
 #module("@mizchi/three-mbt/statics")
@@ -108,7 +108,7 @@ pub extern "js" fn MathUtils::rad_to_deg(radians : Double) -> Double = "MathUtil
 
 ///|
 #module("@mizchi/three-mbt/statics")
-pub extern "js" fn MathUtils::is_power_of_two(value : Int) -> Bool = "MathUtils_is_power_of_two"
+pub extern "js" fn MathUtils::is_power_of_two(value : Int32) -> Bool = "MathUtils_is_power_of_two"
 
 ///|
 #module("@mizchi/three-mbt/statics")

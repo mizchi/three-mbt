@@ -9,7 +9,7 @@ let control_session : Ref[
 ] = Ref(None)
 
 ///|
-let control_changes : Ref[Int] = Ref(0)
+let control_changes : Ref[Int32] = Ref(0)
 
 ///|
 pub fn setup_controls() -> Unit {

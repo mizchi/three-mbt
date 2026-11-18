@@ -19,9 +19,9 @@ pub fn load_file_json(@three.FileLoader, String) -> @js_async.Promise[String]
 
 pub fn load_file_text(@three.FileLoader, String) -> @js_async.Promise[String]
 
-pub fn load_geometry(String) -> @js_async.Promise[Int]
+pub fn load_geometry(String) -> @js_async.Promise[Int32]
 
-pub fn load_material(String) -> @js_async.Promise[Int]
+pub fn load_material(String) -> @js_async.Promise[Int32]
 
 pub fn parse_object(String) -> @js_async.Promise[String]
 

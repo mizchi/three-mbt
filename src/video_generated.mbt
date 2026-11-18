@@ -45,11 +45,11 @@ pub extern "js" fn Video::duration(self : Video) -> Double =
   #| (self) => self.duration
 
 ///|
-pub extern "js" fn Video::width(self : Video) -> Int =
+pub extern "js" fn Video::width(self : Video) -> Int32 =
   #| (self) => self.videoWidth
 
 ///|
-pub extern "js" fn Video::height(self : Video) -> Int =
+pub extern "js" fn Video::height(self : Video) -> Int32 =
   #| (self) => self.videoHeight
 
 ///|

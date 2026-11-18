@@ -5,9 +5,9 @@
 pub type UVVertices
 
 ///|
-pub extern "js" fn UVVertices::length(self : UVVertices) -> Int =
+pub extern "js" fn UVVertices::length(self : UVVertices) -> Int32 =
   #| (self) => self.length
 
 ///|
-pub extern "js" fn UVVertices::get(self : UVVertices, index : Int) -> Double =
+pub extern "js" fn UVVertices::get(self : UVVertices, index : Int32) -> Double =
   #| (self, index) => self[index]

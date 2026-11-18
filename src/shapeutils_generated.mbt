@@ -19,4 +19,4 @@ pub extern "js" fn ShapeUtils::is_clock_wise(
 pub extern "js" fn ShapeUtils::triangulate_shape(
   contour : FixedArray[Vector2],
   holes : FixedArray[FixedArray[Vector2]],
-) -> FixedArray[FixedArray[Int]] = "ShapeUtils_triangulate_shape"
+) -> FixedArray[FixedArray[Int32]] = "ShapeUtils_triangulate_shape"

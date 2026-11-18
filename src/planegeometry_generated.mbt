@@ -16,8 +16,8 @@ pub extern "js" fn PlaneGeometry::PlaneGeometry(
 pub extern "js" fn PlaneGeometry::segmented(
   width : Double,
   height : Double,
-  width_segments : Int,
-  height_segments : Int,
+  width_segments : Int32,
+  height_segments : Int32,
 ) -> PlaneGeometry = "PlaneGeometry_segmented"
 
 ///|
@@ -45,7 +45,7 @@ pub fn PlaneGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn PlaneGeometry::id(self : PlaneGeometry) -> Int =
+pub extern "js" fn PlaneGeometry::id(self : PlaneGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -92,7 +92,7 @@ pub extern "js" fn PlaneGeometry::has_attribute(
 ///|
 pub extern "js" fn PlaneGeometry::set_indices(
   self : PlaneGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

@@ -9,7 +9,7 @@ pub extern "js" fn Material::user_data(self : Material) -> UserData =
   #| (self) => self.userData
 
 ///|
-pub extern "js" fn Material::id(self : Material) -> Int =
+pub extern "js" fn Material::id(self : Material) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -340,35 +340,35 @@ pub extern "js" fn Material::set_stencil_zpass(
   #| (self, value) => { self.stencilZPass = value; }
 
 ///|
-pub extern "js" fn Material::stencil_ref(self : Material) -> Int =
+pub extern "js" fn Material::stencil_ref(self : Material) -> Int32 =
   #| (self) => self.stencilRef
 
 ///|
 pub extern "js" fn Material::set_stencil_ref(
   self : Material,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.stencilRef = value; }
 
 ///|
-pub extern "js" fn Material::stencil_func_mask(self : Material) -> Int =
+pub extern "js" fn Material::stencil_func_mask(self : Material) -> Int32 =
   #| (self) => self.stencilFuncMask
 
 ///|
 pub extern "js" fn Material::set_stencil_func_mask(
   self : Material,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.stencilFuncMask = value; }
 
 ///|
-pub extern "js" fn Material::stencil_write_mask(self : Material) -> Int =
+pub extern "js" fn Material::stencil_write_mask(self : Material) -> Int32 =
   #| (self) => self.stencilWriteMask
 
 ///|
 pub extern "js" fn Material::set_stencil_write_mask(
   self : Material,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.stencilWriteMask = value; }
 
@@ -533,7 +533,7 @@ pub extern "js" fn Material::uuid(self : Material) -> String =
   #| (self) => self.uuid
 
 ///|
-pub extern "js" fn Material::version(self : Material) -> Int =
+pub extern "js" fn Material::version(self : Material) -> Int32 =
   #| (self) => self.version
 
 ///|

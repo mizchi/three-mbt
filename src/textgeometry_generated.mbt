@@ -39,7 +39,7 @@ pub fn TextGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn TextGeometry::id(self : TextGeometry) -> Int =
+pub extern "js" fn TextGeometry::id(self : TextGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -86,7 +86,7 @@ pub extern "js" fn TextGeometry::has_attribute(
 ///|
 pub extern "js" fn TextGeometry::set_indices(
   self : TextGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

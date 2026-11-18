@@ -12,8 +12,8 @@ pub extern "js" fn Source::Source() -> Source = "source"
 #module("@mizchi/three-mbt/material-edit")
 pub extern "js" fn Source::from_rgba(
   data : Bytes,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> Source = "sourceRGBA"
 
 ///|
@@ -25,7 +25,7 @@ pub extern "js" fn Source::uuid(self : Source) -> String =
   #| (self) => self.uuid
 
 ///|
-pub extern "js" fn Source::version(self : Source) -> Int =
+pub extern "js" fn Source::version(self : Source) -> Int32 =
   #| (self) => self.version
 
 ///|

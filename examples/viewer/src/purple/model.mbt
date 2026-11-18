@@ -2,7 +2,7 @@
 fn smooth_part(
   name : String,
   geometry : @three.BufferGeometry,
-  color : Int,
+  color : Int32,
 ) -> @three.Object3D {
   let mesh = @parts.part(name, geometry, color, @three.Vector3(0, 0, 0))
   let material = mesh.materials()[0].as_standard_material().unwrap()
@@ -32,7 +32,7 @@ fn face_depth(x : Double, y : Double) -> Double {
 fn face_part(
   name : String,
   shape : @three.Shape,
-  color : Int,
+  color : Int32,
   lift : Double,
 ) -> @three.Object3D {
   let options = @three.ExtrudeOptions()

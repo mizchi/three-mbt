@@ -35,7 +35,7 @@ pub extern "js" fn Sprite::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn Sprite::id(self : Sprite) -> Int =
+pub extern "js" fn Sprite::id(self : Sprite) -> Int32 =
   #| (self) => self.id
 
 ///|

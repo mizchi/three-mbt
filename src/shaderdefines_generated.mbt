@@ -12,7 +12,7 @@ pub extern "js" fn ShaderDefines::ShaderDefines() -> ShaderDefines = "shaderDefi
 pub extern "js" fn ShaderDefines::set_int(
   self : ShaderDefines,
   name : String,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, name, value) => { self[name] = value; }
 
@@ -20,11 +20,11 @@ pub extern "js" fn ShaderDefines::set_int(
 extern "js" fn ShaderDefines::ffi_get_int(
   self : ShaderDefines,
   name : String,
-) -> Nullable[Int] =
+) -> Nullable[Int32] =
   #| (self, name) => { const value = self[name]; return Object.hasOwn(self,name) && Number.isInteger(value) && value >= -2147483648 && value <= 2147483647 ? value : null; }
 
 ///|
-pub fn ShaderDefines::get_int(self : ShaderDefines, name : String) -> Int? {
+pub fn ShaderDefines::get_int(self : ShaderDefines, name : String) -> Int32? {
   self.ffi_get_int(name).to_option()
 }
 

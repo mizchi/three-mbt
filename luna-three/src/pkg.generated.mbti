@@ -7,9 +7,9 @@ import {
 }
 
 // Values
-pub fn ambient_light(color? : Int, intensity? : Double, props? : Array[@core.Attr[Unit, Property]], key? : String) -> @core.Node[Unit, Property]
+pub fn ambient_light(color? : Int32, intensity? : Double, props? : Array[@core.Attr[Unit, Property]], key? : String) -> @core.Node[Unit, Property]
 
-pub fn directional_light(color? : Int, intensity? : Double, props? : Array[@core.Attr[Unit, Property]], key? : String) -> @core.Node[Unit, Property]
+pub fn directional_light(color? : Int32, intensity? : Double, props? : Array[@core.Attr[Unit, Property]], key? : String) -> @core.Node[Unit, Property]
 
 pub fn dynamic(() -> Property) -> @core.Attr[Unit, Property]
 
@@ -30,17 +30,17 @@ pub fn prop(Property) -> @core.Attr[Unit, Property]
 // Types and methods
 pub(all) enum Geometry {
   Box(Double, Double, Double)
-  Sphere(Double, Int, Int)
+  Sphere(Double, Int32, Int32)
   Plane(Double, Double)
-  Cylinder(Double, Double, Double, Int)
-  Cone(Double, Double, Int)
-  Torus(Double, Double, Int, Int)
+  Cylinder(Double, Double, Double, Int32)
+  Cone(Double, Double, Int32)
+  Torus(Double, Double, Int32, Int32)
   Borrowed(@three.BufferGeometry)
 }
 
 pub(all) enum Material {
-  Basic(Int)
-  Standard(Int, Double, Double)
+  Basic(Int32)
+  Standard(Int32, Double, Double)
   Normal
   Borrowed(@three.Material)
 }
@@ -56,7 +56,7 @@ pub(all) enum Property {
   ReceiveShadow(Bool)
   Geometry(Geometry)
   Material(Material)
-  Light(Int, Double)
+  Light(Int32, Double)
   Perspective(Double, Double, Double, Double)
   Object(@three.Object3D)
 }

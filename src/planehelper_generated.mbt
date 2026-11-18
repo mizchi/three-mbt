@@ -9,7 +9,7 @@ pub type PlaneHelper
 pub extern "js" fn PlaneHelper::PlaneHelper(
   plane : Plane,
   size : Double,
-  color : Int,
+  color : Int32,
 ) -> PlaneHelper = "planeHelper"
 
 ///|
@@ -42,7 +42,7 @@ pub extern "js" fn PlaneHelper::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn PlaneHelper::id(self : PlaneHelper) -> Int =
+pub extern "js" fn PlaneHelper::id(self : PlaneHelper) -> Int32 =
   #| (self) => self.id
 
 ///|

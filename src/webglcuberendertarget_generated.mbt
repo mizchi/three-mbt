@@ -7,7 +7,7 @@ pub type WebGLCubeRenderTarget
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn WebGLCubeRenderTarget::WebGLCubeRenderTarget(
-  size : Int,
+  size : Int32,
 ) -> WebGLCubeRenderTarget = "webGLCubeRenderTarget"
 
 ///|

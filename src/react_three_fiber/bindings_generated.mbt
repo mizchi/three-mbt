@@ -275,7 +275,7 @@ pub extern "js" fn Arg::number(value : Double) -> Arg = "Arg_number"
 
 ///|
 #module("@mizchi/three-mbt/react-three-fiber")
-pub extern "js" fn Arg::int(value : Int) -> Arg = "Arg_int"
+pub extern "js" fn Arg::int(value : Int32) -> Arg = "Arg_int"
 
 ///|
 #module("@mizchi/three-mbt/react-three-fiber")
@@ -307,7 +307,7 @@ pub extern "js" fn Arg::numbers(value : FixedArray[Double]) -> Arg = "Arg_number
 
 ///|
 #module("@mizchi/three-mbt/react-three-fiber")
-pub extern "js" fn Arg::ints(value : FixedArray[Int]) -> Arg = "Arg_ints"
+pub extern "js" fn Arg::ints(value : FixedArray[Int32]) -> Arg = "Arg_ints"
 
 ///|
 #module("@mizchi/three-mbt/react-three-fiber")
@@ -396,7 +396,7 @@ pub extern "js" fn Props::set_uniform_scale(
 
 ///|
 #module("@mizchi/three-mbt/react-three-fiber")
-pub extern "js" fn Props::set_color(self : Props, value : Int) -> Unit = "Props_set_color"
+pub extern "js" fn Props::set_color(self : Props, value : Int32) -> Unit = "Props_set_color"
 
 ///|
 #module("@mizchi/three-mbt/react-three-fiber")
@@ -1109,7 +1109,7 @@ pub extern "js" fn RootState::viewport(self : RootState) -> Viewport = "RootStat
 #module("@mizchi/three-mbt/react-three-fiber")
 pub extern "js" fn RootState::invalidate(
   self : RootState,
-  frames : Int,
+  frames : Int32,
 ) -> Unit = "RootState_invalidate"
 
 ///|

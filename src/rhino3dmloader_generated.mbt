@@ -61,7 +61,7 @@ pub extern "js" fn Rhino3dmLoader::set_library_path(
 ///|
 pub extern "js" fn Rhino3dmLoader::set_worker_limit(
   self : Rhino3dmLoader,
-  count : Int,
+  count : Int32,
 ) -> Rhino3dmLoader =
   #| (self, count) => self.setWorkerLimit(count)
 

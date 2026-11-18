@@ -16,7 +16,7 @@ pub fn WireframeGeometry::as_buffer_geometry(
 ) -> BufferGeometry = "%identity"
 
 ///|
-pub extern "js" fn WireframeGeometry::id(self : WireframeGeometry) -> Int =
+pub extern "js" fn WireframeGeometry::id(self : WireframeGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -63,7 +63,7 @@ pub extern "js" fn WireframeGeometry::has_attribute(
 ///|
 pub extern "js" fn WireframeGeometry::set_indices(
   self : WireframeGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

@@ -86,7 +86,7 @@ extern "js" fn CubicBezierCurve::ffi_get_point(
 pub fn CubicBezierCurve::get_point(
   self : CubicBezierCurve,
   t : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_point(t, target)
 }
@@ -104,7 +104,7 @@ extern "js" fn CubicBezierCurve::ffi_get_point_at(
 pub fn CubicBezierCurve::get_point_at(
   self : CubicBezierCurve,
   u : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_point_at(u, target)
 }
@@ -122,7 +122,7 @@ extern "js" fn CubicBezierCurve::ffi_get_tangent(
 pub fn CubicBezierCurve::get_tangent(
   self : CubicBezierCurve,
   t : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_tangent(t, target)
 }
@@ -140,7 +140,7 @@ extern "js" fn CubicBezierCurve::ffi_get_tangent_at(
 pub fn CubicBezierCurve::get_tangent_at(
   self : CubicBezierCurve,
   u : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_tangent_at(u, target)
 }
@@ -148,14 +148,14 @@ pub fn CubicBezierCurve::get_tangent_at(
 ///|
 pub extern "js" fn CubicBezierCurve::get_points(
   self : CubicBezierCurve,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector2] =
   #| (self, divisions) => self.getPoints(divisions)
 
 ///|
 pub extern "js" fn CubicBezierCurve::get_spaced_points(
   self : CubicBezierCurve,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector2] =
   #| (self, divisions) => self.getSpacedPoints(divisions)
 

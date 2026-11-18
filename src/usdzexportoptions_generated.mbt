@@ -37,13 +37,13 @@ pub extern "js" fn USDZExportOptions::set_quick_look_compatible(
 ///|
 pub extern "js" fn USDZExportOptions::max_texture_size(
   self : USDZExportOptions,
-) -> Int =
+) -> Int32 =
   #| (self) => self.maxTextureSize
 
 ///|
 pub extern "js" fn USDZExportOptions::set_max_texture_size(
   self : USDZExportOptions,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.maxTextureSize = value; }
 

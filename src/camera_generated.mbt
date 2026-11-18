@@ -109,7 +109,7 @@ pub extern "js" fn Camera::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn Camera::id(self : Camera) -> Int =
+pub extern "js" fn Camera::id(self : Camera) -> Int32 =
   #| (self) => self.id
 
 ///|

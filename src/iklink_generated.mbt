@@ -6,10 +6,10 @@ pub type IKLink
 
 ///|
 #module("@mizchi/three-mbt/rigging")
-pub extern "js" fn IKLink::IKLink(index : Int) -> IKLink = "iKLink"
+pub extern "js" fn IKLink::IKLink(index : Int32) -> IKLink = "iKLink"
 
 ///|
-pub extern "js" fn IKLink::index(self : IKLink) -> Int =
+pub extern "js" fn IKLink::index(self : IKLink) -> Int32 =
   #| (self) => self.index
 
 ///|

@@ -1,8 +1,9 @@
 ///|
 /// A network, decoding, or parsing error from a three.js loader.
+#derive(Debug)
 pub suberror LoadError {
   LoadError(String)
-} derive(Debug)
+}
 
 ///|
 /// Starts loading immediately. URLs may point to GLB or glTF assets.
@@ -35,7 +36,7 @@ extern "js" fn GLTFLoader::parse_glb_async(
 pub async fn GLTFLoader::parse_glb(
   self : GLTFLoader,
   data : Bytes,
-  path? : String = "",
+  path~ : String = "",
 ) -> GLTF raise LoadError {
   self.parse_glb_async(data, path).wait() catch {
     error => raise LoadError(error.to_string())
@@ -54,7 +55,7 @@ extern "js" fn GLTFLoader::parse_gltf_async(
 pub async fn GLTFLoader::parse_gltf(
   self : GLTFLoader,
   json : String,
-  path? : String = "",
+  path~ : String = "",
 ) -> GLTF raise LoadError {
   self.parse_gltf_async(json, path).wait() catch {
     error => raise LoadError(error.to_string())

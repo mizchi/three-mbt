@@ -8,13 +8,13 @@ import {
 // Values
 pub fn export_draco(String) -> @js_async.Promise[Bytes]
 
-pub fn load_3mf(String) -> @js_async.Promise[Int]
+pub fn load_3mf(String) -> @js_async.Promise[Int32]
 
 pub fn render_mipmaps() -> @js_async.Promise[Bytes]
 
 pub fn render_partial() -> @js_async.Promise[Bytes]
 
-pub fn render_patch() -> FixedArray[Int]
+pub fn render_patch() -> FixedArray[Int32]
 
 pub fn usdz_roundtrip() -> @js_async.Promise[FixedArray[Double]]
 

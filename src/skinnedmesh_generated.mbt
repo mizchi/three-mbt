@@ -93,7 +93,7 @@ pub extern "js" fn SkinnedMesh::compute_bounding_sphere(
 ///|
 pub extern "js" fn SkinnedMesh::apply_bone_transform(
   self : SkinnedMesh,
-  index : Int,
+  index : Int32,
   vector : Vector3,
 ) -> Vector3 =
   #| (self, index, vector) => self.applyBoneTransform(index, vector)
@@ -101,7 +101,7 @@ pub extern "js" fn SkinnedMesh::apply_bone_transform(
 ///|
 pub extern "js" fn SkinnedMesh::apply_bone_transform4(
   self : SkinnedMesh,
-  index : Int,
+  index : Int32,
   vector : Vector4,
 ) -> Vector4 =
   #| (self, index, vector) => self.applyBoneTransform(index, vector)
@@ -129,7 +129,7 @@ pub extern "js" fn SkinnedMesh::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn SkinnedMesh::id(self : SkinnedMesh) -> Int =
+pub extern "js" fn SkinnedMesh::id(self : SkinnedMesh) -> Int32 =
   #| (self) => self.id
 
 ///|

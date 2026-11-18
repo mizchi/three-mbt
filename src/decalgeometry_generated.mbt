@@ -19,7 +19,7 @@ pub fn DecalGeometry::as_buffer_geometry(
 ) -> BufferGeometry = "%identity"
 
 ///|
-pub extern "js" fn DecalGeometry::id(self : DecalGeometry) -> Int =
+pub extern "js" fn DecalGeometry::id(self : DecalGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -66,7 +66,7 @@ pub extern "js" fn DecalGeometry::has_attribute(
 ///|
 pub extern "js" fn DecalGeometry::set_indices(
   self : DecalGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

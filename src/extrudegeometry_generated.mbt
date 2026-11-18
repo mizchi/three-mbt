@@ -43,7 +43,7 @@ pub fn ExtrudeGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn ExtrudeGeometry::id(self : ExtrudeGeometry) -> Int =
+pub extern "js" fn ExtrudeGeometry::id(self : ExtrudeGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -90,7 +90,7 @@ pub extern "js" fn ExtrudeGeometry::has_attribute(
 ///|
 pub extern "js" fn ExtrudeGeometry::set_indices(
   self : ExtrudeGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

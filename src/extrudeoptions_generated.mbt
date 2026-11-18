@@ -57,35 +57,39 @@ pub extern "js" fn ExtrudeOptions::set_bevel_offset(
   #| (self, value) => { self.bevelOffset = value; }
 
 ///|
-pub extern "js" fn ExtrudeOptions::steps(self : ExtrudeOptions) -> Int =
+pub extern "js" fn ExtrudeOptions::steps(self : ExtrudeOptions) -> Int32 =
   #| (self) => self.steps
 
 ///|
 pub extern "js" fn ExtrudeOptions::set_steps(
   self : ExtrudeOptions,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.steps = value; }
 
 ///|
-pub extern "js" fn ExtrudeOptions::bevel_segments(self : ExtrudeOptions) -> Int =
+pub extern "js" fn ExtrudeOptions::bevel_segments(
+  self : ExtrudeOptions,
+) -> Int32 =
   #| (self) => self.bevelSegments
 
 ///|
 pub extern "js" fn ExtrudeOptions::set_bevel_segments(
   self : ExtrudeOptions,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.bevelSegments = value; }
 
 ///|
-pub extern "js" fn ExtrudeOptions::curve_segments(self : ExtrudeOptions) -> Int =
+pub extern "js" fn ExtrudeOptions::curve_segments(
+  self : ExtrudeOptions,
+) -> Int32 =
   #| (self) => self.curveSegments
 
 ///|
 pub extern "js" fn ExtrudeOptions::set_curve_segments(
   self : ExtrudeOptions,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.curveSegments = value; }
 

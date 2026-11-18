@@ -148,7 +148,7 @@ extern "js" fn CurvePath2::ffi_get_point_at(
 pub fn CurvePath2::get_point_at(
   self : CurvePath2,
   u : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_point_at(u, target)
 }
@@ -166,7 +166,7 @@ extern "js" fn CurvePath2::ffi_get_tangent(
 pub fn CurvePath2::get_tangent(
   self : CurvePath2,
   t : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_tangent(t, target)
 }
@@ -184,7 +184,7 @@ extern "js" fn CurvePath2::ffi_get_tangent_at(
 pub fn CurvePath2::get_tangent_at(
   self : CurvePath2,
   u : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_tangent_at(u, target)
 }
@@ -192,14 +192,14 @@ pub fn CurvePath2::get_tangent_at(
 ///|
 pub extern "js" fn CurvePath2::get_points(
   self : CurvePath2,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector2] =
   #| (self, divisions) => self.getPoints(divisions)
 
 ///|
 pub extern "js" fn CurvePath2::get_spaced_points(
   self : CurvePath2,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector2] =
   #| (self, divisions) => self.getSpacedPoints(divisions)
 

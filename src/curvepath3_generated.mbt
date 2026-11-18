@@ -148,7 +148,7 @@ extern "js" fn CurvePath3::ffi_get_point_at(
 pub fn CurvePath3::get_point_at(
   self : CurvePath3,
   u : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_point_at(u, target)
 }
@@ -166,7 +166,7 @@ extern "js" fn CurvePath3::ffi_get_tangent(
 pub fn CurvePath3::get_tangent(
   self : CurvePath3,
   t : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_tangent(t, target)
 }
@@ -184,7 +184,7 @@ extern "js" fn CurvePath3::ffi_get_tangent_at(
 pub fn CurvePath3::get_tangent_at(
   self : CurvePath3,
   u : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_tangent_at(u, target)
 }
@@ -192,14 +192,14 @@ pub fn CurvePath3::get_tangent_at(
 ///|
 pub extern "js" fn CurvePath3::get_points(
   self : CurvePath3,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector3] =
   #| (self, divisions) => self.getPoints(divisions)
 
 ///|
 pub extern "js" fn CurvePath3::get_spaced_points(
   self : CurvePath3,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector3] =
   #| (self, divisions) => self.getSpacedPoints(divisions)
 
@@ -214,7 +214,7 @@ pub extern "js" fn CurvePath3::update_arc_lengths(self : CurvePath3) -> Unit =
 ///|
 pub extern "js" fn CurvePath3::compute_frenet_frames(
   self : CurvePath3,
-  segments : Int,
+  segments : Int32,
   closed : Bool,
 ) -> FrenetFrames =
   #| (self, segments, closed) => self.computeFrenetFrames(segments, closed)

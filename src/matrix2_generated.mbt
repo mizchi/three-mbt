@@ -34,6 +34,6 @@ pub extern "js" fn Matrix2::set(
 pub extern "js" fn Matrix2::from_array(
   self : Matrix2,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> Matrix2 =
   #| (self, values, offset) => self.fromArray(values, offset)

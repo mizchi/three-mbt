@@ -93,7 +93,7 @@ extern "js" fn CSG::ffi_union_geometry(
   self : CSG,
   left : BufferGeometry,
   right : BufferGeometry,
-  right_material_offset : Int,
+  right_material_offset : Int32,
 ) -> JsResult[BufferGeometry] =
   #| (self, left, right, right_material_offset) => { try { return { ok: true, value: (() => self.unionGeometry(left, right, right_material_offset))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
@@ -102,7 +102,7 @@ pub fn CSG::union_geometry(
   self : CSG,
   left : BufferGeometry,
   right : BufferGeometry,
-  right_material_offset : Int,
+  right_material_offset : Int32,
 ) -> BufferGeometry raise ModelingError {
   match
     self.ffi_union_geometry(left, right, right_material_offset).into_result() {
@@ -136,7 +136,7 @@ extern "js" fn CSG::ffi_subtract_geometry(
   self : CSG,
   left : BufferGeometry,
   right : BufferGeometry,
-  right_material_offset : Int,
+  right_material_offset : Int32,
 ) -> JsResult[BufferGeometry] =
   #| (self, left, right, right_material_offset) => { try { return { ok: true, value: (() => self.subtractGeometry(left, right, right_material_offset))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
@@ -145,7 +145,7 @@ pub fn CSG::subtract_geometry(
   self : CSG,
   left : BufferGeometry,
   right : BufferGeometry,
-  right_material_offset : Int,
+  right_material_offset : Int32,
 ) -> BufferGeometry raise ModelingError {
   match
     self.ffi_subtract_geometry(left, right, right_material_offset).into_result() {
@@ -179,7 +179,7 @@ extern "js" fn CSG::ffi_intersect_geometry(
   self : CSG,
   left : BufferGeometry,
   right : BufferGeometry,
-  right_material_offset : Int,
+  right_material_offset : Int32,
 ) -> JsResult[BufferGeometry] =
   #| (self, left, right, right_material_offset) => { try { return { ok: true, value: (() => self.intersectGeometry(left, right, right_material_offset))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
@@ -188,7 +188,7 @@ pub fn CSG::intersect_geometry(
   self : CSG,
   left : BufferGeometry,
   right : BufferGeometry,
-  right_material_offset : Int,
+  right_material_offset : Int32,
 ) -> BufferGeometry raise ModelingError {
   match
     self

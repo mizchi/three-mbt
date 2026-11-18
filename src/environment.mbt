@@ -79,7 +79,7 @@ extern "js" fn PMREMGenerator::from_scene_ffi(
   sigma : Double,
   near : Double,
   far : Double,
-  size : Int,
+  size : Int32,
   position : Vector3,
 ) -> WebGLRenderTarget =
   #| (self, scene, sigma, near, far, size, position) => self.fromScene(scene, sigma, near, far, {size, position})
@@ -88,11 +88,11 @@ extern "js" fn PMREMGenerator::from_scene_ffi(
 pub fn PMREMGenerator::from_scene(
   self : PMREMGenerator,
   scene : Scene,
-  sigma? : Double = 0,
-  near? : Double = 0.1,
-  far? : Double = 100,
-  size? : Int = 256,
-  position? : Vector3 = Vector3(0, 0, 0),
+  sigma~ : Double = 0,
+  near~ : Double = 0.1,
+  far~ : Double = 100,
+  size~ : Int32 = 256,
+  position~ : Vector3 = Vector3(0, 0, 0),
 ) -> WebGLRenderTarget {
   self.from_scene_ffi(scene, sigma, near, far, size, position)
 }

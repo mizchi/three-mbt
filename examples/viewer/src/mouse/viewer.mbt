@@ -6,9 +6,10 @@ enum Character {
 }
 
 ///|
+#derive(Debug)
 suberror ViewerError {
   ViewerError(String)
-} derive(Debug)
+}
 
 ///|
 pub struct Viewer {
@@ -148,8 +149,8 @@ pub fn select_model(viewer : Viewer, name : String) -> @js_async.Promise[Unit] {
 ///|
 pub fn resize(
   viewer : Viewer,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   pixel_ratio : Double,
 ) -> Unit {
   if viewer.disposed || width <= 0 || height <= 0 {
@@ -237,7 +238,7 @@ pub fn set_wireframe(viewer : Viewer, enabled : Bool) -> Unit {
 }
 
 ///|
-pub fn triangle_count(viewer : Viewer) -> Int {
+pub fn triangle_count(viewer : Viewer) -> Int32 {
   let mut count = 0
   viewer.model.traverse(fn(object) {
     if object.as_mesh() is Some(mesh) {

@@ -11,19 +11,19 @@ pub extern "js" fn NURBSUtils::NURBSUtils() -> NURBSUtils = "nURBSUtils"
 ///|
 extern "js" fn NURBSUtils::ffi_find_span(
   self : NURBSUtils,
-  degree : Int,
+  degree : Int32,
   u : Double,
   knots : FixedArray[Double],
-) -> JsResult[Int] =
+) -> JsResult[Int32] =
   #| (self, degree, u, knots) => { try { return { ok: true, value: (() => self.findSpan(degree, u, knots))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
 ///|
 pub fn NURBSUtils::find_span(
   self : NURBSUtils,
-  degree : Int,
+  degree : Int32,
   u : Double,
   knots : FixedArray[Double],
-) -> Int raise ModelingError {
+) -> Int32 raise ModelingError {
   match self.ffi_find_span(degree, u, knots).into_result() {
     Ok(value) => value
     Err(message) => raise ModelingError(message)
@@ -33,9 +33,9 @@ pub fn NURBSUtils::find_span(
 ///|
 extern "js" fn NURBSUtils::ffi_basis_functions(
   self : NURBSUtils,
-  span : Int,
+  span : Int32,
   u : Double,
-  degree : Int,
+  degree : Int32,
   knots : FixedArray[Double],
 ) -> JsResult[FixedArray[Double]] =
   #| (self, span, u, degree, knots) => { try { return { ok: true, value: (() => self.calcBasisFunctions(span, u, degree, knots))() }; } catch (error) { return { ok: false, error: String(error) }; } }
@@ -43,9 +43,9 @@ extern "js" fn NURBSUtils::ffi_basis_functions(
 ///|
 pub fn NURBSUtils::basis_functions(
   self : NURBSUtils,
-  span : Int,
+  span : Int32,
   u : Double,
-  degree : Int,
+  degree : Int32,
   knots : FixedArray[Double],
 ) -> FixedArray[Double] raise ModelingError {
   match self.ffi_basis_functions(span, u, degree, knots).into_result() {
@@ -57,10 +57,10 @@ pub fn NURBSUtils::basis_functions(
 ///|
 extern "js" fn NURBSUtils::ffi_basis_derivatives(
   self : NURBSUtils,
-  span : Int,
+  span : Int32,
   u : Double,
-  degree : Int,
-  order : Int,
+  degree : Int32,
+  order : Int32,
   knots : FixedArray[Double],
 ) -> JsResult[FixedArray[FixedArray[Double]]] =
   #| (self, span, u, degree, order, knots) => { try { return { ok: true, value: (() => self.calcBasisFunctionDerivatives(span, u, degree, order, knots))() }; } catch (error) { return { ok: false, error: String(error) }; } }
@@ -68,10 +68,10 @@ extern "js" fn NURBSUtils::ffi_basis_derivatives(
 ///|
 pub fn NURBSUtils::basis_derivatives(
   self : NURBSUtils,
-  span : Int,
+  span : Int32,
   u : Double,
-  degree : Int,
-  order : Int,
+  degree : Int32,
+  order : Int32,
   knots : FixedArray[Double],
 ) -> FixedArray[FixedArray[Double]] raise ModelingError {
   match
@@ -84,7 +84,7 @@ pub fn NURBSUtils::basis_derivatives(
 ///|
 extern "js" fn NURBSUtils::ffi_bspline_point(
   self : NURBSUtils,
-  degree : Int,
+  degree : Int32,
   knots : FixedArray[Double],
   points : FixedArray[Vector4],
   u : Double,
@@ -94,7 +94,7 @@ extern "js" fn NURBSUtils::ffi_bspline_point(
 ///|
 pub fn NURBSUtils::bspline_point(
   self : NURBSUtils,
-  degree : Int,
+  degree : Int32,
   knots : FixedArray[Double],
   points : FixedArray[Vector4],
   u : Double,
@@ -108,22 +108,22 @@ pub fn NURBSUtils::bspline_point(
 ///|
 extern "js" fn NURBSUtils::ffi_bspline_derivatives(
   self : NURBSUtils,
-  degree : Int,
+  degree : Int32,
   knots : FixedArray[Double],
   points : FixedArray[Vector4],
   u : Double,
-  order : Int,
+  order : Int32,
 ) -> JsResult[FixedArray[Vector4]] =
   #| (self, degree, knots, points, u, order) => { try { return { ok: true, value: (() => self.calcBSplineDerivatives(degree, knots, points, u, order))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
 ///|
 pub fn NURBSUtils::bspline_derivatives(
   self : NURBSUtils,
-  degree : Int,
+  degree : Int32,
   knots : FixedArray[Double],
   points : FixedArray[Vector4],
   u : Double,
-  order : Int,
+  order : Int32,
 ) -> FixedArray[Vector4] raise ModelingError {
   match
     self.ffi_bspline_derivatives(degree, knots, points, u, order).into_result() {
@@ -135,22 +135,22 @@ pub fn NURBSUtils::bspline_derivatives(
 ///|
 extern "js" fn NURBSUtils::ffi_curve_derivatives(
   self : NURBSUtils,
-  degree : Int,
+  degree : Int32,
   knots : FixedArray[Double],
   points : FixedArray[Vector4],
   u : Double,
-  order : Int,
+  order : Int32,
 ) -> JsResult[FixedArray[Vector3]] =
   #| (self, degree, knots, points, u, order) => { try { return { ok: true, value: (() => self.calcNURBSDerivatives(degree, knots, points, u, order))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
 ///|
 pub fn NURBSUtils::curve_derivatives(
   self : NURBSUtils,
-  degree : Int,
+  degree : Int32,
   knots : FixedArray[Double],
   points : FixedArray[Vector4],
   u : Double,
-  order : Int,
+  order : Int32,
 ) -> FixedArray[Vector3] raise ModelingError {
   match
     self.ffi_curve_derivatives(degree, knots, points, u, order).into_result() {
@@ -162,16 +162,16 @@ pub fn NURBSUtils::curve_derivatives(
 ///|
 extern "js" fn NURBSUtils::ffi_binomial(
   self : NURBSUtils,
-  k : Int,
-  i : Int,
+  k : Int32,
+  i : Int32,
 ) -> JsResult[Double] =
   #| (self, k, i) => { try { return { ok: true, value: (() => self.calcKoverI(k, i))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
 ///|
 pub fn NURBSUtils::binomial(
   self : NURBSUtils,
-  k : Int,
-  i : Int,
+  k : Int32,
+  i : Int32,
 ) -> Double raise ModelingError {
   match self.ffi_binomial(k, i).into_result() {
     Ok(value) => value
@@ -200,8 +200,8 @@ pub fn NURBSUtils::rational_derivatives(
 ///|
 extern "js" fn NURBSUtils::ffi_surface_point(
   self : NURBSUtils,
-  degree_u : Int,
-  degree_v : Int,
+  degree_u : Int32,
+  degree_v : Int32,
   knots_u : FixedArray[Double],
   knots_v : FixedArray[Double],
   points : FixedArray[FixedArray[Vector4]],
@@ -214,8 +214,8 @@ extern "js" fn NURBSUtils::ffi_surface_point(
 ///|
 pub fn NURBSUtils::surface_point(
   self : NURBSUtils,
-  degree_u : Int,
-  degree_v : Int,
+  degree_u : Int32,
+  degree_v : Int32,
   knots_u : FixedArray[Double],
   knots_v : FixedArray[Double],
   points : FixedArray[FixedArray[Vector4]],
@@ -237,9 +237,9 @@ pub fn NURBSUtils::surface_point(
 ///|
 extern "js" fn NURBSUtils::ffi_volume_point(
   self : NURBSUtils,
-  degree_u : Int,
-  degree_v : Int,
-  degree_w : Int,
+  degree_u : Int32,
+  degree_v : Int32,
+  degree_w : Int32,
   knots_u : FixedArray[Double],
   knots_v : FixedArray[Double],
   knots_w : FixedArray[Double],
@@ -254,9 +254,9 @@ extern "js" fn NURBSUtils::ffi_volume_point(
 ///|
 pub fn NURBSUtils::volume_point(
   self : NURBSUtils,
-  degree_u : Int,
-  degree_v : Int,
-  degree_w : Int,
+  degree_u : Int32,
+  degree_v : Int32,
+  degree_w : Int32,
   knots_u : FixedArray[Double],
   knots_v : FixedArray[Double],
   knots_w : FixedArray[Double],

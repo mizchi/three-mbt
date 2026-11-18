@@ -22,14 +22,14 @@ pub fn GLTFParser::json(self : GLTFParser) -> Json raise SerializationError {
 ///|
 extern "js" fn GLTFParser::ffi_node_definition(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> Nullable[GLTFDefinition] =
   #| (self, index) => self.json.nodes?.[index]
 
 ///|
 pub fn GLTFParser::node_definition(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> GLTFDefinition? {
   self.ffi_node_definition(index).to_option()
 }
@@ -37,14 +37,14 @@ pub fn GLTFParser::node_definition(
 ///|
 extern "js" fn GLTFParser::ffi_mesh_definition(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> Nullable[GLTFDefinition] =
   #| (self, index) => self.json.meshes?.[index]
 
 ///|
 pub fn GLTFParser::mesh_definition(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> GLTFDefinition? {
   self.ffi_mesh_definition(index).to_option()
 }
@@ -52,14 +52,14 @@ pub fn GLTFParser::mesh_definition(
 ///|
 extern "js" fn GLTFParser::ffi_material_definition(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> Nullable[GLTFDefinition] =
   #| (self, index) => self.json.materials?.[index]
 
 ///|
 pub fn GLTFParser::material_definition(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> GLTFDefinition? {
   self.ffi_material_definition(index).to_option()
 }
@@ -67,14 +67,14 @@ pub fn GLTFParser::material_definition(
 ///|
 extern "js" fn GLTFParser::ffi_texture_definition(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> Nullable[GLTFDefinition] =
   #| (self, index) => self.json.textures?.[index]
 
 ///|
 pub fn GLTFParser::texture_definition(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> GLTFDefinition? {
   self.ffi_texture_definition(index).to_option()
 }
@@ -82,14 +82,14 @@ pub fn GLTFParser::texture_definition(
 ///|
 extern "js" fn GLTFParser::ffi_get_node(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> @js_async.Promise[Object3D] =
   #| (self, index) => Promise.resolve().then(() => self.getDependency("node",index))
 
 ///|
 pub async fn GLTFParser::get_node(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> Object3D raise LoadError {
   try {
     let value = self.ffi_get_node(index).wait()
@@ -102,14 +102,14 @@ pub async fn GLTFParser::get_node(
 ///|
 extern "js" fn GLTFParser::ffi_get_mesh(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> @js_async.Promise[Object3D] =
   #| (self, index) => Promise.resolve().then(() => self.getDependency("mesh",index))
 
 ///|
 pub async fn GLTFParser::get_mesh(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> Object3D raise LoadError {
   try {
     let value = self.ffi_get_mesh(index).wait()
@@ -122,14 +122,14 @@ pub async fn GLTFParser::get_mesh(
 ///|
 extern "js" fn GLTFParser::ffi_get_material(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> @js_async.Promise[Material] =
   #| (self, index) => Promise.resolve().then(() => self.getDependency("material",index))
 
 ///|
 pub async fn GLTFParser::get_material(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> Material raise LoadError {
   try {
     let value = self.ffi_get_material(index).wait()
@@ -142,14 +142,14 @@ pub async fn GLTFParser::get_material(
 ///|
 extern "js" fn GLTFParser::ffi_get_texture(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> @js_async.Promise[Texture] =
   #| (self, index) => Promise.resolve().then(() => self.getDependency("texture",index))
 
 ///|
 pub async fn GLTFParser::get_texture(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> Texture raise LoadError {
   try {
     let value = self.ffi_get_texture(index).wait()
@@ -162,14 +162,14 @@ pub async fn GLTFParser::get_texture(
 ///|
 extern "js" fn GLTFParser::ffi_get_accessor(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> @js_async.Promise[BufferAttribute] =
   #| (self, index) => Promise.resolve().then(() => self.getDependency("accessor",index))
 
 ///|
 pub async fn GLTFParser::get_accessor(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> BufferAttribute raise LoadError {
   try {
     let value = self.ffi_get_accessor(index).wait()
@@ -182,14 +182,14 @@ pub async fn GLTFParser::get_accessor(
 ///|
 extern "js" fn GLTFParser::ffi_get_buffer_view(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> @js_async.Promise[Bytes] =
   #| (self, index) => Promise.resolve().then(() => self.getDependency("bufferView",index).then(data=>new Uint8Array(data).slice()))
 
 ///|
 pub async fn GLTFParser::get_buffer_view(
   self : GLTFParser,
-  index : Int,
+  index : Int32,
 ) -> Bytes raise LoadError {
   try {
     let value = self.ffi_get_buffer_view(index).wait()

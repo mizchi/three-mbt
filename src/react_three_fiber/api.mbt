@@ -1,9 +1,10 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum Frameloop {
   Always
   Demand
   Never
-} derive(Eq, Debug)
+}
 
 ///|
 fn Frameloop::to_js(self : Frameloop) -> String {
@@ -39,7 +40,7 @@ pub fn RootState::set_frameloop(self : RootState, value : Frameloop) -> Unit {
 /// Call inside a component under Canvas. Positive priority takes over rendering.
 pub fn use_frame(
   callback : (RootState, Double) -> Unit,
-  priority? : Double = 0,
+  priority~ : Double = 0,
 ) -> Unit {
   ffi_use_frame(callback, priority)
 }
@@ -48,7 +49,7 @@ pub fn use_frame(
 /// Full useFrame callback, including the optional native WebXR frame.
 pub fn use_frame_xr(
   callback : (RootState, Double, XRFrame?) -> Unit,
-  priority? : Double = 0,
+  priority~ : Double = 0,
 ) -> Unit {
   ffi_use_frame_xr(
     fn(state, delta, frame) { callback(state, delta, frame.to_option()) },

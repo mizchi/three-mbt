@@ -7,7 +7,7 @@ pub type LineBasicMaterial
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn LineBasicMaterial::LineBasicMaterial(
-  color : Int,
+  color : Int32,
 ) -> LineBasicMaterial = "lineBasicMaterial"
 
 ///|
@@ -68,7 +68,7 @@ pub extern "js" fn LineBasicMaterial::set_fog(
   #| (self, value) => { self.fog = value; }
 
 ///|
-pub extern "js" fn LineBasicMaterial::id(self : LineBasicMaterial) -> Int =
+pub extern "js" fn LineBasicMaterial::id(self : LineBasicMaterial) -> Int32 =
   #| (self) => self.id
 
 ///|

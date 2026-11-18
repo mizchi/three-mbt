@@ -2,7 +2,7 @@
 
 ///|
 #module("@mizchi/three-mbt/constructors")
-pub extern "js" fn Color::from_hex(hex : Int) -> Color = "colorHex"
+pub extern "js" fn Color::from_hex(hex : Int32) -> Color = "colorHex"
 
 ///|
 pub extern "js" fn Color::r(self : Color) -> Double =
@@ -33,11 +33,11 @@ pub extern "js" fn Color::same_reference(self : Color, other : Color) -> Bool =
   #| (self, other) => self === other
 
 ///|
-pub extern "js" fn Color::set_hex(self : Color, hex : Int) -> Color =
+pub extern "js" fn Color::set_hex(self : Color, hex : Int32) -> Color =
   #| (self, hex) => self.setHex(hex)
 
 ///|
-pub extern "js" fn Color::get_hex(self : Color) -> Int =
+pub extern "js" fn Color::get_hex(self : Color) -> Int32 =
   #| (self) => self.getHex()
 
 ///|
@@ -72,7 +72,7 @@ pub extern "js" fn Color::multiply_scalar(
 pub extern "js" fn Color::from_array(
   self : Color,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> Color =
   #| (self, values, offset) => self.fromArray(values, offset)
 
@@ -84,7 +84,7 @@ pub extern "js" fn Color::to_array(self : Color) -> FixedArray[Double] =
 pub extern "js" fn Color::to_array_into(
   self : Color,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> FixedArray[Double] =
   #| (self, values, offset) => self.toArray(values, offset)
 
@@ -215,7 +215,7 @@ pub extern "js" fn Color::lerp_hsl(
 pub extern "js" fn Color::from_buffer_attribute(
   self : Color,
   attribute : BufferAttribute,
-  index : Int,
+  index : Int32,
 ) -> Color =
   #| (self, attribute, index) => self.fromBufferAttribute(attribute, index)
 

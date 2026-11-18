@@ -13,22 +13,22 @@ pub extern "js" fn Octree::layers(self : Octree) -> Layers =
   #| (self) => self.layers
 
 ///|
-pub extern "js" fn Octree::triangles_per_leaf(self : Octree) -> Int =
+pub extern "js" fn Octree::triangles_per_leaf(self : Octree) -> Int32 =
   #| (self) => self.trianglesPerLeaf
 
 ///|
 pub extern "js" fn Octree::set_triangles_per_leaf(
   self : Octree,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.trianglesPerLeaf = value; }
 
 ///|
-pub extern "js" fn Octree::max_level(self : Octree) -> Int =
+pub extern "js" fn Octree::max_level(self : Octree) -> Int32 =
   #| (self) => self.maxLevel
 
 ///|
-pub extern "js" fn Octree::set_max_level(self : Octree, value : Int) -> Unit =
+pub extern "js" fn Octree::set_max_level(self : Octree, value : Int32) -> Unit =
   #| (self, value) => { self.maxLevel = value; }
 
 ///|

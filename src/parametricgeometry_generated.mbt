@@ -8,8 +8,8 @@ pub type ParametricGeometry
 #module("@mizchi/three-mbt/modeling")
 pub extern "js" fn ParametricGeometry::ParametricGeometry(
   surface : (Double, Double, Vector3) -> Unit,
-  slices : Int,
-  stacks : Int,
+  slices : Int32,
+  stacks : Int32,
 ) -> ParametricGeometry = "parametricGeometry"
 
 ///|
@@ -37,7 +37,7 @@ pub fn ParametricGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn ParametricGeometry::id(self : ParametricGeometry) -> Int =
+pub extern "js" fn ParametricGeometry::id(self : ParametricGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -86,7 +86,7 @@ pub extern "js" fn ParametricGeometry::has_attribute(
 ///|
 pub extern "js" fn ParametricGeometry::set_indices(
   self : ParametricGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

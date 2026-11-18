@@ -7,7 +7,7 @@ pub type DirectionalLight
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn DirectionalLight::DirectionalLight(
-  color : Int,
+  color : Int32,
   intensity : Double,
 ) -> DirectionalLight = "directionalLight"
 
@@ -63,7 +63,7 @@ pub extern "js" fn DirectionalLight::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn DirectionalLight::id(self : DirectionalLight) -> Int =
+pub extern "js" fn DirectionalLight::id(self : DirectionalLight) -> Int32 =
   #| (self) => self.id
 
 ///|

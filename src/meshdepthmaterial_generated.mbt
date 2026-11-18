@@ -157,7 +157,7 @@ pub extern "js" fn MeshDepthMaterial::set_wireframe_linewidth(
   #| (self, value) => { self.wireframeLinewidth = value; }
 
 ///|
-pub extern "js" fn MeshDepthMaterial::id(self : MeshDepthMaterial) -> Int =
+pub extern "js" fn MeshDepthMaterial::id(self : MeshDepthMaterial) -> Int32 =
   #| (self) => self.id
 
 ///|

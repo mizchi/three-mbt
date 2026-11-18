@@ -2,10 +2,10 @@
 let current_state : Ref[@r3f.RootState?] = Ref(None)
 
 ///|
-let frames : Ref[Int] = Ref(0)
+let frames : Ref[Int32] = Ref(0)
 
 ///|
-let cleanups : Ref[Int] = Ref(0)
+let cleanups : Ref[Int32] = Ref(0)
 
 ///|
 fn spinning_box() -> @r3f.Node {
@@ -83,12 +83,12 @@ pub fn state() -> @r3f.RootState {
 }
 
 ///|
-pub fn frame_count() -> Int {
+pub fn frame_count() -> Int32 {
   frames.val
 }
 
 ///|
-pub fn cleanup_count() -> Int {
+pub fn cleanup_count() -> Int32 {
   cleanups.val
 }
 

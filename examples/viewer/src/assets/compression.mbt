@@ -2,7 +2,7 @@
 pub fn load_compressed(
   url : String,
   decoder_base : String,
-) -> @js_async.Promise[FixedArray[Int]] {
+) -> @js_async.Promise[FixedArray[Int32]] {
   @js_async.Promise::from_async(async fn() {
     let renderer = @three.WebGLRenderer(antialias=false)
     defer {
@@ -39,7 +39,7 @@ pub fn load_compressed(
     defer target.dispose()
     renderer.set_render_target(Some(target))
     renderer.render(scene, camera.as_camera())
-    let pixels = Bytes::new(32 * 32 * 4)
+    let pixels = Bytes::make(32 * 32 * 4, b'\x00')
     renderer.read_render_target_pixels(target, 0, 0, 32, 32, pixels)
     renderer.set_render_target(None)
     let mut sum = 0
@@ -63,9 +63,9 @@ pub fn load_compressed(
 ///|
 pub fn reject_invalid_assets(
   base : String,
-) -> @js_async.Promise[FixedArray[Int]] {
+) -> @js_async.Promise[FixedArray[Int32]] {
   @js_async.Promise::from_async(async fn() {
-    let results : FixedArray[Int] = [0, 0, 0, 0, 0]
+    let results : FixedArray[Int32] = [0, 0, 0, 0, 0]
     for i, name in ["draco.glb", "meshopt.glb", "basis.glb"] {
       results[i] = try {
         @three.GLTFLoader().load(base + name) |> ignore

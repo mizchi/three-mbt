@@ -12,7 +12,7 @@ Constructors are defined as `Type::Type` and called as `@three.Type(...)`.
 Add the MoonBit package to your project:
 
 ```sh
-moon add mizchi/three@0.1.3
+moon add mizchi/three@0.1.4
 ```
 
 The Mooncakes archive includes the JavaScript companion under `js/`, together
@@ -132,7 +132,7 @@ getters copy array containers; elements such as vectors remain live three.js ref
 
 ## Getting started
 
-Requires MoonBit (tested with `moonc v0.10.12` / `moon 0.1.20260904`), Node.js 24 or later, pnpm, and just.
+Requires MoonBit (tested with `moonc v0.10.21` / `moon 0.1.20261117`), Node.js 24 or later, pnpm, and just.
 Uses three.js `0.185.1`; the API audit is pinned to `@types/three` `0.185.4`.
 
 The repository is a MoonBit workspace defined by [`moon.work`](moon.work).
@@ -2018,7 +2018,7 @@ Other projects also need this companion package in addition to the MoonBit depen
 Install the MoonBit package from Mooncakes:
 
 ```sh
-moon add mizchi/three@0.1.3
+moon add mizchi/three@0.1.4
 ```
 
 The companion is included in the same Mooncakes version. Link to the installed
@@ -2036,7 +2036,7 @@ the local library checkout's `js/` directory:
 members = ["three-mbt", "my-app"]
 ```
 
-Add `import { "mizchi/three@0.1.3" }` to the consuming project's `moon.mod` to use the local
+Add `import { "mizchi/three@0.1.4" }` to the consuming project's `moon.mod` to use the local
 implementation from the workspace. In browsers, bundle the generated ESM or configure an import map
 that resolves `@mizchi/three-mbt/constructors`, `@mizchi/three-mbt/loaders`,
 `@mizchi/three-mbt/events`, `@mizchi/three-mbt/controls`, `@mizchi/three-mbt/postprocessing`,

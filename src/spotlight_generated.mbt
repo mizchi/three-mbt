@@ -7,7 +7,7 @@ pub type SpotLight
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn SpotLight::SpotLight(
-  color : Int,
+  color : Int32,
   intensity : Double,
   distance : Double,
   angle : Double,
@@ -136,7 +136,7 @@ pub extern "js" fn SpotLight::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn SpotLight::id(self : SpotLight) -> Int =
+pub extern "js" fn SpotLight::id(self : SpotLight) -> Int32 =
   #| (self) => self.id
 
 ///|

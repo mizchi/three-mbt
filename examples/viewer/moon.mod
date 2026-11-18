@@ -11,9 +11,9 @@ preferred_target = "js"
 description = "Browser demos and integration examples for mizchi/three"
 
 import {
-  "mizchi/three@0.1.3",
+  "mizchi/three@0.1.4",
   "mizchi/luna_three@0.1.0",
-  "mizchi/luna@0.24.1",
-  "mizchi/signals@0.6.5",
-  "moonbitlang/async@0.21.2",
+  "mizchi/luna@0.25.2",
+  "mizchi/signals@0.6.6",
+  "moonbitlang/async@0.22.5",
 }

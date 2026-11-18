@@ -6,7 +6,7 @@ pub type Fog
 
 ///|
 #module("@mizchi/three-mbt/constructors")
-pub extern "js" fn Fog::Fog(color : Int, near : Double, far : Double) -> Fog = "fog"
+pub extern "js" fn Fog::Fog(color : Int32, near : Double, far : Double) -> Fog = "fog"
 
 ///|
 pub extern "js" fn Fog::color(self : Fog) -> Color =

@@ -12,7 +12,7 @@ pub extern "js" fn SimplifyModifier::SimplifyModifier() -> SimplifyModifier = "s
 extern "js" fn SimplifyModifier::ffi_modify(
   self : SimplifyModifier,
   geometry : BufferGeometry,
-  vertices_to_remove : Int,
+  vertices_to_remove : Int32,
 ) -> JsResult[BufferGeometry] =
   #| (self, geometry, vertices_to_remove) => { try { return { ok: true, value: (() => self.modify(geometry, vertices_to_remove))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
@@ -20,7 +20,7 @@ extern "js" fn SimplifyModifier::ffi_modify(
 pub fn SimplifyModifier::modify(
   self : SimplifyModifier,
   geometry : BufferGeometry,
-  vertices_to_remove : Int,
+  vertices_to_remove : Int32,
 ) -> BufferGeometry raise ModelingError {
   match self.ffi_modify(geometry, vertices_to_remove).into_result() {
     Ok(value) => value

@@ -17,7 +17,7 @@ extern "js" fn Curve3::ffi_get_point(
 pub fn Curve3::get_point(
   self : Curve3,
   t : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_point(t, target)
 }
@@ -35,7 +35,7 @@ extern "js" fn Curve3::ffi_get_point_at(
 pub fn Curve3::get_point_at(
   self : Curve3,
   u : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_point_at(u, target)
 }
@@ -53,7 +53,7 @@ extern "js" fn Curve3::ffi_get_tangent(
 pub fn Curve3::get_tangent(
   self : Curve3,
   t : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_tangent(t, target)
 }
@@ -71,7 +71,7 @@ extern "js" fn Curve3::ffi_get_tangent_at(
 pub fn Curve3::get_tangent_at(
   self : Curve3,
   u : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_tangent_at(u, target)
 }
@@ -79,14 +79,14 @@ pub fn Curve3::get_tangent_at(
 ///|
 pub extern "js" fn Curve3::get_points(
   self : Curve3,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector3] =
   #| (self, divisions) => self.getPoints(divisions)
 
 ///|
 pub extern "js" fn Curve3::get_spaced_points(
   self : Curve3,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector3] =
   #| (self, divisions) => self.getSpacedPoints(divisions)
 
@@ -99,20 +99,20 @@ pub extern "js" fn Curve3::update_arc_lengths(self : Curve3) -> Unit =
   #| (self) => self.updateArcLengths()
 
 ///|
-pub extern "js" fn Curve3::arc_length_divisions(self : Curve3) -> Int =
+pub extern "js" fn Curve3::arc_length_divisions(self : Curve3) -> Int32 =
   #| (self) => self.arcLengthDivisions
 
 ///|
 pub extern "js" fn Curve3::set_arc_length_divisions(
   self : Curve3,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.arcLengthDivisions = value; }
 
 ///|
 pub extern "js" fn Curve3::get_lengths(
   self : Curve3,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Double] =
   #| (self, divisions) => self.getLengths(divisions).slice()
 
@@ -141,7 +141,7 @@ pub extern "js" fn Curve3::copy(self : Curve3, source : Curve3) -> Curve3 =
 ///|
 pub extern "js" fn Curve3::compute_frenet_frames(
   self : Curve3,
-  segments : Int,
+  segments : Int32,
   closed : Bool,
 ) -> FrenetFrames =
   #| (self, segments, closed) => self.computeFrenetFrames(segments, closed)

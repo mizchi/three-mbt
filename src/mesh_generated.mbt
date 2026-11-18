@@ -18,7 +18,7 @@ pub extern "js" fn Mesh::update_morph_targets(self : Mesh) -> Unit =
 ///|
 pub extern "js" fn Mesh::get_vertex_position(
   self : Mesh,
-  index : Int,
+  index : Int32,
   target : Vector3,
 ) -> Vector3 =
   #| (self, index, target) => self.getVertexPosition(index, target)
@@ -37,30 +37,30 @@ pub extern "js" fn Mesh::morph_target_influences(
 extern "js" fn Mesh::ffi_morph_target_index(
   self : Mesh,
   name : String,
-) -> Nullable[Int] =
+) -> Nullable[Int32] =
   #| (self, name) => self.morphTargetDictionary && Object.hasOwn(self.morphTargetDictionary, name) ? self.morphTargetDictionary[name] : null
 
 ///|
-pub fn Mesh::morph_target_index(self : Mesh, name : String) -> Int? {
+pub fn Mesh::morph_target_index(self : Mesh, name : String) -> Int32? {
   self.ffi_morph_target_index(name).to_option()
 }
 
 ///|
 extern "js" fn Mesh::ffi_morph_influence(
   self : Mesh,
-  index : Int,
+  index : Int32,
 ) -> Nullable[Double] =
   #| (self, index) => index >= 0 && index < (self.morphTargetInfluences?.length ?? 0) ? self.morphTargetInfluences[index] : null
 
 ///|
-pub fn Mesh::morph_influence(self : Mesh, index : Int) -> Double? {
+pub fn Mesh::morph_influence(self : Mesh, index : Int32) -> Double? {
   self.ffi_morph_influence(index).to_option()
 }
 
 ///|
 pub extern "js" fn Mesh::set_morph_influence(
   self : Mesh,
-  index : Int,
+  index : Int32,
   weight : Double,
 ) -> Bool =
   #| (self, index, weight) => { if (index < 0 || index >= (self.morphTargetInfluences?.length ?? 0)) return false; self.morphTargetInfluences[index] = weight; return true; }
@@ -119,7 +119,7 @@ pub extern "js" fn Mesh::set_receive_shadow(self : Mesh, value : Bool) -> Unit =
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn Mesh::id(self : Mesh) -> Int =
+pub extern "js" fn Mesh::id(self : Mesh) -> Int32 =
   #| (self) => self.id
 
 ///|

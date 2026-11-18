@@ -5,35 +5,35 @@
 pub type RendererInfo
 
 ///|
-pub extern "js" fn RendererInfo::calls(self : RendererInfo) -> Int =
+pub extern "js" fn RendererInfo::calls(self : RendererInfo) -> Int32 =
   #| (self) => self.render.calls
 
 ///|
-pub extern "js" fn RendererInfo::triangles(self : RendererInfo) -> Int =
+pub extern "js" fn RendererInfo::triangles(self : RendererInfo) -> Int32 =
   #| (self) => self.render.triangles
 
 ///|
-pub extern "js" fn RendererInfo::points(self : RendererInfo) -> Int =
+pub extern "js" fn RendererInfo::points(self : RendererInfo) -> Int32 =
   #| (self) => self.render.points
 
 ///|
-pub extern "js" fn RendererInfo::lines(self : RendererInfo) -> Int =
+pub extern "js" fn RendererInfo::lines(self : RendererInfo) -> Int32 =
   #| (self) => self.render.lines
 
 ///|
-pub extern "js" fn RendererInfo::frame(self : RendererInfo) -> Int =
+pub extern "js" fn RendererInfo::frame(self : RendererInfo) -> Int32 =
   #| (self) => self.render.frame
 
 ///|
-pub extern "js" fn RendererInfo::geometries(self : RendererInfo) -> Int =
+pub extern "js" fn RendererInfo::geometries(self : RendererInfo) -> Int32 =
   #| (self) => self.memory.geometries
 
 ///|
-pub extern "js" fn RendererInfo::textures(self : RendererInfo) -> Int =
+pub extern "js" fn RendererInfo::textures(self : RendererInfo) -> Int32 =
   #| (self) => self.memory.textures
 
 ///|
-pub extern "js" fn RendererInfo::program_count(self : RendererInfo) -> Int =
+pub extern "js" fn RendererInfo::program_count(self : RendererInfo) -> Int32 =
   #| (self) => self.programs?.length ?? 0
 
 ///|

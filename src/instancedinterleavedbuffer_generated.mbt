@@ -8,8 +8,8 @@ pub type InstancedInterleavedBuffer
 #module("@mizchi/three-mbt/geometry")
 pub extern "js" fn InstancedInterleavedBuffer::InstancedInterleavedBuffer(
   values : FixedArray[Double],
-  stride : Int,
-  mesh_per_attribute : Int,
+  stride : Int32,
+  mesh_per_attribute : Int32,
 ) -> InstancedInterleavedBuffer = "instancedInterleavedBuffer"
 
 ///|
@@ -20,12 +20,12 @@ pub fn InstancedInterleavedBuffer::as_interleaved_buffer(
 ///|
 pub extern "js" fn InstancedInterleavedBuffer::mesh_per_attribute(
   self : InstancedInterleavedBuffer,
-) -> Int =
+) -> Int32 =
   #| (self) => self.meshPerAttribute
 
 ///|
 pub extern "js" fn InstancedInterleavedBuffer::set_mesh_per_attribute(
   self : InstancedInterleavedBuffer,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.meshPerAttribute = value; }

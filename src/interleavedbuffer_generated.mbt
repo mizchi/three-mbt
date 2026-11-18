@@ -8,15 +8,15 @@ pub type InterleavedBuffer
 #module("@mizchi/three-mbt/geometry")
 pub extern "js" fn InterleavedBuffer::InterleavedBuffer(
   values : FixedArray[Double],
-  stride : Int,
+  stride : Int32,
 ) -> InterleavedBuffer = "interleavedBuffer"
 
 ///|
-pub extern "js" fn InterleavedBuffer::count(self : InterleavedBuffer) -> Int =
+pub extern "js" fn InterleavedBuffer::count(self : InterleavedBuffer) -> Int32 =
   #| (self) => self.count
 
 ///|
-pub extern "js" fn InterleavedBuffer::stride(self : InterleavedBuffer) -> Int =
+pub extern "js" fn InterleavedBuffer::stride(self : InterleavedBuffer) -> Int32 =
   #| (self) => self.stride
 
 ///|
@@ -35,8 +35,8 @@ pub extern "js" fn InterleavedBuffer::set_usage(
 ///|
 pub extern "js" fn InterleavedBuffer::add_update_range(
   self : InterleavedBuffer,
-  start : Int,
-  count : Int,
+  start : Int32,
+  count : Int32,
 ) -> Unit =
   #| (self, start, count) => self.addUpdateRange(start, count)
 
@@ -65,7 +65,9 @@ pub extern "js" fn InterleavedBuffer::mark_needs_update(
   #| (self) => { self.needsUpdate = true; }
 
 ///|
-pub extern "js" fn InterleavedBuffer::version(self : InterleavedBuffer) -> Int =
+pub extern "js" fn InterleavedBuffer::version(
+  self : InterleavedBuffer,
+) -> Int32 =
   #| (self) => self.version
 
 ///|
@@ -76,7 +78,7 @@ pub extern "js" fn InterleavedBuffer::uuid(self : InterleavedBuffer) -> String =
 pub extern "js" fn InterleavedBuffer::set(
   self : InterleavedBuffer,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> InterleavedBuffer =
   #| (self, values, offset) => self.set(values, offset)
 
@@ -90,9 +92,9 @@ pub extern "js" fn InterleavedBuffer::copy(
 ///|
 pub extern "js" fn InterleavedBuffer::copy_at(
   self : InterleavedBuffer,
-  index : Int,
+  index : Int32,
   source : InterleavedBuffer,
-  source_index : Int,
+  source_index : Int32,
 ) -> InterleavedBuffer =
   #| (self, index, source, source_index) => self.copyAt(index, source, source_index)
 

@@ -74,11 +74,14 @@ pub extern "js" fn Texture::set_flip_y(self : Texture, value : Bool) -> Unit =
   #| (self, value) => { self.flipY = value; }
 
 ///|
-pub extern "js" fn Texture::anisotropy(self : Texture) -> Int =
+pub extern "js" fn Texture::anisotropy(self : Texture) -> Int32 =
   #| (self) => self.anisotropy
 
 ///|
-pub extern "js" fn Texture::set_anisotropy(self : Texture, value : Int) -> Unit =
+pub extern "js" fn Texture::set_anisotropy(
+  self : Texture,
+  value : Int32,
+) -> Unit =
   #| (self, value) => { self.anisotropy = value; }
 
 ///|
@@ -165,13 +168,13 @@ pub extern "js" fn Texture::set_generate_mipmaps(
   #| (self, value) => { self.generateMipmaps = value; }
 
 ///|
-pub extern "js" fn Texture::unpack_alignment(self : Texture) -> Int =
+pub extern "js" fn Texture::unpack_alignment(self : Texture) -> Int32 =
   #| (self) => self.unpackAlignment
 
 ///|
 pub extern "js" fn Texture::set_unpack_alignment(
   self : Texture,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.unpackAlignment = value; }
 
@@ -209,11 +212,11 @@ pub fn Texture::to_json_string(
 }
 
 ///|
-pub extern "js" fn Texture::channel(self : Texture) -> Int =
+pub extern "js" fn Texture::channel(self : Texture) -> Int32 =
   #| (self) => self.channel
 
 ///|
-pub extern "js" fn Texture::set_channel(self : Texture, value : Int) -> Unit =
+pub extern "js" fn Texture::set_channel(self : Texture, value : Int32) -> Unit =
   #| (self, value) => { self.channel = value; }
 
 ///|
@@ -253,8 +256,8 @@ pub extern "js" fn Texture::set_source(self : Texture, source : Source) -> Unit 
 ///|
 pub extern "js" fn Texture::add_update_range(
   self : Texture,
-  start : Int,
-  count : Int,
+  start : Int32,
+  count : Int32,
 ) -> Unit =
   #| (self, start, count) => self.addUpdateRange(start, count)
 
@@ -271,7 +274,7 @@ pub extern "js" fn Texture::update_ranges(
 ///|
 extern "js" fn Texture::ffi_write_rgba(
   self : Texture,
-  start : Int,
+  start : Int32,
   data : Bytes,
 ) -> JsResult[Unit] =
   #| (self, start, data) => { try { return { ok: true, value: (() => { const target = self.source.data?.data; if (!(target instanceof Uint8Array) || self.format !== 1023 || self.type !== 1009 || start < 0 || start + data.length > target.length) throw new RangeError("RGBA8 texture update is out of bounds or has incompatible storage"); target.set(data,start); self.addUpdateRange(start,data.length); self.needsUpdate = true; })() }; } catch (error) { return { ok: false, error: String(error) }; } }
@@ -279,7 +282,7 @@ extern "js" fn Texture::ffi_write_rgba(
 ///|
 pub fn Texture::write_rgba(
   self : Texture,
-  start : Int,
+  start : Int32,
   data : Bytes,
 ) -> Unit raise ModelingError {
   match self.ffi_write_rgba(start, data).into_result() {

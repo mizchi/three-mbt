@@ -8,7 +8,7 @@ let tail_angle : @signals.Signal[Double] = @reactivity.signal(0)
 let eyes_open : @signals.Signal[Double] = @reactivity.signal(1)
 
 ///|
-let palette : @signals.Signal[Int] = @reactivity.signal(0)
+let palette : @signals.Signal[Int32] = @reactivity.signal(0)
 
 ///|
 let base_tail : Ref[Double] = Ref(0)
@@ -69,7 +69,7 @@ pub fn mount(scene : @three.Scene) -> Unit {
 }
 
 ///|
-pub fn set_palette(value : Int) -> Unit {
+pub fn set_palette(value : Int32) -> Unit {
   palette.set(value.clamp(min=0, max=2))
 }
 

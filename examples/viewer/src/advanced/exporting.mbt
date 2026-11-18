@@ -1,5 +1,5 @@
 ///|
-pub fn export_roundtrip() -> @js_async.Promise[FixedArray[Int]] {
+pub fn export_roundtrip() -> @js_async.Promise[FixedArray[Int32]] {
   @js_async.Promise::from_async(async fn() {
     let scene = @three.Scene()
     let geometry = @three.BoxGeometry(1, 1, 1).as_buffer_geometry()

@@ -7,8 +7,10 @@ pub type UVGenerator
 ///|
 #module("@mizchi/three-mbt/modeling-edit")
 pub extern "js" fn UVGenerator::UVGenerator(
-  top : (ExtrudeGeometry, UVVertices, Int, Int, Int) -> FixedArray[Vector2],
-  side : (ExtrudeGeometry, UVVertices, Int, Int, Int, Int) -> FixedArray[
+  top : (ExtrudeGeometry, UVVertices, Int32, Int32, Int32) -> FixedArray[
+    Vector2,
+  ],
+  side : (ExtrudeGeometry, UVVertices, Int32, Int32, Int32, Int32) -> FixedArray[
     Vector2,
   ],
 ) -> UVGenerator = "uVGenerator"

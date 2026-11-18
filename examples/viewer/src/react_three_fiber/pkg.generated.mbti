@@ -9,11 +9,11 @@ import {
 // Values
 pub fn app(String) -> @mizchi/three/react_three_fiber.Node
 
-pub fn cleanup_count() -> Int
+pub fn cleanup_count() -> Int32
 
 pub fn clear_asset_cache(String) -> Unit
 
-pub fn frame_count() -> Int
+pub fn frame_count() -> Int32
 
 pub fn mount_manual(@three.Canvas) -> @js_async.Promise[@mizchi/three/react_three_fiber.FiberRoot]
 

@@ -1,5 +1,5 @@
 ///|
-let rings : @signals.Signal[Int] = @reactivity.signal(5)
+let rings : @signals.Signal[Int32] = @reactivity.signal(5)
 
 ///|
 let radius : @signals.Signal[Double] = @reactivity.signal(1.2)
@@ -84,7 +84,7 @@ pub fn mount(scene : @three.Scene) -> Unit {
 }
 
 ///|
-pub fn set_ring_count(count : Int) -> Unit {
+pub fn set_ring_count(count : Int32) -> Unit {
   rings.set(count.clamp(min=2, max=9))
 }
 

@@ -1,5 +1,5 @@
 ///|
-pub fn render_patch() -> FixedArray[Int] {
+pub fn render_patch() -> FixedArray[Int32] {
   let geometry = @three.PlaneGeometry(2, 2).as_buffer_geometry()
   defer geometry.dispose()
   let material = @three.MeshBasicMaterial(0xffffff).as_material()
@@ -45,7 +45,7 @@ pub fn render_patch() -> FixedArray[Int] {
   defer target.dispose()
   renderer.set_render_target(Some(target))
   renderer.render(scene, camera.as_camera())
-  let pixel = Bytes::new(4)
+  let pixel = Bytes::make(4, b'\x00')
   renderer.read_render_target_pixels(target, 0, 0, 1, 1, pixel)
   [
     pixel[0].to_int(),
@@ -84,11 +84,11 @@ pub fn render_partial() -> @js_async.Promise[Bytes] {
     defer target.dispose()
     renderer.set_render_target(Some(target))
     renderer.render(scene, camera.as_camera())
-    let before = Bytes::new(4)
+    let before = Bytes::make(4, b'\x00')
     renderer.read_render_target_pixels(target, 0, 0, 1, 1, before)
     texture.write_rgba(0, b"\x00\xff\x00\xff")
     renderer.render(scene, camera.as_camera())
-    let after = Bytes::new(4)
+    let after = Bytes::make(4, b'\x00')
     renderer.read_render_target_pixels(target, 0, 0, 1, 1, after)
     before + after
   })
@@ -132,14 +132,14 @@ pub fn render_mipmaps() -> @js_async.Promise[Bytes] {
     defer target.dispose()
     renderer.set_render_target(Some(target))
     renderer.render(scene, camera.as_camera())
-    let pixel = Bytes::new(4)
+    let pixel = Bytes::make(4, b'\x00')
     renderer.read_render_target_pixels(target, 0, 0, 1, 1, pixel)
     pixel
   })
 }
 
 ///|
-pub fn load_3mf(url : String) -> @js_async.Promise[Int] {
+pub fn load_3mf(url : String) -> @js_async.Promise[Int32] {
   @js_async.Promise::from_async(async fn() {
     let group = @three.ThreeMFLoader().load(url)
     let count = Ref(0)

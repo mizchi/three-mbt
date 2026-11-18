@@ -57,7 +57,7 @@ pub extern "js" fn HemisphereLightHelper::set_receive_shadow(
 ///|
 pub extern "js" fn HemisphereLightHelper::id(
   self : HemisphereLightHelper,
-) -> Int =
+) -> Int32 =
   #| (self) => self.id
 
 ///|

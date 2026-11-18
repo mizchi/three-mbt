@@ -7,7 +7,7 @@ pub type MeshPhysicalMaterial
 ///|
 #module("@mizchi/three-mbt/constructors")
 extern "js" fn MeshPhysicalMaterial::ffi_create_MeshPhysicalMaterial(
-  color : Int,
+  color : Int32,
   roughness : Double,
   metalness : Double,
   flat_shading : Bool,
@@ -15,10 +15,10 @@ extern "js" fn MeshPhysicalMaterial::ffi_create_MeshPhysicalMaterial(
 
 ///|
 pub fn MeshPhysicalMaterial::MeshPhysicalMaterial(
-  color : Int,
-  roughness? : Double = 1,
-  metalness? : Double = 0,
-  flat_shading? : Bool = false,
+  color : Int32,
+  roughness~ : Double = 1,
+  metalness~ : Double = 0,
+  flat_shading~ : Bool = false,
 ) -> MeshPhysicalMaterial {
   MeshPhysicalMaterial::ffi_create_MeshPhysicalMaterial(
     color, roughness, metalness, flat_shading,
@@ -605,7 +605,9 @@ pub fn MeshPhysicalMaterial::set_anisotropy_map(
 }
 
 ///|
-pub extern "js" fn MeshPhysicalMaterial::id(self : MeshPhysicalMaterial) -> Int =
+pub extern "js" fn MeshPhysicalMaterial::id(
+  self : MeshPhysicalMaterial,
+) -> Int32 =
   #| (self) => self.id
 
 ///|

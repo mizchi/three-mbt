@@ -45,47 +45,47 @@ pub extern "js" fn GLTFLoaderPlugin::set_after_root_async(
 ///|
 pub extern "js" fn GLTFLoaderPlugin::set_load_node(
   self : GLTFLoaderPlugin,
-  matches : (Int) -> Bool,
-  callback : (Int) -> @js_async.Promise[Object3D],
+  matches : (Int32) -> Bool,
+  callback : (Int32) -> @js_async.Promise[Object3D],
 ) -> Unit =
   #| (self, matches, callback) => { self.loadNode=index=>matches(index)?callback(index):null; }
 
 ///|
 pub extern "js" fn GLTFLoaderPlugin::set_load_mesh(
   self : GLTFLoaderPlugin,
-  matches : (Int) -> Bool,
-  callback : (Int) -> @js_async.Promise[Object3D],
+  matches : (Int32) -> Bool,
+  callback : (Int32) -> @js_async.Promise[Object3D],
 ) -> Unit =
   #| (self, matches, callback) => { self.loadMesh=index=>matches(index)?callback(index):null; }
 
 ///|
 pub extern "js" fn GLTFLoaderPlugin::set_load_material(
   self : GLTFLoaderPlugin,
-  matches : (Int) -> Bool,
-  callback : (Int) -> @js_async.Promise[Material],
+  matches : (Int32) -> Bool,
+  callback : (Int32) -> @js_async.Promise[Material],
 ) -> Unit =
   #| (self, matches, callback) => { self.loadMaterial=index=>matches(index)?callback(index):null; }
 
 ///|
 pub extern "js" fn GLTFLoaderPlugin::set_load_texture(
   self : GLTFLoaderPlugin,
-  matches : (Int) -> Bool,
-  callback : (Int) -> @js_async.Promise[Texture],
+  matches : (Int32) -> Bool,
+  callback : (Int32) -> @js_async.Promise[Texture],
 ) -> Unit =
   #| (self, matches, callback) => { self.loadTexture=index=>matches(index)?callback(index):null; }
 
 ///|
 pub extern "js" fn GLTFLoaderPlugin::set_load_attachment(
   self : GLTFLoaderPlugin,
-  matches : (Int) -> Bool,
-  callback : (Int) -> @js_async.Promise[Object3D],
+  matches : (Int32) -> Bool,
+  callback : (Int32) -> @js_async.Promise[Object3D],
 ) -> Unit =
   #| (self, matches, callback) => { self.createNodeAttachment=index=>matches(index)?callback(index):null; }
 
 ///|
 pub extern "js" fn GLTFLoaderPlugin::set_load_buffer_view(
   self : GLTFLoaderPlugin,
-  matches : (Int) -> Bool,
-  callback : (Int) -> @js_async.Promise[Bytes],
+  matches : (Int32) -> Bool,
+  callback : (Int32) -> @js_async.Promise[Bytes],
 ) -> Unit =
   #| (self, matches, callback) => { self.loadBufferView=index=>matches(index)?callback(index).then(data=>data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength)):null; }

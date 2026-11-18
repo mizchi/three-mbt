@@ -6,23 +6,23 @@ import {
 }
 
 // Values
-pub fn decompress_texture(String) -> @js_async.Promise[FixedArray[Int]]
+pub fn decompress_texture(String) -> @js_async.Promise[FixedArray[Int32]]
 
-pub fn load_formats(Int, String) -> @js_async.Promise[Int]
+pub fn load_formats(Int32, String) -> @js_async.Promise[Int32]
 
-pub fn plugin_roundtrip() -> @js_async.Promise[FixedArray[Int]]
+pub fn plugin_roundtrip() -> @js_async.Promise[FixedArray[Int32]]
 
 pub fn render_copies() -> Bytes
 
-pub fn render_effect(Int) -> @js_async.Promise[Bytes]
+pub fn render_effect(Int32) -> @js_async.Promise[Bytes]
 
-pub fn render_helpers() -> FixedArray[Int]
+pub fn render_helpers() -> FixedArray[Int32]
 
 pub fn render_ubo() -> Bytes
 
 pub fn rig_clip(String) -> @js_async.Promise[Double]
 
-pub fn texture_exports() -> @js_async.Promise[FixedArray[Int]]
+pub fn texture_exports() -> @js_async.Promise[FixedArray[Int32]]
 
 // Errors
 

@@ -75,7 +75,7 @@ pub fn render_triangle() -> Bytes {
   controls.dispose()
   renderer.set_render_target(Some(target))
   renderer.render(scene, camera.as_camera())
-  let pixel = Bytes::new(4)
+  let pixel = Bytes::make(4, b'\x00')
   renderer.read_render_target_pixels(target, 32, 32, 1, 1, pixel)
   renderer.set_render_target(None)
   pixel
@@ -133,7 +133,7 @@ pub fn render_model(url : String) -> @js_async.Promise[Bytes] {
     defer target.dispose()
     renderer.set_render_target(Some(target))
     renderer.render(scene, camera.as_camera())
-    let pixel = Bytes::new(4)
+    let pixel = Bytes::make(4, b'\x00')
     renderer.read_render_target_pixels(target, 32, 32, 1, 1, pixel)
     renderer.set_render_target(None)
     pixel

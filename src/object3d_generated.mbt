@@ -53,13 +53,13 @@ pub extern "js" fn Object3D::set_frustum_culled(
   #| (self, value) => { self.frustumCulled = value; }
 
 ///|
-pub extern "js" fn Object3D::render_order(self : Object3D) -> Int =
+pub extern "js" fn Object3D::render_order(self : Object3D) -> Int32 =
   #| (self) => self.renderOrder
 
 ///|
 pub extern "js" fn Object3D::set_render_order(
   self : Object3D,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.renderOrder = value; }
 
@@ -102,7 +102,7 @@ pub fn Object3D::as_light(self : Object3D) -> Light? {
 }
 
 ///|
-pub extern "js" fn Object3D::id(self : Object3D) -> Int =
+pub extern "js" fn Object3D::id(self : Object3D) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -537,12 +537,12 @@ pub extern "js" fn Object3D::translate_on_axis(
 ///|
 extern "js" fn Object3D::ffi_get_object_by_id(
   self : Object3D,
-  id : Int,
+  id : Int32,
 ) -> Nullable[Object3D] =
   #| (self, id) => self.getObjectById(id)
 
 ///|
-pub fn Object3D::get_object_by_id(self : Object3D, id : Int) -> Object3D? {
+pub fn Object3D::get_object_by_id(self : Object3D, id : Int32) -> Object3D? {
   self.ffi_get_object_by_id(id).to_option()
 }
 

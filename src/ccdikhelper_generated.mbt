@@ -34,7 +34,7 @@ pub extern "js" fn CCDIKHelper::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn CCDIKHelper::id(self : CCDIKHelper) -> Int =
+pub extern "js" fn CCDIKHelper::id(self : CCDIKHelper) -> Int32 =
   #| (self) => self.id
 
 ///|

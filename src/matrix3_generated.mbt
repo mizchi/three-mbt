@@ -68,7 +68,7 @@ pub extern "js" fn Matrix3::elements(self : Matrix3) -> FixedArray[Double] =
 pub extern "js" fn Matrix3::from_array(
   self : Matrix3,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> Matrix3 =
   #| (self, values, offset) => self.fromArray(values, offset)
 
@@ -80,7 +80,7 @@ pub extern "js" fn Matrix3::to_array(self : Matrix3) -> FixedArray[Double] =
 pub extern "js" fn Matrix3::to_array_into(
   self : Matrix3,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> FixedArray[Double] =
   #| (self, values, offset) => self.toArray(values, offset)
 

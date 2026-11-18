@@ -69,13 +69,13 @@ pub extern "js" fn LightShadow::mark_needs_update(self : LightShadow) -> Unit =
   #| (self) => { self.needsUpdate = true; }
 
 ///|
-pub extern "js" fn LightShadow::blur_samples(self : LightShadow) -> Int =
+pub extern "js" fn LightShadow::blur_samples(self : LightShadow) -> Int32 =
   #| (self) => self.blurSamples
 
 ///|
 pub extern "js" fn LightShadow::set_blur_samples(
   self : LightShadow,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.blurSamples = value; }
 
@@ -95,7 +95,7 @@ pub extern "js" fn LightShadow::matrix(self : LightShadow) -> Matrix4 =
   #| (self) => self.matrix
 
 ///|
-pub extern "js" fn LightShadow::get_viewport_count(self : LightShadow) -> Int =
+pub extern "js" fn LightShadow::get_viewport_count(self : LightShadow) -> Int32 =
   #| (self) => self.getViewportCount()
 
 ///|
@@ -112,7 +112,7 @@ pub extern "js" fn LightShadow::update_matrices(
 ///|
 pub extern "js" fn LightShadow::get_viewport(
   self : LightShadow,
-  index : Int,
+  index : Int32,
 ) -> Vector4 =
   #| (self, index) => self.getViewport(index)
 

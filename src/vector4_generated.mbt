@@ -85,7 +85,7 @@ pub extern "js" fn Vector4::apply_matrix4(
 pub extern "js" fn Vector4::from_array(
   self : Vector4,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> Vector4 =
   #| (self, values, offset) => self.fromArray(values, offset)
 
@@ -97,7 +97,7 @@ pub extern "js" fn Vector4::to_array(self : Vector4) -> FixedArray[Double] =
 pub extern "js" fn Vector4::to_array_into(
   self : Vector4,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> FixedArray[Double] =
   #| (self, values, offset) => self.toArray(values, offset)
 
@@ -124,7 +124,7 @@ pub extern "js" fn Vector4::set_w(self : Vector4, value : Double) -> Vector4 =
 ///|
 pub extern "js" fn Vector4::set_component(
   self : Vector4,
-  index : Int,
+  index : Int32,
   value : Double,
 ) -> Vector4 =
   #| (self, index, value) => self.setComponent(index, value)
@@ -132,7 +132,7 @@ pub extern "js" fn Vector4::set_component(
 ///|
 pub extern "js" fn Vector4::get_component(
   self : Vector4,
-  index : Int,
+  index : Int32,
 ) -> Double =
   #| (self, index) => self.getComponent(index)
 
@@ -287,7 +287,7 @@ pub extern "js" fn Vector4::equals(self : Vector4, other : Vector4) -> Bool =
 pub extern "js" fn Vector4::from_buffer_attribute(
   self : Vector4,
   attribute : BufferAttribute,
-  index : Int,
+  index : Int32,
 ) -> Vector4 =
   #| (self, attribute, index) => self.fromBufferAttribute(attribute, index)
 

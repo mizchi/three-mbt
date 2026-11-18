@@ -1,5 +1,5 @@
 ///|
-pub fn render_stencil() -> FixedArray[Int] {
+pub fn render_stencil() -> FixedArray[Int32] {
   let renderer = @three.WebGLRenderer(antialias=false)
   defer {
     renderer.dispose()
@@ -36,8 +36,8 @@ pub fn render_stencil() -> FixedArray[Int] {
   scene.as_object3d().add(mask).add(color) |> ignore
   renderer.set_render_target(Some(target))
   renderer.render(scene, camera.as_camera())
-  let center = Bytes::new(4)
-  let outside = Bytes::new(4)
+  let center = Bytes::make(4, b'\x00')
+  let outside = Bytes::make(4, b'\x00')
   renderer.read_render_target_pixels(target, 16, 16, 1, 1, center)
   renderer.read_render_target_pixels(target, 4, 16, 1, 1, outside)
   scene.as_object3d().remove(mask) |> ignore
@@ -46,8 +46,8 @@ pub fn render_stencil() -> FixedArray[Int] {
   color_material.set_clipping_planes([@three.Plane(@three.Vector3(1, 0, 0), 0)])
   color_material.mark_needs_update()
   renderer.render(scene, camera.as_camera())
-  let left = Bytes::new(4)
-  let right = Bytes::new(4)
+  let left = Bytes::make(4, b'\x00')
+  let right = Bytes::make(4, b'\x00')
   renderer.read_render_target_pixels(target, 4, 16, 1, 1, left)
   renderer.read_render_target_pixels(target, 28, 16, 1, 1, right)
   renderer.set_render_target(None)

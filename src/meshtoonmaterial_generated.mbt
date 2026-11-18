@@ -7,7 +7,7 @@ pub type MeshToonMaterial
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn MeshToonMaterial::MeshToonMaterial(
-  color : Int,
+  color : Int32,
 ) -> MeshToonMaterial = "meshToonMaterial"
 
 ///|
@@ -388,7 +388,7 @@ pub extern "js" fn MeshToonMaterial::set_fog(
   #| (self, value) => { self.fog = value; }
 
 ///|
-pub extern "js" fn MeshToonMaterial::id(self : MeshToonMaterial) -> Int =
+pub extern "js" fn MeshToonMaterial::id(self : MeshToonMaterial) -> Int32 =
   #| (self) => self.id
 
 ///|

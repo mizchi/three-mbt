@@ -10,7 +10,7 @@ pub extern "js" fn SimplexNoise::SimplexNoise() -> SimplexNoise = "simplexNoise"
 
 ///|
 #module("@mizchi/three-mbt/parametric")
-pub extern "js" fn SimplexNoise::seeded(seed : Int) -> SimplexNoise = "simplexNoiseSeeded"
+pub extern "js" fn SimplexNoise::seeded(seed : Int32) -> SimplexNoise = "simplexNoiseSeeded"
 
 ///|
 #module("@mizchi/three-mbt/parametric")

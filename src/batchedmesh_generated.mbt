@@ -7,9 +7,9 @@ pub type BatchedMesh
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn BatchedMesh::BatchedMesh(
-  max_instances : Int,
-  max_vertices : Int,
-  max_indices : Int,
+  max_instances : Int32,
+  max_vertices : Int32,
+  max_indices : Int32,
   material : Material,
 ) -> BatchedMesh = "batchedMesh"
 
@@ -20,19 +20,21 @@ pub fn BatchedMesh::as_object3d(self : BatchedMesh) -> Object3D = "%identity"
 pub fn BatchedMesh::as_mesh(self : BatchedMesh) -> Mesh = "%identity"
 
 ///|
-pub extern "js" fn BatchedMesh::instance_count(self : BatchedMesh) -> Int =
+pub extern "js" fn BatchedMesh::instance_count(self : BatchedMesh) -> Int32 =
   #| (self) => self.instanceCount
 
 ///|
-pub extern "js" fn BatchedMesh::max_instance_count(self : BatchedMesh) -> Int =
+pub extern "js" fn BatchedMesh::max_instance_count(self : BatchedMesh) -> Int32 =
   #| (self) => self.maxInstanceCount
 
 ///|
-pub extern "js" fn BatchedMesh::unused_vertex_count(self : BatchedMesh) -> Int =
+pub extern "js" fn BatchedMesh::unused_vertex_count(
+  self : BatchedMesh,
+) -> Int32 =
   #| (self) => self.unusedVertexCount
 
 ///|
-pub extern "js" fn BatchedMesh::unused_index_count(self : BatchedMesh) -> Int =
+pub extern "js" fn BatchedMesh::unused_index_count(self : BatchedMesh) -> Int32 =
   #| (self) => self.unusedIndexCount
 
 ///|
@@ -208,16 +210,16 @@ pub fn BatchedMesh::set_geometry_at(
 ///|
 extern "js" fn BatchedMesh::ffi_set_geometry_size(
   self : BatchedMesh,
-  max_vertices : Int,
-  max_indices : Int,
+  max_vertices : Int32,
+  max_indices : Int32,
 ) -> JsResult[Unit] =
   #| (self, max_vertices, max_indices) => { try { return { ok: true, value: (() => self.setGeometrySize(max_vertices, max_indices))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
 ///|
 pub fn BatchedMesh::set_geometry_size(
   self : BatchedMesh,
-  max_vertices : Int,
-  max_indices : Int,
+  max_vertices : Int32,
+  max_indices : Int32,
 ) -> Unit raise ModelingError {
   match self.ffi_set_geometry_size(max_vertices, max_indices).into_result() {
     Ok(value) => value
@@ -228,14 +230,14 @@ pub fn BatchedMesh::set_geometry_size(
 ///|
 extern "js" fn BatchedMesh::ffi_set_instance_count(
   self : BatchedMesh,
-  max_instances : Int,
+  max_instances : Int32,
 ) -> JsResult[Unit] =
   #| (self, max_instances) => { try { return { ok: true, value: (() => self.setInstanceCount(max_instances))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
 ///|
 pub fn BatchedMesh::set_instance_count(
   self : BatchedMesh,
-  max_instances : Int,
+  max_instances : Int32,
 ) -> Unit raise ModelingError {
   match self.ffi_set_instance_count(max_instances).into_result() {
     Ok(value) => value
@@ -337,7 +339,7 @@ pub extern "js" fn BatchedMesh::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn BatchedMesh::id(self : BatchedMesh) -> Int =
+pub extern "js" fn BatchedMesh::id(self : BatchedMesh) -> Int32 =
   #| (self) => self.id
 
 ///|

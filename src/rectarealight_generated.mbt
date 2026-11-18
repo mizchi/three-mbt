@@ -7,7 +7,7 @@ pub type RectAreaLight
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn RectAreaLight::RectAreaLight(
-  color : Int,
+  color : Int32,
   intensity : Double,
   width : Double,
   height : Double,
@@ -64,7 +64,7 @@ pub extern "js" fn RectAreaLight::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn RectAreaLight::id(self : RectAreaLight) -> Int =
+pub extern "js" fn RectAreaLight::id(self : RectAreaLight) -> Int32 =
   #| (self) => self.id
 
 ///|

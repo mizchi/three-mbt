@@ -8,7 +8,7 @@ pub type OctahedronGeometry
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn OctahedronGeometry::OctahedronGeometry(
   radius : Double,
-  detail : Int,
+  detail : Int32,
 ) -> OctahedronGeometry = "octahedronGeometry"
 
 ///|
@@ -17,7 +17,7 @@ pub fn OctahedronGeometry::as_buffer_geometry(
 ) -> BufferGeometry = "%identity"
 
 ///|
-pub extern "js" fn OctahedronGeometry::id(self : OctahedronGeometry) -> Int =
+pub extern "js" fn OctahedronGeometry::id(self : OctahedronGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -66,7 +66,7 @@ pub extern "js" fn OctahedronGeometry::has_attribute(
 ///|
 pub extern "js" fn OctahedronGeometry::set_indices(
   self : OctahedronGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

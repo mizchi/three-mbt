@@ -16,9 +16,10 @@ pub async fn CubeTextureLoader::load(
 }
 
 ///|
+#derive(Debug)
 pub suberror MediaError {
   MediaError(String)
-} derive(Debug)
+}
 
 ///|
 #module("@mizchi/three-mbt/textures")

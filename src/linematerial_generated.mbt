@@ -7,7 +7,7 @@ pub type LineMaterial
 ///|
 #module("@mizchi/three-mbt/objects")
 pub extern "js" fn LineMaterial::LineMaterial(
-  color : Int,
+  color : Int32,
   linewidth : Double,
 ) -> LineMaterial = "lineMaterial"
 
@@ -103,7 +103,7 @@ pub extern "js" fn LineMaterial::set_dash_offset(
   #| (self, value) => { self.dashOffset = value; }
 
 ///|
-pub extern "js" fn LineMaterial::id(self : LineMaterial) -> Int =
+pub extern "js" fn LineMaterial::id(self : LineMaterial) -> Int32 =
   #| (self) => self.id
 
 ///|

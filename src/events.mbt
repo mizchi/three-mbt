@@ -41,14 +41,14 @@ pub extern "js" fn Object3D::on_child_removed(
 #module("@mizchi/three-mbt/events")
 pub extern "js" fn AnimationMixer::on_finished(
   self : AnimationMixer,
-  callback : (AnimationAction, Int) -> Unit,
+  callback : (AnimationAction, Int32) -> Unit,
 ) -> EventSubscription = "onFinished"
 
 ///|
 #module("@mizchi/three-mbt/events")
 pub extern "js" fn AnimationMixer::on_loop(
   self : AnimationMixer,
-  callback : (AnimationAction, Int) -> Unit,
+  callback : (AnimationAction, Int32) -> Unit,
 ) -> EventSubscription = "onLoop"
 
 ///|

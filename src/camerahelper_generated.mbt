@@ -38,7 +38,7 @@ pub extern "js" fn CameraHelper::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn CameraHelper::id(self : CameraHelper) -> Int =
+pub extern "js" fn CameraHelper::id(self : CameraHelper) -> Int32 =
   #| (self) => self.id
 
 ///|

@@ -5,13 +5,13 @@
 pub type GeometryGroup
 
 ///|
-pub extern "js" fn GeometryGroup::start(self : GeometryGroup) -> Int =
+pub extern "js" fn GeometryGroup::start(self : GeometryGroup) -> Int32 =
   #| (self) => self.start
 
 ///|
-pub extern "js" fn GeometryGroup::count(self : GeometryGroup) -> Int =
+pub extern "js" fn GeometryGroup::count(self : GeometryGroup) -> Int32 =
   #| (self) => self.count
 
 ///|
-pub extern "js" fn GeometryGroup::material_index(self : GeometryGroup) -> Int =
+pub extern "js" fn GeometryGroup::material_index(self : GeometryGroup) -> Int32 =
   #| (self) => self.materialIndex

@@ -38,19 +38,19 @@ pub fn render_cut(wasm_url : String) -> @js_async.Promise[Bytes] {
     let mesh = @three.Mesh(source, red)
     scene.as_object3d().add(mesh.as_object3d()) |> ignore
     renderer.render(scene, camera.as_camera())
-    let before = Bytes::new(4)
+    let before = Bytes::make(4, b'\x00')
     renderer.read_render_target_pixels(target, 32, 32, 1, 1, before)
     let cut = cut_block(csg, red, green)
     defer cut.geometry().dispose()
     mesh.set_geometry(cut.geometry())
     mesh.set_materials(cut.materials())
     renderer.render(scene, camera.as_camera())
-    let after = Bytes::new(4)
+    let after = Bytes::make(4, b'\x00')
     renderer.read_render_target_pixels(target, 32, 32, 1, 1, after)
     camera.as_object3d().position().set_x(0.8) |> ignore
     camera.as_object3d().look_at(@three.Vector3(0, 0, 0))
     renderer.render(scene, camera.as_camera())
-    let angled = Bytes::new(64 * 64 * 4)
+    let angled = Bytes::make(64 * 64 * 4, b'\x00')
     renderer.read_render_target_pixels(target, 0, 0, 64, 64, angled)
     before + after + angled
   })

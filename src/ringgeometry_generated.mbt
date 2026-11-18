@@ -9,7 +9,7 @@ pub type RingGeometry
 pub extern "js" fn RingGeometry::RingGeometry(
   inner_radius : Double,
   outer_radius : Double,
-  theta_segments : Int,
+  theta_segments : Int32,
 ) -> RingGeometry = "ringGeometry"
 
 ///|
@@ -17,8 +17,8 @@ pub extern "js" fn RingGeometry::RingGeometry(
 pub extern "js" fn RingGeometry::section(
   inner_radius : Double,
   outer_radius : Double,
-  theta_segments : Int,
-  phi_segments : Int,
+  theta_segments : Int32,
+  phi_segments : Int32,
   theta_start : Double,
   theta_length : Double,
 ) -> RingGeometry = "RingGeometry_section"
@@ -46,7 +46,7 @@ pub fn RingGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn RingGeometry::id(self : RingGeometry) -> Int =
+pub extern "js" fn RingGeometry::id(self : RingGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -93,7 +93,7 @@ pub extern "js" fn RingGeometry::has_attribute(
 ///|
 pub extern "js" fn RingGeometry::set_indices(
   self : RingGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

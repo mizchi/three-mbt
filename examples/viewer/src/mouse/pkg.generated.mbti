@@ -24,16 +24,17 @@ pub fn render(Viewer) -> Unit
 
 pub fn reset_view(Viewer) -> Unit
 
-pub fn resize(Viewer, Int, Int, Double) -> Unit
+pub fn resize(Viewer, Int32, Int32, Double) -> Unit
 
 pub fn select_model(Viewer, String) -> @js_async.Promise[Unit]
 
 pub fn set_wireframe(Viewer, Bool) -> Unit
 
-pub fn triangle_count(Viewer) -> Int
+pub fn triangle_count(Viewer) -> Int32
 
 // Errors
-type ViewerError derive(@debug.Debug)
+#derive(@debug.Debug)
+type ViewerError
 
 // Types and methods
 type Character

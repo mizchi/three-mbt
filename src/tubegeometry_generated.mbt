@@ -8,9 +8,9 @@ pub type TubeGeometry
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn TubeGeometry::TubeGeometry(
   path : Curve3,
-  tubular_segments : Int,
+  tubular_segments : Int32,
   radius : Double,
-  radial_segments : Int,
+  radial_segments : Int32,
   closed : Bool,
 ) -> TubeGeometry = "tubeGeometry"
 
@@ -55,7 +55,7 @@ pub fn TubeGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn TubeGeometry::id(self : TubeGeometry) -> Int =
+pub extern "js" fn TubeGeometry::id(self : TubeGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -102,7 +102,7 @@ pub extern "js" fn TubeGeometry::has_attribute(
 ///|
 pub extern "js" fn TubeGeometry::set_indices(
   self : TubeGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

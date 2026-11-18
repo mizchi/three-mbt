@@ -12,13 +12,13 @@ pub fn PackedBufferAttribute::as_buffer_attribute(
 ///|
 pub extern "js" fn PackedBufferAttribute::id(
   self : PackedBufferAttribute,
-) -> Int =
+) -> Int32 =
   #| (self) => self.id
 
 ///|
 pub extern "js" fn PackedBufferAttribute::version(
   self : PackedBufferAttribute,
-) -> Int =
+) -> Int32 =
   #| (self) => self.version
 
 ///|
@@ -56,9 +56,9 @@ pub extern "js" fn PackedBufferAttribute::copy(
 ///|
 pub extern "js" fn PackedBufferAttribute::copy_at(
   self : PackedBufferAttribute,
-  index : Int,
+  index : Int32,
   source : PackedBufferAttribute,
-  source_index : Int,
+  source_index : Int32,
 ) -> PackedBufferAttribute =
   #| (self, index, source, source_index) => self.copyAt(index, source, source_index)
 
@@ -73,7 +73,7 @@ pub extern "js" fn PackedBufferAttribute::copy_array(
 pub extern "js" fn PackedBufferAttribute::set(
   self : PackedBufferAttribute,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> PackedBufferAttribute =
   #| (self, values, offset) => self.set(values, offset)
 

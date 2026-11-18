@@ -6,8 +6,8 @@ pub type DataUtils
 
 ///|
 #module("@mizchi/three-mbt/statics")
-pub extern "js" fn DataUtils::to_half_float(value : Double) -> Int = "DataUtils_to_half_float"
+pub extern "js" fn DataUtils::to_half_float(value : Double) -> Int32 = "DataUtils_to_half_float"
 
 ///|
 #module("@mizchi/three-mbt/statics")
-pub extern "js" fn DataUtils::from_half_float(value : Int) -> Double = "DataUtils_from_half_float"
+pub extern "js" fn DataUtils::from_half_float(value : Int32) -> Double = "DataUtils_from_half_float"

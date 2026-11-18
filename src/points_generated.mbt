@@ -42,7 +42,7 @@ pub extern "js" fn Points::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn Points::id(self : Points) -> Int =
+pub extern "js" fn Points::id(self : Points) -> Int32 =
   #| (self) => self.id
 
 ///|

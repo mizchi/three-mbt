@@ -3,7 +3,7 @@
 fn relief(
   name : String,
   shape : @three.Shape,
-  color : Int,
+  color : Int32,
   position : @three.Vector3,
   depth : Double,
   bevel : Double,
@@ -77,7 +77,7 @@ fn ear(side : Double) -> @three.BufferGeometry {
     positions[offset + 1] = center.y()
     positions[offset + 2] = center.z()
   }
-  let indices : Array[Int] = []
+  let indices : Array[Int32] = []
   for i in 0..<(centers.length() - 1) {
     for j in 0..<sides {
       let a = i * sides + j

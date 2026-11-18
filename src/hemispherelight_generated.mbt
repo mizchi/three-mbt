@@ -7,8 +7,8 @@ pub type HemisphereLight
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn HemisphereLight::HemisphereLight(
-  sky_color : Int,
-  ground_color : Int,
+  sky_color : Int32,
+  ground_color : Int32,
   intensity : Double,
 ) -> HemisphereLight = "hemisphereLight"
 
@@ -49,7 +49,7 @@ pub extern "js" fn HemisphereLight::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn HemisphereLight::id(self : HemisphereLight) -> Int =
+pub extern "js" fn HemisphereLight::id(self : HemisphereLight) -> Int32 =
   #| (self) => self.id
 
 ///|

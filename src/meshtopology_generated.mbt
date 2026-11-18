@@ -48,14 +48,14 @@ pub extern "js" fn MeshTopology::vertices(
 ///|
 extern "js" fn MeshTopology::ffi_vertex_id(
   self : MeshTopology,
-  index : Int,
+  index : Int32,
 ) -> Nullable[MeshVertexId] =
   #| (self, index) => self.vertexId(index)
 
 ///|
 pub fn MeshTopology::vertex_id(
   self : MeshTopology,
-  index : Int,
+  index : Int32,
 ) -> MeshVertexId? {
   self.ffi_vertex_id(index).to_option()
 }
@@ -69,12 +69,12 @@ pub extern "js" fn MeshTopology::edges(
 ///|
 extern "js" fn MeshTopology::ffi_edge_id(
   self : MeshTopology,
-  index : Int,
+  index : Int32,
 ) -> Nullable[MeshEdgeId] =
   #| (self, index) => self.edgeId(index)
 
 ///|
-pub fn MeshTopology::edge_id(self : MeshTopology, index : Int) -> MeshEdgeId? {
+pub fn MeshTopology::edge_id(self : MeshTopology, index : Int32) -> MeshEdgeId? {
   self.ffi_edge_id(index).to_option()
 }
 
@@ -87,12 +87,12 @@ pub extern "js" fn MeshTopology::faces(
 ///|
 extern "js" fn MeshTopology::ffi_face_id(
   self : MeshTopology,
-  index : Int,
+  index : Int32,
 ) -> Nullable[MeshFaceId] =
   #| (self, index) => self.faceId(index)
 
 ///|
-pub fn MeshTopology::face_id(self : MeshTopology, index : Int) -> MeshFaceId? {
+pub fn MeshTopology::face_id(self : MeshTopology, index : Int32) -> MeshFaceId? {
   self.ffi_face_id(index).to_option()
 }
 
@@ -118,14 +118,14 @@ pub fn MeshTopology::vertex_position(
 extern "js" fn MeshTopology::ffi_source_indices(
   self : MeshTopology,
   id : MeshVertexId,
-) -> JsResult[FixedArray[Int]] =
+) -> JsResult[FixedArray[Int32]] =
   #| (self, id) => { try { return { ok: true, value: (() => self.sourceIndices(id))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
 ///|
 pub fn MeshTopology::source_indices(
   self : MeshTopology,
   id : MeshVertexId,
-) -> FixedArray[Int] raise ModelingError {
+) -> FixedArray[Int32] raise ModelingError {
   match self.ffi_source_indices(id).into_result() {
     Ok(value) => value
     Err(message) => raise ModelingError(message)

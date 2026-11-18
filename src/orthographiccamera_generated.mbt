@@ -178,7 +178,7 @@ pub extern "js" fn OrthographicCamera::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn OrthographicCamera::id(self : OrthographicCamera) -> Int =
+pub extern "js" fn OrthographicCamera::id(self : OrthographicCamera) -> Int32 =
   #| (self) => self.id
 
 ///|

@@ -9,7 +9,7 @@ pub type InstancedMesh
 pub extern "js" fn InstancedMesh::InstancedMesh(
   geometry : BufferGeometry,
   material : Material,
-  count : Int,
+  count : Int32,
 ) -> InstancedMesh = "instancedMesh"
 
 ///|
@@ -19,20 +19,20 @@ pub fn InstancedMesh::as_object3d(self : InstancedMesh) -> Object3D = "%identity
 pub fn InstancedMesh::as_mesh(self : InstancedMesh) -> Mesh = "%identity"
 
 ///|
-pub extern "js" fn InstancedMesh::count(self : InstancedMesh) -> Int =
+pub extern "js" fn InstancedMesh::count(self : InstancedMesh) -> Int32 =
   #| (self) => self.count
 
 ///|
 pub extern "js" fn InstancedMesh::set_count(
   self : InstancedMesh,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.count = value; }
 
 ///|
 pub extern "js" fn InstancedMesh::set_matrix_at(
   self : InstancedMesh,
-  index : Int,
+  index : Int32,
   matrix : Matrix4,
 ) -> Unit =
   #| (self, index, matrix) => self.setMatrixAt(index, matrix)
@@ -40,7 +40,7 @@ pub extern "js" fn InstancedMesh::set_matrix_at(
 ///|
 pub extern "js" fn InstancedMesh::get_matrix_at(
   self : InstancedMesh,
-  index : Int,
+  index : Int32,
   target : Matrix4,
 ) -> Unit =
   #| (self, index, target) => self.getMatrixAt(index, target)
@@ -48,7 +48,7 @@ pub extern "js" fn InstancedMesh::get_matrix_at(
 ///|
 pub extern "js" fn InstancedMesh::set_color_at(
   self : InstancedMesh,
-  index : Int,
+  index : Int32,
   color : Color,
 ) -> Unit =
   #| (self, index, color) => self.setColorAt(index, color)
@@ -78,7 +78,7 @@ pub extern "js" fn InstancedMesh::dispose(self : InstancedMesh) -> Unit =
 ///|
 pub extern "js" fn InstancedMesh::get_color_at(
   self : InstancedMesh,
-  index : Int,
+  index : Int32,
   target : Color,
 ) -> Unit =
   #| (self, index, target) => self.getColorAt(index, target)
@@ -86,7 +86,7 @@ pub extern "js" fn InstancedMesh::get_color_at(
 ///|
 pub extern "js" fn InstancedMesh::set_morph_at(
   self : InstancedMesh,
-  index : Int,
+  index : Int32,
   mesh : Mesh,
 ) -> Unit =
   #| (self, index, mesh) => self.setMorphAt(index, mesh)
@@ -94,7 +94,7 @@ pub extern "js" fn InstancedMesh::set_morph_at(
 ///|
 pub extern "js" fn InstancedMesh::get_morph_at(
   self : InstancedMesh,
-  index : Int,
+  index : Int32,
   mesh : Mesh,
 ) -> Unit =
   #| (self, index, mesh) => self.getMorphAt(index, mesh)
@@ -122,7 +122,7 @@ pub extern "js" fn InstancedMesh::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn InstancedMesh::id(self : InstancedMesh) -> Int =
+pub extern "js" fn InstancedMesh::id(self : InstancedMesh) -> Int32 =
   #| (self) => self.id
 
 ///|

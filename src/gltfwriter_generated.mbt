@@ -16,14 +16,14 @@ pub extern "js" fn GLTFWriter::mark_extension(
 extern "js" fn GLTFWriter::ffi_process_texture(
   self : GLTFWriter,
   texture : Texture,
-) -> @js_async.Promise[Int] =
+) -> @js_async.Promise[Int32] =
   #| (self, texture) => Promise.resolve().then(() => self.processTextureAsync(texture))
 
 ///|
 pub async fn GLTFWriter::process_texture(
   self : GLTFWriter,
   texture : Texture,
-) -> Int raise ExportError {
+) -> Int32 raise ExportError {
   try {
     let value = self.ffi_process_texture(texture).wait()
     value

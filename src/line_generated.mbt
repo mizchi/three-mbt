@@ -39,7 +39,7 @@ pub extern "js" fn Line::set_receive_shadow(self : Line, value : Bool) -> Unit =
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn Line::id(self : Line) -> Int =
+pub extern "js" fn Line::id(self : Line) -> Int32 =
   #| (self) => self.id
 
 ///|

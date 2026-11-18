@@ -57,7 +57,7 @@ pub extern "js" fn DirectionalLightHelper::set_receive_shadow(
 ///|
 pub extern "js" fn DirectionalLightHelper::id(
   self : DirectionalLightHelper,
-) -> Int =
+) -> Int32 =
   #| (self) => self.id
 
 ///|

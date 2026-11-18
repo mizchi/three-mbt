@@ -27,7 +27,7 @@ pub extern "js" fn ShadowMaterial::set_fog(
   #| (self, value) => { self.fog = value; }
 
 ///|
-pub extern "js" fn ShadowMaterial::id(self : ShadowMaterial) -> Int =
+pub extern "js" fn ShadowMaterial::id(self : ShadowMaterial) -> Int32 =
   #| (self) => self.id
 
 ///|

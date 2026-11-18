@@ -103,7 +103,7 @@ pub extern "js" fn SceneUtils::multi_material_object(
 pub extern "js" fn SceneUtils::sort_instances(
   self : SceneUtils,
   mesh : InstancedMesh,
-  compare : (Int, Int) -> Int,
+  compare : (Int32, Int32) -> Int32,
 ) -> Unit =
   #| (self, mesh, compare) => self.sortInstancedMesh(mesh, compare)
 
@@ -111,7 +111,7 @@ pub extern "js" fn SceneUtils::sort_instances(
 extern "js" fn SceneUtils::ffi_uv_debug(
   self : SceneUtils,
   geometry : BufferGeometry,
-  size : Int,
+  size : Int32,
 ) -> JsResult[Canvas] =
   #| (self, geometry, size) => { try { return { ok: true, value: (() => self.uvDebug(geometry, size))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
@@ -119,7 +119,7 @@ extern "js" fn SceneUtils::ffi_uv_debug(
 pub fn SceneUtils::uv_debug(
   self : SceneUtils,
   geometry : BufferGeometry,
-  size : Int,
+  size : Int32,
 ) -> Canvas raise ModelingError {
   match self.ffi_uv_debug(geometry, size).into_result() {
     Ok(value) => value

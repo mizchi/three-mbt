@@ -8,7 +8,7 @@ pub type Float32BufferAttribute
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn Float32BufferAttribute::Float32BufferAttribute(
   values : FixedArray[Double],
-  item_size : Int,
+  item_size : Int32,
   normalized : Bool,
 ) -> Float32BufferAttribute = "typedFloat32BufferAttribute"
 

@@ -29,7 +29,7 @@ pub extern "js" fn InstancedBufferGeometry::set_instance_count(
 ///|
 pub extern "js" fn InstancedBufferGeometry::id(
   self : InstancedBufferGeometry,
-) -> Int =
+) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -78,7 +78,7 @@ pub extern "js" fn InstancedBufferGeometry::has_attribute(
 ///|
 pub extern "js" fn InstancedBufferGeometry::set_indices(
   self : InstancedBufferGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

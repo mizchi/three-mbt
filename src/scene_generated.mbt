@@ -146,7 +146,7 @@ pub extern "js" fn Scene::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn Scene::id(self : Scene) -> Int =
+pub extern "js" fn Scene::id(self : Scene) -> Int32 =
   #| (self) => self.id
 
 ///|

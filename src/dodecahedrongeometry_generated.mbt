@@ -8,7 +8,7 @@ pub type DodecahedronGeometry
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn DodecahedronGeometry::DodecahedronGeometry(
   radius : Double,
-  detail : Int,
+  detail : Int32,
 ) -> DodecahedronGeometry = "dodecahedronGeometry"
 
 ///|
@@ -17,7 +17,9 @@ pub fn DodecahedronGeometry::as_buffer_geometry(
 ) -> BufferGeometry = "%identity"
 
 ///|
-pub extern "js" fn DodecahedronGeometry::id(self : DodecahedronGeometry) -> Int =
+pub extern "js" fn DodecahedronGeometry::id(
+  self : DodecahedronGeometry,
+) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -66,7 +68,7 @@ pub extern "js" fn DodecahedronGeometry::has_attribute(
 ///|
 pub extern "js" fn DodecahedronGeometry::set_indices(
   self : DodecahedronGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

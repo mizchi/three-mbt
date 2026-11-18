@@ -28,22 +28,22 @@ pub fn Intersection::uv(self : Intersection) -> Vector2? {
 ///|
 extern "js" fn Intersection::ffi_face_index(
   self : Intersection,
-) -> Nullable[Int] =
+) -> Nullable[Int32] =
   #| (self) => self.faceIndex
 
 ///|
-pub fn Intersection::face_index(self : Intersection) -> Int? {
+pub fn Intersection::face_index(self : Intersection) -> Int32? {
   self.ffi_face_index().to_option()
 }
 
 ///|
 extern "js" fn Intersection::ffi_instance_id(
   self : Intersection,
-) -> Nullable[Int] =
+) -> Nullable[Int32] =
   #| (self) => self.instanceId
 
 ///|
-pub fn Intersection::instance_id(self : Intersection) -> Int? {
+pub fn Intersection::instance_id(self : Intersection) -> Int32? {
   self.ffi_instance_id().to_option()
 }
 
@@ -99,11 +99,11 @@ pub fn Intersection::uv1(self : Intersection) -> Vector2? {
 }
 
 ///|
-extern "js" fn Intersection::ffi_index(self : Intersection) -> Nullable[Int] =
+extern "js" fn Intersection::ffi_index(self : Intersection) -> Nullable[Int32] =
   #| (self) => self.index
 
 ///|
-pub fn Intersection::index(self : Intersection) -> Int? {
+pub fn Intersection::index(self : Intersection) -> Int32? {
   self.ffi_index().to_option()
 }
 

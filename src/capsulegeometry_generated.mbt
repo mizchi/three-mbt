@@ -9,8 +9,8 @@ pub type CapsuleGeometry
 pub extern "js" fn CapsuleGeometry::CapsuleGeometry(
   radius : Double,
   height : Double,
-  cap_segments : Int,
-  radial_segments : Int,
+  cap_segments : Int32,
+  radial_segments : Int32,
 ) -> CapsuleGeometry = "capsuleGeometry"
 
 ///|
@@ -38,7 +38,7 @@ pub fn CapsuleGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn CapsuleGeometry::id(self : CapsuleGeometry) -> Int =
+pub extern "js" fn CapsuleGeometry::id(self : CapsuleGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -85,7 +85,7 @@ pub extern "js" fn CapsuleGeometry::has_attribute(
 ///|
 pub extern "js" fn CapsuleGeometry::set_indices(
   self : CapsuleGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

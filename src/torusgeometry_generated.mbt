@@ -9,8 +9,8 @@ pub type TorusGeometry
 pub extern "js" fn TorusGeometry::TorusGeometry(
   radius : Double,
   tube : Double,
-  radial_segments : Int,
-  tubular_segments : Int,
+  radial_segments : Int32,
+  tubular_segments : Int32,
 ) -> TorusGeometry = "torusGeometry"
 
 ///|
@@ -18,8 +18,8 @@ pub extern "js" fn TorusGeometry::TorusGeometry(
 pub extern "js" fn TorusGeometry::arc(
   radius : Double,
   tube : Double,
-  radial_segments : Int,
-  tubular_segments : Int,
+  radial_segments : Int32,
+  tubular_segments : Int32,
   arc : Double,
 ) -> TorusGeometry = "TorusGeometry_arc"
 
@@ -48,7 +48,7 @@ pub fn TorusGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn TorusGeometry::id(self : TorusGeometry) -> Int =
+pub extern "js" fn TorusGeometry::id(self : TorusGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -95,7 +95,7 @@ pub extern "js" fn TorusGeometry::has_attribute(
 ///|
 pub extern "js" fn TorusGeometry::set_indices(
   self : TorusGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

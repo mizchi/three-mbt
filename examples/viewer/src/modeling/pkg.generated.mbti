@@ -13,7 +13,7 @@ pub fn close_selection(@three.SelectionHelper) -> Unit
 
 pub fn export_part() -> @js_async.Promise[Bytes]
 
-pub fn load_modeling_asset(Int, String) -> @js_async.Promise[Int]
+pub fn load_modeling_asset(Int32, String) -> @js_async.Promise[Int32]
 
 pub fn orbit_editing_demo() -> @three.OrbitControls
 

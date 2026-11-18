@@ -86,7 +86,7 @@ extern "js" fn CubicBezierCurve3::ffi_get_point(
 pub fn CubicBezierCurve3::get_point(
   self : CubicBezierCurve3,
   t : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_point(t, target)
 }
@@ -104,7 +104,7 @@ extern "js" fn CubicBezierCurve3::ffi_get_point_at(
 pub fn CubicBezierCurve3::get_point_at(
   self : CubicBezierCurve3,
   u : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_point_at(u, target)
 }
@@ -122,7 +122,7 @@ extern "js" fn CubicBezierCurve3::ffi_get_tangent(
 pub fn CubicBezierCurve3::get_tangent(
   self : CubicBezierCurve3,
   t : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_tangent(t, target)
 }
@@ -140,7 +140,7 @@ extern "js" fn CubicBezierCurve3::ffi_get_tangent_at(
 pub fn CubicBezierCurve3::get_tangent_at(
   self : CubicBezierCurve3,
   u : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_tangent_at(u, target)
 }
@@ -148,14 +148,14 @@ pub fn CubicBezierCurve3::get_tangent_at(
 ///|
 pub extern "js" fn CubicBezierCurve3::get_points(
   self : CubicBezierCurve3,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector3] =
   #| (self, divisions) => self.getPoints(divisions)
 
 ///|
 pub extern "js" fn CubicBezierCurve3::get_spaced_points(
   self : CubicBezierCurve3,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector3] =
   #| (self, divisions) => self.getSpacedPoints(divisions)
 
@@ -174,7 +174,7 @@ pub extern "js" fn CubicBezierCurve3::update_arc_lengths(
 ///|
 pub extern "js" fn CubicBezierCurve3::compute_frenet_frames(
   self : CubicBezierCurve3,
-  segments : Int,
+  segments : Int32,
   closed : Bool,
 ) -> FrenetFrames =
   #| (self, segments, closed) => self.computeFrenetFrames(segments, closed)

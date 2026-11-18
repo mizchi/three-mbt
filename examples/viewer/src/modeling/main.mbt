@@ -49,8 +49,8 @@ pub fn render_part() -> Bytes {
   defer target.dispose()
   renderer.set_render_target(Some(target))
   renderer.render(scene, camera.as_camera())
-  let hole_pixel = Bytes::new(4)
-  let solid_pixel = Bytes::new(4)
+  let hole_pixel = Bytes::make(4, b'\x00')
+  let solid_pixel = Bytes::make(4, b'\x00')
   renderer.read_render_target_pixels(target, 32, 32, 1, 1, hole_pixel)
   renderer.read_render_target_pixels(target, 48, 32, 1, 1, solid_pixel)
   hole_pixel + solid_pixel

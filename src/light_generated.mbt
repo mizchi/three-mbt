@@ -51,7 +51,7 @@ pub extern "js" fn Light::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn Light::id(self : Light) -> Int =
+pub extern "js" fn Light::id(self : Light) -> Int32 =
   #| (self) => self.id
 
 ///|

@@ -1,5 +1,5 @@
 ///|
-pub fn render_objects() -> FixedArray[Int] {
+pub fn render_objects() -> FixedArray[Int32] {
   let renderer = @three.WebGLRenderer(antialias=false)
   defer {
     renderer.dispose()
@@ -38,7 +38,7 @@ pub fn render_objects() -> FixedArray[Int] {
   scene.as_object3d().add(line.as_object3d()) |> ignore
   renderer.set_render_target(Some(target))
   renderer.render(scene, camera.as_camera())
-  let pixels = Bytes::new(32 * 32 * 4)
+  let pixels = Bytes::make(32 * 32 * 4, b'\x00')
   renderer.read_render_target_pixels(target, 0, 0, 32, 32, pixels)
   let mut green = 0
   for i in 0..<1024 {
@@ -46,7 +46,7 @@ pub fn render_objects() -> FixedArray[Int] {
   }
   batch.set_visible_at(second, false) |> ignore
   renderer.render(scene, camera.as_camera())
-  let hidden = Bytes::new(4)
+  let hidden = Bytes::make(4, b'\x00')
   renderer.read_render_target_pixels(target, 23, 16, 1, 1, hidden)
   scene.as_object3d().remove(batch.as_object3d()).remove(line.as_object3d())
   |> ignore
@@ -63,7 +63,7 @@ pub fn render_objects() -> FixedArray[Int] {
   .add(@three.Mesh(plane, surface).as_object3d())
   |> ignore
   renderer.render(scene, camera.as_camera())
-  let lit = Bytes::new(4)
+  let lit = Bytes::make(4, b'\x00')
   renderer.read_render_target_pixels(target, 16, 16, 1, 1, lit)
   renderer.set_render_target(None)
   [

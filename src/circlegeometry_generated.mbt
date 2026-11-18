@@ -8,14 +8,14 @@ pub type CircleGeometry
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn CircleGeometry::CircleGeometry(
   radius : Double,
-  segments : Int,
+  segments : Int32,
 ) -> CircleGeometry = "circleGeometry"
 
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn CircleGeometry::arc(
   radius : Double,
-  segments : Int,
+  segments : Int32,
   theta_start : Double,
   theta_length : Double,
 ) -> CircleGeometry = "CircleGeometry_arc"
@@ -45,7 +45,7 @@ pub fn CircleGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn CircleGeometry::id(self : CircleGeometry) -> Int =
+pub extern "js" fn CircleGeometry::id(self : CircleGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -92,7 +92,7 @@ pub extern "js" fn CircleGeometry::has_attribute(
 ///|
 pub extern "js" fn CircleGeometry::set_indices(
   self : CircleGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

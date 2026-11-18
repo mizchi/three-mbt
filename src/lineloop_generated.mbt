@@ -40,7 +40,7 @@ pub extern "js" fn LineLoop::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn LineLoop::id(self : LineLoop) -> Int =
+pub extern "js" fn LineLoop::id(self : LineLoop) -> Int32 =
   #| (self) => self.id
 
 ///|

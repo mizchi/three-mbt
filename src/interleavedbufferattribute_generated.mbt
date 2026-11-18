@@ -8,8 +8,8 @@ pub type InterleavedBufferAttribute
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn InterleavedBufferAttribute::InterleavedBufferAttribute(
   data : InterleavedBuffer,
-  item_size : Int,
-  offset : Int,
+  item_size : Int32,
+  offset : Int32,
   normalized : Bool,
 ) -> InterleavedBufferAttribute = "interleavedBufferAttribute"
 
@@ -27,7 +27,7 @@ pub extern "js" fn InterleavedBufferAttribute::data(
 ///|
 pub extern "js" fn InterleavedBufferAttribute::offset(
   self : InterleavedBufferAttribute,
-) -> Int =
+) -> Int32 =
   #| (self) => self.offset
 
 ///|
@@ -46,13 +46,13 @@ pub extern "js" fn InterleavedBufferAttribute::set_name(
 ///|
 pub extern "js" fn InterleavedBufferAttribute::item_size(
   self : InterleavedBufferAttribute,
-) -> Int =
+) -> Int32 =
   #| (self) => self.itemSize
 
 ///|
 pub extern "js" fn InterleavedBufferAttribute::count(
   self : InterleavedBufferAttribute,
-) -> Int =
+) -> Int32 =
   #| (self) => self.count
 
 ///|
@@ -64,7 +64,7 @@ pub extern "js" fn InterleavedBufferAttribute::normalized(
 ///|
 pub extern "js" fn InterleavedBufferAttribute::set_x(
   self : InterleavedBufferAttribute,
-  index : Int,
+  index : Int32,
   value : Double,
 ) -> InterleavedBufferAttribute =
   #| (self, index, value) => self.setX(index, value)
@@ -72,7 +72,7 @@ pub extern "js" fn InterleavedBufferAttribute::set_x(
 ///|
 pub extern "js" fn InterleavedBufferAttribute::set_y(
   self : InterleavedBufferAttribute,
-  index : Int,
+  index : Int32,
   value : Double,
 ) -> InterleavedBufferAttribute =
   #| (self, index, value) => self.setY(index, value)
@@ -80,7 +80,7 @@ pub extern "js" fn InterleavedBufferAttribute::set_y(
 ///|
 pub extern "js" fn InterleavedBufferAttribute::set_z(
   self : InterleavedBufferAttribute,
-  index : Int,
+  index : Int32,
   value : Double,
 ) -> InterleavedBufferAttribute =
   #| (self, index, value) => self.setZ(index, value)
@@ -88,7 +88,7 @@ pub extern "js" fn InterleavedBufferAttribute::set_z(
 ///|
 pub extern "js" fn InterleavedBufferAttribute::set_w(
   self : InterleavedBufferAttribute,
-  index : Int,
+  index : Int32,
   value : Double,
 ) -> InterleavedBufferAttribute =
   #| (self, index, value) => self.setW(index, value)
@@ -96,7 +96,7 @@ pub extern "js" fn InterleavedBufferAttribute::set_w(
 ///|
 pub extern "js" fn InterleavedBufferAttribute::set_xy(
   self : InterleavedBufferAttribute,
-  index : Int,
+  index : Int32,
   x : Double,
   y : Double,
 ) -> InterleavedBufferAttribute =
@@ -105,7 +105,7 @@ pub extern "js" fn InterleavedBufferAttribute::set_xy(
 ///|
 pub extern "js" fn InterleavedBufferAttribute::set_xyz(
   self : InterleavedBufferAttribute,
-  index : Int,
+  index : Int32,
   x : Double,
   y : Double,
   z : Double,
@@ -115,7 +115,7 @@ pub extern "js" fn InterleavedBufferAttribute::set_xyz(
 ///|
 pub extern "js" fn InterleavedBufferAttribute::set_xyzw(
   self : InterleavedBufferAttribute,
-  index : Int,
+  index : Int32,
   x : Double,
   y : Double,
   z : Double,
@@ -126,44 +126,44 @@ pub extern "js" fn InterleavedBufferAttribute::set_xyzw(
 ///|
 pub extern "js" fn InterleavedBufferAttribute::get_x(
   self : InterleavedBufferAttribute,
-  index : Int,
+  index : Int32,
 ) -> Double =
   #| (self, index) => self.getX(index)
 
 ///|
 pub extern "js" fn InterleavedBufferAttribute::get_y(
   self : InterleavedBufferAttribute,
-  index : Int,
+  index : Int32,
 ) -> Double =
   #| (self, index) => self.getY(index)
 
 ///|
 pub extern "js" fn InterleavedBufferAttribute::get_z(
   self : InterleavedBufferAttribute,
-  index : Int,
+  index : Int32,
 ) -> Double =
   #| (self, index) => self.getZ(index)
 
 ///|
 pub extern "js" fn InterleavedBufferAttribute::get_w(
   self : InterleavedBufferAttribute,
-  index : Int,
+  index : Int32,
 ) -> Double =
   #| (self, index) => self.getW(index)
 
 ///|
 pub extern "js" fn InterleavedBufferAttribute::get_component(
   self : InterleavedBufferAttribute,
-  index : Int,
-  component : Int,
+  index : Int32,
+  component : Int32,
 ) -> Double =
   #| (self, index, component) => self.getComponent(index, component)
 
 ///|
 pub extern "js" fn InterleavedBufferAttribute::set_component(
   self : InterleavedBufferAttribute,
-  index : Int,
-  component : Int,
+  index : Int32,
+  component : Int32,
   value : Double,
 ) -> InterleavedBufferAttribute =
   #| (self, index, component, value) => self.setComponent(index, component, value)

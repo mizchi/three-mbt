@@ -9,7 +9,7 @@ pub type DiscreteInterpolant
 pub extern "js" fn DiscreteInterpolant::DiscreteInterpolant(
   positions : FixedArray[Double],
   values : FixedArray[Double],
-  value_size : Int,
+  value_size : Int32,
 ) -> DiscreteInterpolant = "discreteInterpolant"
 
 ///|

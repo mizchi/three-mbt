@@ -7,9 +7,9 @@ pub type WebGL3DRenderTarget
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn WebGL3DRenderTarget::WebGL3DRenderTarget(
-  width : Int,
-  height : Int,
-  depth : Int,
+  width : Int32,
+  height : Int32,
+  depth : Int32,
 ) -> WebGL3DRenderTarget = "webGL3DRenderTarget"
 
 ///|
@@ -26,14 +26,14 @@ pub extern "js" fn WebGL3DRenderTarget::texture(
 ///|
 pub extern "js" fn WebGL3DRenderTarget::depth(
   self : WebGL3DRenderTarget,
-) -> Int =
+) -> Int32 =
   #| (self) => self.depth
 
 ///|
 pub extern "js" fn WebGL3DRenderTarget::set_size(
   self : WebGL3DRenderTarget,
-  width : Int,
-  height : Int,
-  depth : Int,
+  width : Int32,
+  height : Int32,
+  depth : Int32,
 ) -> Unit =
   #| (self, width, height, depth) => self.setSize(width, height, depth)

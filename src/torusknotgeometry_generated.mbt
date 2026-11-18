@@ -9,8 +9,8 @@ pub type TorusKnotGeometry
 pub extern "js" fn TorusKnotGeometry::TorusKnotGeometry(
   radius : Double,
   tube : Double,
-  tubular_segments : Int,
-  radial_segments : Int,
+  tubular_segments : Int32,
+  radial_segments : Int32,
 ) -> TorusKnotGeometry = "torusKnotGeometry"
 
 ///|
@@ -18,10 +18,10 @@ pub extern "js" fn TorusKnotGeometry::TorusKnotGeometry(
 pub extern "js" fn TorusKnotGeometry::with_winding(
   radius : Double,
   tube : Double,
-  tubular_segments : Int,
-  radial_segments : Int,
-  p : Int,
-  q : Int,
+  tubular_segments : Int32,
+  radial_segments : Int32,
+  p : Int32,
+  q : Int32,
 ) -> TorusKnotGeometry = "TorusKnotGeometry_with_winding"
 
 ///|
@@ -49,7 +49,7 @@ pub fn TorusKnotGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn TorusKnotGeometry::id(self : TorusKnotGeometry) -> Int =
+pub extern "js" fn TorusKnotGeometry::id(self : TorusKnotGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -96,7 +96,7 @@ pub extern "js" fn TorusKnotGeometry::has_attribute(
 ///|
 pub extern "js" fn TorusKnotGeometry::set_indices(
   self : TorusKnotGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

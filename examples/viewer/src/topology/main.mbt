@@ -35,7 +35,7 @@ fn pixel(
   renderer : @three.WebGLRenderer,
   target : @three.WebGLRenderTarget,
 ) -> Bytes {
-  let bytes = Bytes::new(4)
+  let bytes = Bytes::make(4, b'\x00')
   renderer.read_render_target_pixels(target, 8, 8, 1, 1, bytes)
   bytes
 }
@@ -156,13 +156,13 @@ pub fn render_connectivity() -> @js_async.Promise[Bytes] {
     mesh.set_materials([red, red, red, red, red, red, green])
     scene.as_object3d().add(mesh.as_object3d()) |> ignore
     renderer.render(scene, camera.as_camera())
-    let before = Bytes::new(4)
+    let before = Bytes::make(4, b'\x00')
     renderer.read_render_target_pixels(target, 8, 10, 1, 1, before)
     let edited = extrude_and_split(source)
     defer edited.dispose()
     mesh.set_geometry(edited)
     renderer.render(scene, camera.as_camera())
-    let after = Bytes::new(4)
+    let after = Bytes::make(4, b'\x00')
     renderer.read_render_target_pixels(target, 8, 10, 1, 1, after)
     before + after
   })
@@ -224,13 +224,13 @@ pub fn render_bevel() -> @js_async.Promise[Bytes] {
     mesh.set_materials([red, red, red, red, red, red, green])
     scene.as_object3d().add(mesh.as_object3d()) |> ignore
     renderer.render(scene, camera.as_camera())
-    let before = Bytes::new(4)
+    let before = Bytes::make(4, b'\x00')
     renderer.read_render_target_pixels(target, 13, 8, 1, 1, before)
     let beveled = bevel_front_edge(source)
     defer beveled.dispose()
     mesh.set_geometry(beveled)
     renderer.render(scene, camera.as_camera())
-    let after = Bytes::new(4)
+    let after = Bytes::make(4, b'\x00')
     renderer.read_render_target_pixels(target, 13, 8, 1, 1, after)
     before + after
   })

@@ -1,5 +1,5 @@
 ///|
-pub fn render_regions() -> @js_async.Promise[FixedArray[Int]] {
+pub fn render_regions() -> @js_async.Promise[FixedArray[Int32]] {
   @js_async.Promise::from_async(async fn() {
     let renderer = @three.WebGLRenderer(antialias=false)
     defer {
@@ -28,8 +28,8 @@ pub fn render_regions() -> @js_async.Promise[FixedArray[Int]] {
     renderer.set_scissor_test(true)
     renderer.render(scene, camera.as_camera())
     renderer.set_render_target(None)
-    let left = Bytes::new(4)
-    let right = Bytes::new(4)
+    let left = Bytes::make(4, b'\x00')
+    let right = Bytes::make(4, b'\x00')
     renderer.read_render_target_pixels_async(target, 4, 8, 1, 1, left)
     renderer.read_render_target_pixels_async(target, 12, 8, 1, 1, right)
     let failed = try {
@@ -50,7 +50,7 @@ pub fn render_regions() -> @js_async.Promise[FixedArray[Int]] {
 }
 
 ///|
-pub fn render_dynamic() -> FixedArray[Int] {
+pub fn render_dynamic() -> FixedArray[Int32] {
   let renderer = @three.WebGLRenderer(antialias=false)
   defer {
     renderer.dispose()
@@ -75,7 +75,7 @@ pub fn render_dynamic() -> FixedArray[Int] {
   let camera = @three.PerspectiveCamera(60, 1, 0.1, 100)
   camera.as_object3d().position().set(0, 0, 3) |> ignore
   renderer.render(scene, camera.as_camera())
-  let before = Bytes::new(4)
+  let before = Bytes::make(4, b'\x00')
   renderer.read_render_target_pixels(target, 8, 8, 1, 1, before)
   for i in 0..<3 {
     position.set_component(i, 0, position.get_x(i) + 10) |> ignore
@@ -83,7 +83,7 @@ pub fn render_dynamic() -> FixedArray[Int] {
   position.add_update_range(0, 9)
   position.mark_needs_update()
   renderer.render(scene, camera.as_camera())
-  let after = Bytes::new(4)
+  let after = Bytes::make(4, b'\x00')
   renderer.read_render_target_pixels(target, 8, 8, 1, 1, after)
   renderer.set_render_target(None)
   [before[0].to_int(), after[0].to_int()]

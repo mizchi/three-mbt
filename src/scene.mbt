@@ -59,7 +59,7 @@ extern "js" fn Object3D::clone_object(
   #| (self, recursive) => self.clone(recursive)
 
 ///|
-pub fn Object3D::clone(self : Object3D, recursive? : Bool = true) -> Object3D {
+pub fn Object3D::clone(self : Object3D, recursive~ : Bool = true) -> Object3D {
   self.clone_object(recursive)
 }
 

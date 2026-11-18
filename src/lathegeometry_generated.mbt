@@ -8,7 +8,7 @@ pub type LatheGeometry
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn LatheGeometry::LatheGeometry(
   points : FixedArray[Vector2],
-  segments : Int,
+  segments : Int32,
   phi_start : Double,
   phi_length : Double,
 ) -> LatheGeometry = "latheGeometry"
@@ -38,7 +38,7 @@ pub fn LatheGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn LatheGeometry::id(self : LatheGeometry) -> Int =
+pub extern "js" fn LatheGeometry::id(self : LatheGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -85,7 +85,7 @@ pub extern "js" fn LatheGeometry::has_attribute(
 ///|
 pub extern "js" fn LatheGeometry::set_indices(
   self : LatheGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

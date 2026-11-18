@@ -9,8 +9,8 @@ pub type GTAOPass
 pub extern "js" fn GTAOPass::GTAOPass(
   scene : Scene,
   camera : Camera,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> GTAOPass = "gTAOPass"
 
 ///|

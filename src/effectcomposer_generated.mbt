@@ -21,7 +21,7 @@ pub extern "js" fn EffectComposer::add_pass(
 pub extern "js" fn EffectComposer::insert_pass(
   self : EffectComposer,
   pass : Pass,
-  index : Int,
+  index : Int32,
 ) -> Unit =
   #| (self, pass, index) => self.insertPass(pass, index)
 
@@ -48,8 +48,8 @@ pub extern "js" fn EffectComposer::render(
 ///|
 pub extern "js" fn EffectComposer::set_size(
   self : EffectComposer,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> Unit =
   #| (self, width, height) => self.setSize(width, height)
 

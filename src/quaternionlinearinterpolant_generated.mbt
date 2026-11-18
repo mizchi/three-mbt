@@ -9,7 +9,7 @@ pub type QuaternionLinearInterpolant
 pub extern "js" fn QuaternionLinearInterpolant::QuaternionLinearInterpolant(
   positions : FixedArray[Double],
   values : FixedArray[Double],
-  value_size : Int,
+  value_size : Int32,
 ) -> QuaternionLinearInterpolant = "quaternionLinearInterpolant"
 
 ///|

@@ -1,5 +1,5 @@
 ///|
-pub fn render_environment(url : String) -> @js_async.Promise[FixedArray[Int]] {
+pub fn render_environment(url : String) -> @js_async.Promise[FixedArray[Int32]] {
   @js_async.Promise::from_async(async fn() {
     let hdr = @three.HDRLoader().load(url)
     defer hdr.as_texture().dispose()
@@ -33,11 +33,11 @@ pub fn render_environment(url : String) -> @js_async.Promise[FixedArray[Int]] {
     let target = @three.WebGLRenderTarget(32, 32)
     defer target.dispose()
     renderer.set_render_target(Some(target))
-    let dark = Bytes::new(4)
+    let dark = Bytes::make(4, b'\x00')
     renderer.render(scene, camera.as_camera())
     renderer.read_render_target_pixels(target, 16, 16, 1, 1, dark)
     scene.set_environment(Some(environment.texture()))
-    let lit = Bytes::new(4)
+    let lit = Bytes::make(4, b'\x00')
     renderer.render(scene, camera.as_camera())
     renderer.read_render_target_pixels(target, 16, 16, 1, 1, lit)
     scene.set_environment(None)
@@ -65,7 +65,9 @@ fn main {
 }
 
 ///|
-pub fn render_transmission(url : String) -> @js_async.Promise[FixedArray[Int]] {
+pub fn render_transmission(
+  url : String,
+) -> @js_async.Promise[FixedArray[Int32]] {
   @js_async.Promise::from_async(async fn() {
     let model = @three.GLTFLoader().load(url)
     let root = model.scene().unwrap().as_object3d()
@@ -94,13 +96,13 @@ pub fn render_transmission(url : String) -> @js_async.Promise[FixedArray[Int]] {
     defer target.dispose()
     renderer.set_render_target(Some(target))
     material.set_transmission(0)
-    let solid = Bytes::new(4)
+    let solid = Bytes::make(4, b'\x00')
     renderer.render(scene, camera.as_camera())
     renderer.read_render_target_pixels(target, 16, 16, 1, 1, solid)
     material.set_transmission(1)
     material.set_thickness(0)
     material.set_ior(1)
-    let glass = Bytes::new(4)
+    let glass = Bytes::make(4, b'\x00')
     renderer.render(scene, camera.as_camera())
     renderer.read_render_target_pixels(target, 16, 16, 1, 1, glass)
     renderer.set_render_target(None)

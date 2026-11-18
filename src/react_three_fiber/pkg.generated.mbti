@@ -126,8 +126,8 @@ pub type Arg
 pub fn Arg::bool(Bool) -> Self
 pub fn Arg::color(@three.Color) -> Self
 pub fn Arg::geometry(@three.BufferGeometry) -> Self
-pub fn Arg::int(Int) -> Self
-pub fn Arg::ints(FixedArray[Int]) -> Self
+pub fn Arg::int(Int32) -> Self
+pub fn Arg::ints(FixedArray[Int32]) -> Self
 pub fn Arg::material(@three.Material) -> Self
 pub fn Arg::number(Double) -> Self
 pub fn Arg::numbers(FixedArray[Double]) -> Self
@@ -184,11 +184,12 @@ pub fn FiberRoot::configure(Self, RootOptions) -> @js_async.Promise[Unit]
 pub fn FiberRoot::render(Self, Node) -> RootStore
 pub fn FiberRoot::unmount(Self) -> Unit
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Frameloop {
   Always
   Demand
   Never
-} derive(Eq, @debug.Debug)
+}
 
 #external
 pub type Loader[T]
@@ -231,7 +232,7 @@ pub fn Props::set_args(Self, FixedArray[Arg]) -> Unit
 pub fn Props::set_attach(Self, String) -> Unit
 pub fn Props::set_bool(Self, String, Bool) -> Unit
 pub fn Props::set_cast_shadow(Self, Bool) -> Unit
-pub fn Props::set_color(Self, Int) -> Unit
+pub fn Props::set_color(Self, Int32) -> Unit
 pub fn Props::set_color_css(Self, String) -> Unit
 pub fn Props::set_dispose_automatic(Self, Bool) -> Unit
 pub fn Props::set_flat_shading(Self, Bool) -> Unit
@@ -290,7 +291,7 @@ pub fn RootState::camera(Self) -> @three.Camera
 pub fn RootState::clock(Self) -> Clock
 pub fn RootState::get(Self) -> Self
 pub fn RootState::gl(Self) -> @three.WebGLRenderer
-pub fn RootState::invalidate(Self, Int) -> Unit
+pub fn RootState::invalidate(Self, Int32) -> Unit
 pub fn RootState::pointer(Self) -> @three.Vector2
 pub fn RootState::raycaster(Self) -> @three.Raycaster
 pub fn RootState::scene(Self) -> @three.Scene

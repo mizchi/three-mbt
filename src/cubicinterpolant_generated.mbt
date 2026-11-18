@@ -9,7 +9,7 @@ pub type CubicInterpolant
 pub extern "js" fn CubicInterpolant::CubicInterpolant(
   positions : FixedArray[Double],
   values : FixedArray[Double],
-  value_size : Int,
+  value_size : Int32,
 ) -> CubicInterpolant = "cubicInterpolant"
 
 ///|

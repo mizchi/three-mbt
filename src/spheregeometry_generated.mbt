@@ -8,16 +8,16 @@ pub type SphereGeometry
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn SphereGeometry::SphereGeometry(
   radius : Double,
-  width_segments : Int,
-  height_segments : Int,
+  width_segments : Int32,
+  height_segments : Int32,
 ) -> SphereGeometry = "sphereGeometry"
 
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn SphereGeometry::section(
   radius : Double,
-  width_segments : Int,
-  height_segments : Int,
+  width_segments : Int32,
+  height_segments : Int32,
   phi_start : Double,
   phi_length : Double,
   theta_start : Double,
@@ -49,7 +49,7 @@ pub fn SphereGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn SphereGeometry::id(self : SphereGeometry) -> Int =
+pub extern "js" fn SphereGeometry::id(self : SphereGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -96,7 +96,7 @@ pub extern "js" fn SphereGeometry::has_attribute(
 ///|
 pub extern "js" fn SphereGeometry::set_indices(
   self : SphereGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

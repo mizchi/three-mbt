@@ -81,7 +81,7 @@ pub extern "js" fn SphericalHarmonics3::lerp(
 pub extern "js" fn SphericalHarmonics3::from_array(
   self : SphericalHarmonics3,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> SphericalHarmonics3 =
   #| (self, values, offset) => self.fromArray(values, offset)
 
@@ -95,7 +95,7 @@ pub extern "js" fn SphericalHarmonics3::to_array(
 pub extern "js" fn SphericalHarmonics3::to_array_into(
   self : SphericalHarmonics3,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> FixedArray[Double] =
   #| (self, values, offset) => self.toArray(values, offset)
 

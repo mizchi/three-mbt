@@ -9,7 +9,7 @@ pub type VertexNormalsHelper
 pub extern "js" fn VertexNormalsHelper::VertexNormalsHelper(
   object : Object3D,
   size : Double,
-  color : Int,
+  color : Int32,
 ) -> VertexNormalsHelper = "vertexNormalsHelper"
 
 ///|
@@ -78,7 +78,7 @@ pub extern "js" fn VertexNormalsHelper::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn VertexNormalsHelper::id(self : VertexNormalsHelper) -> Int =
+pub extern "js" fn VertexNormalsHelper::id(self : VertexNormalsHelper) -> Int32 =
   #| (self) => self.id
 
 ///|

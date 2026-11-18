@@ -1,10 +1,10 @@
 ///|
 fn triangle(
   positions : Array[@three.Vector3],
-  indices : Array[Int],
-  a : Int,
-  b : Int,
-  c : Int,
+  indices : Array[Int32],
+  a : Int32,
+  b : Int32,
+  c : Int32,
   outward : @three.Vector3,
 ) -> Unit {
   if a == b || b == c || c == a {
@@ -58,9 +58,9 @@ fn skin() -> @three.BufferGeometry {
     [0, 4, 5, 6],
   ]
   let positions : Array[@three.Vector3] = []
-  let indices : Array[Int] = []
+  let indices : Array[Int32] = []
   // Grid-edge identity shares vertices exactly, without tolerance-based welding.
-  let edge_vertices : Map[(Int, Int), Int] = Map([])
+  let edge_vertices : Map[(Int32, Int32), Int32] = Map([])
   for iy in 0..<(ny - 1) {
     for iz in 0..<(nz - 1) {
       for ix in 0..<(nx - 1) {
@@ -87,8 +87,8 @@ fn skin() -> @three.BufferGeometry {
           )
         })
         for tetra in tetrahedra {
-          let inside : Array[Int] = []
-          let outside : Array[Int] = []
+          let inside : Array[Int32] = []
+          let outside : Array[Int32] = []
           for i in tetra {
             if values[i] < 0 {
               inside.push(i)
@@ -100,7 +100,7 @@ fn skin() -> @three.BufferGeometry {
             continue
           }
           let outward = points[outside[0]] - points[inside[0]]
-          let crossing = fn(a : Int, b : Int) {
+          let crossing = fn(a : Int32, b : Int32) {
             let key = if values[a] == 0 {
               (ids[a], ids[a])
             } else if values[b] == 0 {

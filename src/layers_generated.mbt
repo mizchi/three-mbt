@@ -9,23 +9,23 @@ pub type Layers
 pub extern "js" fn Layers::Layers() -> Layers = "layers"
 
 ///|
-pub extern "js" fn Layers::mask(self : Layers) -> UInt =
+pub extern "js" fn Layers::mask(self : Layers) -> UInt32 =
   #| (self) => self.mask >>> 0
 
 ///|
-pub extern "js" fn Layers::set(self : Layers, channel : Int) -> Unit =
+pub extern "js" fn Layers::set(self : Layers, channel : Int32) -> Unit =
   #| (self, channel) => self.set(channel)
 
 ///|
-pub extern "js" fn Layers::enable(self : Layers, channel : Int) -> Unit =
+pub extern "js" fn Layers::enable(self : Layers, channel : Int32) -> Unit =
   #| (self, channel) => self.enable(channel)
 
 ///|
-pub extern "js" fn Layers::disable(self : Layers, channel : Int) -> Unit =
+pub extern "js" fn Layers::disable(self : Layers, channel : Int32) -> Unit =
   #| (self, channel) => self.disable(channel)
 
 ///|
-pub extern "js" fn Layers::toggle(self : Layers, channel : Int) -> Unit =
+pub extern "js" fn Layers::toggle(self : Layers, channel : Int32) -> Unit =
   #| (self, channel) => self.toggle(channel)
 
 ///|
@@ -33,7 +33,7 @@ pub extern "js" fn Layers::intersects(self : Layers, other : Layers) -> Bool =
   #| (self, other) => self.test(other)
 
 ///|
-pub extern "js" fn Layers::is_enabled(self : Layers, channel : Int) -> Bool =
+pub extern "js" fn Layers::is_enabled(self : Layers, channel : Int32) -> Bool =
   #| (self, channel) => self.isEnabled(channel)
 
 ///|

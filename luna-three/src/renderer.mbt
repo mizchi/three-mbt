@@ -2,7 +2,7 @@
 pub fn mount(
   container : @three.Object3D,
   node : Node,
-  on_change? : () -> Unit = fn() { () },
+  on_change~ : () -> Unit = fn() { () },
 ) -> Root {
   let root : Root = {
     container,
@@ -105,14 +105,14 @@ fn reconcile(root : Root, parent : Mounted, nodes : Array[Node]) -> Unit {
   }
   parent.children_error = None
   let old = parent.children
-  let keyed : Map[String, Int] = Map([])
+  let keyed : Map[String, Int32] = Map([])
   for index, child in old {
     if child.key is Some(key) {
       keyed.set(key, index)
     }
   }
   let used : Array[Bool] = Array::make(old.length(), false)
-  let matches : Array[Int?] = []
+  let matches : Array[Int32?] = []
   for index, node in nodes {
     let candidate = match node_key(node) {
       Some(key) => keyed.get(key)

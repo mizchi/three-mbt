@@ -142,7 +142,7 @@ pub extern "js" fn Quaternion::set_from_rotation_matrix(
 pub extern "js" fn Quaternion::from_array(
   self : Quaternion,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> Quaternion =
   #| (self, values, offset) => self.fromArray(values, offset)
 
@@ -156,7 +156,7 @@ pub extern "js" fn Quaternion::to_array(
 pub extern "js" fn Quaternion::to_array_into(
   self : Quaternion,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> FixedArray[Double] =
   #| (self, values, offset) => self.toArray(values, offset)
 
@@ -205,7 +205,7 @@ pub extern "js" fn Quaternion::random(self : Quaternion) -> Quaternion =
 pub extern "js" fn Quaternion::from_buffer_attribute(
   self : Quaternion,
   attribute : BufferAttribute,
-  index : Int,
+  index : Int32,
 ) -> Quaternion =
   #| (self, attribute, index) => self.fromBufferAttribute(attribute, index)
 
@@ -213,11 +213,11 @@ pub extern "js" fn Quaternion::from_buffer_attribute(
 #module("@mizchi/three-mbt/statics")
 pub extern "js" fn Quaternion::slerp_flat(
   target : FixedArray[Double],
-  target_offset : Int,
+  target_offset : Int32,
   a : FixedArray[Double],
-  a_offset : Int,
+  a_offset : Int32,
   b : FixedArray[Double],
-  b_offset : Int,
+  b_offset : Int32,
   t : Double,
 ) -> Unit = "Quaternion_slerp_flat"
 
@@ -225,11 +225,11 @@ pub extern "js" fn Quaternion::slerp_flat(
 #module("@mizchi/three-mbt/statics")
 pub extern "js" fn Quaternion::multiply_quaternions_flat(
   target : FixedArray[Double],
-  target_offset : Int,
+  target_offset : Int32,
   a : FixedArray[Double],
-  a_offset : Int,
+  a_offset : Int32,
   b : FixedArray[Double],
-  b_offset : Int,
+  b_offset : Int32,
 ) -> FixedArray[Double] = "Quaternion_multiply_quaternions_flat"
 
 ///|

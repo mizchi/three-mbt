@@ -7,8 +7,8 @@ pub type DepthTexture
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn DepthTexture::DepthTexture(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> DepthTexture = "depthTexture"
 
 ///|

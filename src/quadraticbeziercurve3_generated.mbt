@@ -80,7 +80,7 @@ extern "js" fn QuadraticBezierCurve3::ffi_get_point(
 pub fn QuadraticBezierCurve3::get_point(
   self : QuadraticBezierCurve3,
   t : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_point(t, target)
 }
@@ -98,7 +98,7 @@ extern "js" fn QuadraticBezierCurve3::ffi_get_point_at(
 pub fn QuadraticBezierCurve3::get_point_at(
   self : QuadraticBezierCurve3,
   u : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_point_at(u, target)
 }
@@ -116,7 +116,7 @@ extern "js" fn QuadraticBezierCurve3::ffi_get_tangent(
 pub fn QuadraticBezierCurve3::get_tangent(
   self : QuadraticBezierCurve3,
   t : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_tangent(t, target)
 }
@@ -134,7 +134,7 @@ extern "js" fn QuadraticBezierCurve3::ffi_get_tangent_at(
 pub fn QuadraticBezierCurve3::get_tangent_at(
   self : QuadraticBezierCurve3,
   u : Double,
-  target? : Vector3 = Vector3(0, 0, 0),
+  target~ : Vector3 = Vector3(0, 0, 0),
 ) -> Vector3 {
   self.ffi_get_tangent_at(u, target)
 }
@@ -142,14 +142,14 @@ pub fn QuadraticBezierCurve3::get_tangent_at(
 ///|
 pub extern "js" fn QuadraticBezierCurve3::get_points(
   self : QuadraticBezierCurve3,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector3] =
   #| (self, divisions) => self.getPoints(divisions)
 
 ///|
 pub extern "js" fn QuadraticBezierCurve3::get_spaced_points(
   self : QuadraticBezierCurve3,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector3] =
   #| (self, divisions) => self.getSpacedPoints(divisions)
 
@@ -168,7 +168,7 @@ pub extern "js" fn QuadraticBezierCurve3::update_arc_lengths(
 ///|
 pub extern "js" fn QuadraticBezierCurve3::compute_frenet_frames(
   self : QuadraticBezierCurve3,
-  segments : Int,
+  segments : Int32,
   closed : Bool,
 ) -> FrenetFrames =
   #| (self, segments, closed) => self.computeFrenetFrames(segments, closed)

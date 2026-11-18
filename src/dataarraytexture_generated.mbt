@@ -8,24 +8,24 @@ pub type DataArrayTexture
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn DataArrayTexture::DataArrayTexture(
   bytes : Bytes,
-  width : Int,
-  height : Int,
-  depth : Int,
+  width : Int32,
+  height : Int32,
+  depth : Int32,
 ) -> DataArrayTexture = "dataArrayTexture"
 
 ///|
 pub fn DataArrayTexture::as_texture(self : DataArrayTexture) -> Texture = "%identity"
 
 ///|
-pub extern "js" fn DataArrayTexture::width(self : DataArrayTexture) -> Int =
+pub extern "js" fn DataArrayTexture::width(self : DataArrayTexture) -> Int32 =
   #| (self) => self.image.width
 
 ///|
-pub extern "js" fn DataArrayTexture::height(self : DataArrayTexture) -> Int =
+pub extern "js" fn DataArrayTexture::height(self : DataArrayTexture) -> Int32 =
   #| (self) => self.image.height
 
 ///|
-pub extern "js" fn DataArrayTexture::depth(self : DataArrayTexture) -> Int =
+pub extern "js" fn DataArrayTexture::depth(self : DataArrayTexture) -> Int32 =
   #| (self) => self.image.depth
 
 ///|
@@ -55,7 +55,7 @@ pub extern "js" fn DataArrayTexture::set_bytes(
 ///|
 pub extern "js" fn DataArrayTexture::add_layer_update(
   self : DataArrayTexture,
-  layer : Int,
+  layer : Int32,
 ) -> Unit =
   #| (self, layer) => self.addLayerUpdate(layer)
 
@@ -68,5 +68,5 @@ pub extern "js" fn DataArrayTexture::clear_layer_updates(
 ///|
 pub extern "js" fn DataArrayTexture::layer_updates(
   self : DataArrayTexture,
-) -> FixedArray[Int] =
+) -> FixedArray[Int32] =
   #| (self) => Array.from(self.layerUpdates)

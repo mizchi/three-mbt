@@ -54,7 +54,7 @@ extern "js" fn LineCurve::ffi_get_point(
 pub fn LineCurve::get_point(
   self : LineCurve,
   t : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_point(t, target)
 }
@@ -72,7 +72,7 @@ extern "js" fn LineCurve::ffi_get_point_at(
 pub fn LineCurve::get_point_at(
   self : LineCurve,
   u : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_point_at(u, target)
 }
@@ -90,7 +90,7 @@ extern "js" fn LineCurve::ffi_get_tangent(
 pub fn LineCurve::get_tangent(
   self : LineCurve,
   t : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_tangent(t, target)
 }
@@ -108,7 +108,7 @@ extern "js" fn LineCurve::ffi_get_tangent_at(
 pub fn LineCurve::get_tangent_at(
   self : LineCurve,
   u : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_tangent_at(u, target)
 }
@@ -116,14 +116,14 @@ pub fn LineCurve::get_tangent_at(
 ///|
 pub extern "js" fn LineCurve::get_points(
   self : LineCurve,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector2] =
   #| (self, divisions) => self.getPoints(divisions)
 
 ///|
 pub extern "js" fn LineCurve::get_spaced_points(
   self : LineCurve,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector2] =
   #| (self, divisions) => self.getSpacedPoints(divisions)
 

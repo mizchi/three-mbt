@@ -6,7 +6,7 @@ pub type FogExp2
 
 ///|
 #module("@mizchi/three-mbt/constructors")
-pub extern "js" fn FogExp2::FogExp2(color : Int, density : Double) -> FogExp2 = "fogExp2"
+pub extern "js" fn FogExp2::FogExp2(color : Int32, density : Double) -> FogExp2 = "fogExp2"
 
 ///|
 pub extern "js" fn FogExp2::color(self : FogExp2) -> Color =

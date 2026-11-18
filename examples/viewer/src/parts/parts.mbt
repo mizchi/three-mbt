@@ -5,7 +5,7 @@ pub fn add_part(
   root : @three.Object3D,
   name : String,
   geometry : @three.BufferGeometry,
-  color : Int,
+  color : Int32,
   position : @three.Vector3,
 ) -> @three.Object3D {
   part(name, geometry, color, position)..add_to(root).as_object3d()
@@ -17,7 +17,7 @@ pub fn add_part(
 pub fn part(
   name : String,
   geometry : @three.BufferGeometry,
-  color : Int,
+  color : Int32,
   position : @three.Vector3,
 ) -> @three.Mesh {
   let material = @three.MeshStandardMaterial(
@@ -36,10 +36,10 @@ pub fn part(
 pub fn ellipsoid(
   root : @three.Object3D,
   name : String,
-  color : Int,
+  color : Int32,
   position : @three.Vector3,
   scale : @three.Vector3,
-  detail? : Int = 1,
+  detail~ : Int32 = 1,
 ) -> @three.Object3D {
   ellipsoid_node(name, color, position, scale, detail~)
   ..add_to(root)
@@ -50,10 +50,10 @@ pub fn ellipsoid(
 /// Create an unattached Mesh with its own geometry and material.
 pub fn ellipsoid_node(
   name : String,
-  color : Int,
+  color : Int32,
   position : @three.Vector3,
   scale : @three.Vector3,
-  detail? : Int = 1,
+  detail~ : Int32 = 1,
 ) -> @three.Mesh {
   let geometry = @three.IcosahedronGeometry(1, detail).as_buffer_geometry()
   geometry.scale(scale.x(), scale.y(), scale.z()) |> ignore

@@ -7,37 +7,37 @@ pub type RendererCapabilities
 ///|
 pub extern "js" fn RendererCapabilities::max_textures(
   self : RendererCapabilities,
-) -> Int =
+) -> Int32 =
   #| (self) => self.maxTextures
 
 ///|
 pub extern "js" fn RendererCapabilities::max_texture_size(
   self : RendererCapabilities,
-) -> Int =
+) -> Int32 =
   #| (self) => self.maxTextureSize
 
 ///|
 pub extern "js" fn RendererCapabilities::max_cubemap_size(
   self : RendererCapabilities,
-) -> Int =
+) -> Int32 =
   #| (self) => self.maxCubemapSize
 
 ///|
 pub extern "js" fn RendererCapabilities::max_attributes(
   self : RendererCapabilities,
-) -> Int =
+) -> Int32 =
   #| (self) => self.maxAttributes
 
 ///|
 pub extern "js" fn RendererCapabilities::max_samples(
   self : RendererCapabilities,
-) -> Int =
+) -> Int32 =
   #| (self) => self.maxSamples
 
 ///|
 pub extern "js" fn RendererCapabilities::get_max_anisotropy(
   self : RendererCapabilities,
-) -> Int =
+) -> Int32 =
   #| (self) => self.getMaxAnisotropy()
 
 ///|

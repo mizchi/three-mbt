@@ -8,9 +8,9 @@ pub type InstancedBufferAttribute
 #module("@mizchi/three-mbt/geometry")
 pub extern "js" fn InstancedBufferAttribute::InstancedBufferAttribute(
   values : FixedArray[Double],
-  item_size : Int,
+  item_size : Int32,
   normalized : Bool,
-  mesh_per_attribute : Int,
+  mesh_per_attribute : Int32,
 ) -> InstancedBufferAttribute = "instancedBufferAttribute"
 
 ///|
@@ -21,13 +21,13 @@ pub fn InstancedBufferAttribute::as_buffer_attribute(
 ///|
 pub extern "js" fn InstancedBufferAttribute::mesh_per_attribute(
   self : InstancedBufferAttribute,
-) -> Int =
+) -> Int32 =
   #| (self) => self.meshPerAttribute
 
 ///|
 pub extern "js" fn InstancedBufferAttribute::set_mesh_per_attribute(
   self : InstancedBufferAttribute,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.meshPerAttribute = value; }
 

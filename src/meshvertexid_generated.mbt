@@ -5,5 +5,5 @@
 pub type MeshVertexId
 
 ///|
-pub extern "js" fn MeshVertexId::index(self : MeshVertexId) -> Int =
+pub extern "js" fn MeshVertexId::index(self : MeshVertexId) -> Int32 =
   #| (self) => self.index

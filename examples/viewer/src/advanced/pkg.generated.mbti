@@ -10,15 +10,15 @@ pub fn controls_state() -> FixedArray[Double]
 
 pub fn dispose_controls() -> Unit
 
-pub fn export_roundtrip() -> @js_async.Promise[FixedArray[Int]]
+pub fn export_roundtrip() -> @js_async.Promise[FixedArray[Int32]]
 
 pub fn lock_pointer() -> Unit
 
-pub fn render_dynamic() -> FixedArray[Int]
+pub fn render_dynamic() -> FixedArray[Int32]
 
-pub fn render_effects() -> FixedArray[Int]
+pub fn render_effects() -> FixedArray[Int32]
 
-pub fn render_regions() -> @js_async.Promise[FixedArray[Int]]
+pub fn render_regions() -> @js_async.Promise[FixedArray[Int32]]
 
 pub fn setup_controls() -> Unit
 

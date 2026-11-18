@@ -7,8 +7,8 @@ pub type WebGLRenderTarget
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn WebGLRenderTarget::WebGLRenderTarget(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> WebGLRenderTarget = "webGLRenderTarget"
 
 ///|
@@ -18,18 +18,18 @@ pub extern "js" fn WebGLRenderTarget::texture(
   #| (self) => self.texture
 
 ///|
-pub extern "js" fn WebGLRenderTarget::width(self : WebGLRenderTarget) -> Int =
+pub extern "js" fn WebGLRenderTarget::width(self : WebGLRenderTarget) -> Int32 =
   #| (self) => self.width
 
 ///|
-pub extern "js" fn WebGLRenderTarget::height(self : WebGLRenderTarget) -> Int =
+pub extern "js" fn WebGLRenderTarget::height(self : WebGLRenderTarget) -> Int32 =
   #| (self) => self.height
 
 ///|
 pub extern "js" fn WebGLRenderTarget::set_size(
   self : WebGLRenderTarget,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> Unit =
   #| (self, width, height) => self.setSize(width, height)
 
@@ -38,13 +38,15 @@ pub extern "js" fn WebGLRenderTarget::dispose(self : WebGLRenderTarget) -> Unit 
   #| (self) => self.dispose()
 
 ///|
-pub extern "js" fn WebGLRenderTarget::samples(self : WebGLRenderTarget) -> Int =
+pub extern "js" fn WebGLRenderTarget::samples(
+  self : WebGLRenderTarget,
+) -> Int32 =
   #| (self) => self.samples
 
 ///|
 pub extern "js" fn WebGLRenderTarget::set_samples(
   self : WebGLRenderTarget,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.samples = value; }
 

@@ -56,11 +56,11 @@ pub fn bake_comparison(instanced : Bool) -> @js_async.Promise[Bytes] {
     let scene = @three.Scene()
     scene.as_object3d().add(root) |> ignore
     renderer.render(scene, camera.as_camera())
-    let gpu = Bytes::new(96 * 96 * 4)
+    let gpu = Bytes::make(96 * 96 * 4, b'\x00')
     renderer.read_render_target_pixels(target, 0, 0, 96, 96, gpu)
     scene.as_object3d().remove(root).add(replacement) |> ignore
     renderer.render(scene, camera.as_camera())
-    let cpu = Bytes::new(96 * 96 * 4)
+    let cpu = Bytes::make(96 * 96 * 4, b'\x00')
     renderer.read_render_target_pixels(target, 0, 0, 96, 96, cpu)
     gpu + cpu
   })

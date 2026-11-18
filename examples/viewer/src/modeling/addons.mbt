@@ -64,12 +64,12 @@ pub fn render_flow() -> @js_async.Promise[Bytes] {
     defer target.dispose()
     renderer.set_render_target(Some(target))
     renderer.render(scene, camera.as_camera())
-    let before = Bytes::new(4)
+    let before = Bytes::make(4, b'\x00')
     renderer.read_render_target_pixels(target, 32, 32, 1, 1, before)
     flow.move_along_curve(0.25)
     renderer.render(scene, camera.as_camera())
-    let center = Bytes::new(4)
-    let moved = Bytes::new(4)
+    let center = Bytes::make(4, b'\x00')
+    let moved = Bytes::make(4, b'\x00')
     renderer.read_render_target_pixels(target, 32, 32, 1, 1, center)
     renderer.read_render_target_pixels(target, 48, 32, 1, 1, moved)
     before + center + moved
@@ -100,7 +100,10 @@ pub fn close_selection(helper : @three.SelectionHelper) -> Unit {
 }
 
 ///|
-pub fn load_modeling_asset(kind : Int, url : String) -> @js_async.Promise[Int] {
+pub fn load_modeling_asset(
+  kind : Int32,
+  url : String,
+) -> @js_async.Promise[Int32] {
   @js_async.Promise::from_async(async fn() {
     match kind {
       0 => @three.SVGLoader().load(url).paths().length()

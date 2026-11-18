@@ -189,7 +189,7 @@ pub extern "js" fn MeshNormalMaterial::set_flat_shading(
   #| (self, value) => { self.flatShading = value; }
 
 ///|
-pub extern "js" fn MeshNormalMaterial::id(self : MeshNormalMaterial) -> Int =
+pub extern "js" fn MeshNormalMaterial::id(self : MeshNormalMaterial) -> Int32 =
   #| (self) => self.id
 
 ///|

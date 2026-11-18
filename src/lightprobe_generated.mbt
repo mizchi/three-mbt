@@ -58,7 +58,7 @@ pub extern "js" fn LightProbe::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn LightProbe::id(self : LightProbe) -> Int =
+pub extern "js" fn LightProbe::id(self : LightProbe) -> Int32 =
   #| (self) => self.id
 
 ///|

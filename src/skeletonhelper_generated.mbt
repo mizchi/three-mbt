@@ -56,7 +56,7 @@ pub extern "js" fn SkeletonHelper::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn SkeletonHelper::id(self : SkeletonHelper) -> Int =
+pub extern "js" fn SkeletonHelper::id(self : SkeletonHelper) -> Int32 =
   #| (self) => self.id
 
 ///|

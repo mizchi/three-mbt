@@ -8,7 +8,7 @@ pub type ShapeGeometry
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn ShapeGeometry::ShapeGeometry(
   shapes : FixedArray[Shape],
-  curve_segments : Int,
+  curve_segments : Int32,
 ) -> ShapeGeometry = "shapeGeometry"
 
 ///|
@@ -36,7 +36,7 @@ pub fn ShapeGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn ShapeGeometry::id(self : ShapeGeometry) -> Int =
+pub extern "js" fn ShapeGeometry::id(self : ShapeGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -83,7 +83,7 @@ pub extern "js" fn ShapeGeometry::has_attribute(
 ///|
 pub extern "js" fn ShapeGeometry::set_indices(
   self : ShapeGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

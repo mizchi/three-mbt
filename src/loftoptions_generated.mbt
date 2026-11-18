@@ -14,9 +14,9 @@ extern "js" fn LoftOptions::ffi_create_LoftOptions(
 
 ///|
 pub fn LoftOptions::LoftOptions(
-  closed? : Bool = true,
-  cap_start? : Bool = false,
-  cap_end? : Bool = false,
+  closed~ : Bool = true,
+  cap_start~ : Bool = false,
+  cap_end~ : Bool = false,
 ) -> LoftOptions {
   LoftOptions::ffi_create_LoftOptions(closed, cap_start, cap_end)
 }

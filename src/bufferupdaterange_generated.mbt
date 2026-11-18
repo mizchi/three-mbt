@@ -5,9 +5,9 @@
 pub type BufferUpdateRange
 
 ///|
-pub extern "js" fn BufferUpdateRange::start(self : BufferUpdateRange) -> Int =
+pub extern "js" fn BufferUpdateRange::start(self : BufferUpdateRange) -> Int32 =
   #| (self) => self.start
 
 ///|
-pub extern "js" fn BufferUpdateRange::count(self : BufferUpdateRange) -> Int =
+pub extern "js" fn BufferUpdateRange::count(self : BufferUpdateRange) -> Int32 =
   #| (self) => self.count

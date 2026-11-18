@@ -46,7 +46,7 @@ pub extern "js" fn CubeCamera::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn CubeCamera::id(self : CubeCamera) -> Int =
+pub extern "js" fn CubeCamera::id(self : CubeCamera) -> Int32 =
   #| (self) => self.id
 
 ///|

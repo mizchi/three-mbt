@@ -14,7 +14,7 @@ pub fn set_head_tilt(Double) -> Unit
 
 pub fn set_motion(Bool) -> Unit
 
-pub fn set_palette(Int) -> Unit
+pub fn set_palette(Int32) -> Unit
 
 pub fn set_tail_angle(Double) -> Unit
 

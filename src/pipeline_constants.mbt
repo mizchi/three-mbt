@@ -1,4 +1,5 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum Blending {
   None = 0
   Normal = 1
@@ -6,18 +7,20 @@ pub(all) enum Blending {
   Subtractive = 3
   Multiply = 4
   Custom = 5
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum BlendEquation {
   Add = 100
   Subtract = 101
   ReverseSubtract = 102
   Min = 103
   Max = 104
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum BlendFactor {
   Zero = 200
   One = 201
@@ -34,9 +37,10 @@ pub(all) enum BlendFactor {
   OneMinusConstantColor = 212
   ConstantAlpha = 213
   OneMinusConstantAlpha = 214
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum StencilFunction {
   Never = 512
   Less = 513
@@ -46,9 +50,10 @@ pub(all) enum StencilFunction {
   NotEqual = 517
   GreaterEqual = 518
   Always = 519
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum StencilOperation {
   Zero = 0
   Keep = 7680
@@ -58,9 +63,10 @@ pub(all) enum StencilOperation {
   Invert = 5386
   IncrementWrap = 34055
   DecrementWrap = 34056
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum DepthFunction {
   Never = 0
   Always = 1
@@ -70,12 +76,13 @@ pub(all) enum DepthFunction {
   GreaterEqual = 5
   Greater = 6
   NotEqual = 7
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum DepthPacking {
   Basic = 3200
   RGBA = 3201
   RGB = 3202
   RG = 3203
-} derive(Eq, Debug)
+}

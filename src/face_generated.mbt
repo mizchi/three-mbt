@@ -5,15 +5,15 @@
 pub type Face
 
 ///|
-pub extern "js" fn Face::a(self : Face) -> Int =
+pub extern "js" fn Face::a(self : Face) -> Int32 =
   #| (self) => self.a
 
 ///|
-pub extern "js" fn Face::b(self : Face) -> Int =
+pub extern "js" fn Face::b(self : Face) -> Int32 =
   #| (self) => self.b
 
 ///|
-pub extern "js" fn Face::c(self : Face) -> Int =
+pub extern "js" fn Face::c(self : Face) -> Int32 =
   #| (self) => self.c
 
 ///|
@@ -21,5 +21,5 @@ pub extern "js" fn Face::normal(self : Face) -> Vector3 =
   #| (self) => self.normal
 
 ///|
-pub extern "js" fn Face::material_index(self : Face) -> Int =
+pub extern "js" fn Face::material_index(self : Face) -> Int32 =
   #| (self) => self.materialIndex

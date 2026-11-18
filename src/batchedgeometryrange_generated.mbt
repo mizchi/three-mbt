@@ -7,47 +7,47 @@ pub type BatchedGeometryRange
 ///|
 pub extern "js" fn BatchedGeometryRange::vertex_start(
   self : BatchedGeometryRange,
-) -> Int =
+) -> Int32 =
   #| (self) => self.vertexStart
 
 ///|
 pub extern "js" fn BatchedGeometryRange::vertex_count(
   self : BatchedGeometryRange,
-) -> Int =
+) -> Int32 =
   #| (self) => self.vertexCount
 
 ///|
 pub extern "js" fn BatchedGeometryRange::reserved_vertex_count(
   self : BatchedGeometryRange,
-) -> Int =
+) -> Int32 =
   #| (self) => self.reservedVertexCount
 
 ///|
 pub extern "js" fn BatchedGeometryRange::index_start(
   self : BatchedGeometryRange,
-) -> Int =
+) -> Int32 =
   #| (self) => self.indexStart
 
 ///|
 pub extern "js" fn BatchedGeometryRange::index_count(
   self : BatchedGeometryRange,
-) -> Int =
+) -> Int32 =
   #| (self) => self.indexCount
 
 ///|
 pub extern "js" fn BatchedGeometryRange::reserved_index_count(
   self : BatchedGeometryRange,
-) -> Int =
+) -> Int32 =
   #| (self) => self.reservedIndexCount
 
 ///|
 pub extern "js" fn BatchedGeometryRange::start(
   self : BatchedGeometryRange,
-) -> Int =
+) -> Int32 =
   #| (self) => self.start
 
 ///|
 pub extern "js" fn BatchedGeometryRange::count(
   self : BatchedGeometryRange,
-) -> Int =
+) -> Int32 =
   #| (self) => self.count

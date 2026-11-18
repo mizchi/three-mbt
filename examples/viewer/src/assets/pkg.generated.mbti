@@ -6,15 +6,15 @@ import {
 }
 
 // Values
-pub fn load_compressed(String, String) -> @js_async.Promise[FixedArray[Int]]
+pub fn load_compressed(String, String) -> @js_async.Promise[FixedArray[Int32]]
 
-pub fn reject_invalid_assets(String) -> @js_async.Promise[FixedArray[Int]]
+pub fn reject_invalid_assets(String) -> @js_async.Promise[FixedArray[Int32]]
 
-pub fn render_objects() -> FixedArray[Int]
+pub fn render_objects() -> FixedArray[Int32]
 
-pub fn render_stencil() -> FixedArray[Int]
+pub fn render_stencil() -> FixedArray[Int32]
 
-pub fn sample_textures(String) -> @js_async.Promise[FixedArray[Int]]
+pub fn sample_textures(String) -> @js_async.Promise[FixedArray[Int32]]
 
 // Errors
 

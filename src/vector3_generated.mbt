@@ -178,7 +178,7 @@ pub extern "js" fn Vector3::unproject(
 pub extern "js" fn Vector3::from_array(
   self : Vector3,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> Vector3 =
   #| (self, values, offset) => self.fromArray(values, offset)
 
@@ -190,7 +190,7 @@ pub extern "js" fn Vector3::to_array(self : Vector3) -> FixedArray[Double] =
 pub extern "js" fn Vector3::to_array_into(
   self : Vector3,
   values : FixedArray[Double],
-  offset : Int,
+  offset : Int32,
 ) -> FixedArray[Double] =
   #| (self, values, offset) => self.toArray(values, offset)
 
@@ -213,7 +213,7 @@ pub extern "js" fn Vector3::set_z(self : Vector3, value : Double) -> Vector3 =
 ///|
 pub extern "js" fn Vector3::set_component(
   self : Vector3,
-  index : Int,
+  index : Int32,
   value : Double,
 ) -> Vector3 =
   #| (self, index, value) => self.setComponent(index, value)
@@ -221,7 +221,7 @@ pub extern "js" fn Vector3::set_component(
 ///|
 pub extern "js" fn Vector3::get_component(
   self : Vector3,
-  index : Int,
+  index : Int32,
 ) -> Double =
   #| (self, index) => self.getComponent(index)
 
@@ -330,7 +330,7 @@ pub extern "js" fn Vector3::lerp_vectors(
 pub extern "js" fn Vector3::from_buffer_attribute(
   self : Vector3,
   attribute : BufferAttribute,
-  index : Int,
+  index : Int32,
 ) -> Vector3 =
   #| (self, attribute, index) => self.fromBufferAttribute(attribute, index)
 
@@ -462,7 +462,7 @@ pub extern "js" fn Vector3::set_from_matrix_scale(
 pub extern "js" fn Vector3::set_from_matrix_column(
   self : Vector3,
   matrix : Matrix4,
-  index : Int,
+  index : Int32,
 ) -> Vector3 =
   #| (self, matrix, index) => self.setFromMatrixColumn(matrix, index)
 
@@ -470,7 +470,7 @@ pub extern "js" fn Vector3::set_from_matrix_column(
 pub extern "js" fn Vector3::set_from_matrix3_column(
   self : Vector3,
   matrix : Matrix3,
-  index : Int,
+  index : Int32,
 ) -> Vector3 =
   #| (self, matrix, index) => self.setFromMatrix3Column(matrix, index)
 

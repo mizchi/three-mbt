@@ -9,7 +9,7 @@ pub type VertexTangentsHelper
 pub extern "js" fn VertexTangentsHelper::VertexTangentsHelper(
   object : Object3D,
   size : Double,
-  color : Int,
+  color : Int32,
 ) -> VertexTangentsHelper = "vertexTangentsHelper"
 
 ///|
@@ -80,7 +80,9 @@ pub extern "js" fn VertexTangentsHelper::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn VertexTangentsHelper::id(self : VertexTangentsHelper) -> Int =
+pub extern "js" fn VertexTangentsHelper::id(
+  self : VertexTangentsHelper,
+) -> Int32 =
   #| (self) => self.id
 
 ///|

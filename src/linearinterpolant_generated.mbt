@@ -9,7 +9,7 @@ pub type LinearInterpolant
 pub extern "js" fn LinearInterpolant::LinearInterpolant(
   positions : FixedArray[Double],
   values : FixedArray[Double],
-  value_size : Int,
+  value_size : Int32,
 ) -> LinearInterpolant = "linearInterpolant"
 
 ///|

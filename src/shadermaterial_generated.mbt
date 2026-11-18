@@ -208,7 +208,7 @@ pub extern "js" fn ShaderMaterial::set_uniforms_groups(
   #| (self, groups) => { self.uniformsGroups=groups.slice();self.needsUpdate=true; }
 
 ///|
-pub extern "js" fn ShaderMaterial::id(self : ShaderMaterial) -> Int =
+pub extern "js" fn ShaderMaterial::id(self : ShaderMaterial) -> Int32 =
   #| (self) => self.id
 
 ///|

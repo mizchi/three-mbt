@@ -5,11 +5,11 @@
 pub type Canvas
 
 ///|
-pub extern "js" fn Canvas::width(self : Canvas) -> Int =
+pub extern "js" fn Canvas::width(self : Canvas) -> Int32 =
   #| (self) => self.width
 
 ///|
-pub extern "js" fn Canvas::height(self : Canvas) -> Int =
+pub extern "js" fn Canvas::height(self : Canvas) -> Int32 =
   #| (self) => self.height
 
 ///|

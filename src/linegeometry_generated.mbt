@@ -26,7 +26,7 @@ pub extern "js" fn LineGeometry::set_colors(
   #| (self, colors) => self.setColors(colors)
 
 ///|
-pub extern "js" fn LineGeometry::id(self : LineGeometry) -> Int =
+pub extern "js" fn LineGeometry::id(self : LineGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -73,7 +73,7 @@ pub extern "js" fn LineGeometry::has_attribute(
 ///|
 pub extern "js" fn LineGeometry::set_indices(
   self : LineGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

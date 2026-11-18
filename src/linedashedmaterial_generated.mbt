@@ -7,7 +7,7 @@ pub type LineDashedMaterial
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn LineDashedMaterial::LineDashedMaterial(
-  color : Int,
+  color : Int32,
   scale : Double,
   dash_size : Double,
   gap_size : Double,
@@ -61,7 +61,7 @@ pub extern "js" fn LineDashedMaterial::set_gap_size(
   #| (self, value) => { self.gapSize = value; }
 
 ///|
-pub extern "js" fn LineDashedMaterial::id(self : LineDashedMaterial) -> Int =
+pub extern "js" fn LineDashedMaterial::id(self : LineDashedMaterial) -> Int32 =
   #| (self) => self.id
 
 ///|

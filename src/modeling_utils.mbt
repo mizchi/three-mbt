@@ -1,7 +1,8 @@
 ///|
+#derive(Debug)
 pub suberror ModelingError {
   ModelingError(String)
-} derive(Debug)
+}
 
 ///|
 #module("@mizchi/three-mbt/modeling-utils")

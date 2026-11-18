@@ -37,7 +37,7 @@ pub extern "js" fn LOD::remove_level(self : LOD, distance : Double) -> Bool =
   #| (self, distance) => self.removeLevel(distance)
 
 ///|
-pub extern "js" fn LOD::get_current_level(self : LOD) -> Int =
+pub extern "js" fn LOD::get_current_level(self : LOD) -> Int32 =
   #| (self) => self.getCurrentLevel()
 
 ///|
@@ -73,7 +73,7 @@ pub extern "js" fn LOD::set_receive_shadow(self : LOD, value : Bool) -> Unit =
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn LOD::id(self : LOD) -> Int =
+pub extern "js" fn LOD::id(self : LOD) -> Int32 =
   #| (self) => self.id
 
 ///|

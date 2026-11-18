@@ -76,7 +76,7 @@ extern "js" fn SVGLoader::ffi_points_to_stroke(
   self : SVGLoader,
   points : FixedArray[Vector2],
   style : StrokeStyle,
-  arc_divisions : Int,
+  arc_divisions : Int32,
   min_distance : Double,
 ) -> Nullable[BufferGeometry] =
   #| (self, points, style, arc_divisions, min_distance) => self.constructor.pointsToStroke(points, style, arc_divisions, min_distance)
@@ -86,7 +86,7 @@ pub fn SVGLoader::points_to_stroke(
   self : SVGLoader,
   points : FixedArray[Vector2],
   style : StrokeStyle,
-  arc_divisions : Int,
+  arc_divisions : Int32,
   min_distance : Double,
 ) -> BufferGeometry? {
   self

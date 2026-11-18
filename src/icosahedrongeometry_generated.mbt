@@ -8,7 +8,7 @@ pub type IcosahedronGeometry
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn IcosahedronGeometry::IcosahedronGeometry(
   radius : Double,
-  detail : Int,
+  detail : Int32,
 ) -> IcosahedronGeometry = "icosahedronGeometry"
 
 ///|
@@ -17,7 +17,7 @@ pub fn IcosahedronGeometry::as_buffer_geometry(
 ) -> BufferGeometry = "%identity"
 
 ///|
-pub extern "js" fn IcosahedronGeometry::id(self : IcosahedronGeometry) -> Int =
+pub extern "js" fn IcosahedronGeometry::id(self : IcosahedronGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -66,7 +66,7 @@ pub extern "js" fn IcosahedronGeometry::has_attribute(
 ///|
 pub extern "js" fn IcosahedronGeometry::set_indices(
   self : IcosahedronGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

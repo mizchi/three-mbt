@@ -18,9 +18,9 @@ pub extern "js" fn BoxGeometry::segmented(
   width : Double,
   height : Double,
   depth : Double,
-  width_segments : Int,
-  height_segments : Int,
-  depth_segments : Int,
+  width_segments : Int32,
+  height_segments : Int32,
+  depth_segments : Int32,
 ) -> BoxGeometry = "BoxGeometry_segmented"
 
 ///|
@@ -46,7 +46,7 @@ pub fn BoxGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn BoxGeometry::id(self : BoxGeometry) -> Int =
+pub extern "js" fn BoxGeometry::id(self : BoxGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -93,7 +93,7 @@ pub extern "js" fn BoxGeometry::has_attribute(
 ///|
 pub extern "js" fn BoxGeometry::set_indices(
   self : BoxGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

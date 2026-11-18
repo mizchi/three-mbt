@@ -7,8 +7,8 @@ pub type NURBSSurface
 ///|
 #module("@mizchi/three-mbt/modeling-edit")
 pub extern "js" fn NURBSSurface::NURBSSurface(
-  degree_u : Int,
-  degree_v : Int,
+  degree_u : Int32,
+  degree_v : Int32,
   knots_u : FixedArray[Double],
   knots_v : FixedArray[Double],
   control_points : FixedArray[FixedArray[Vector4]],

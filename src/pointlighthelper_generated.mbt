@@ -49,7 +49,7 @@ pub extern "js" fn PointLightHelper::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn PointLightHelper::id(self : PointLightHelper) -> Int =
+pub extern "js" fn PointLightHelper::id(self : PointLightHelper) -> Int32 =
   #| (self) => self.id
 
 ///|

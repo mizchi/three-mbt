@@ -7,25 +7,28 @@ pub type IKChain
 ///|
 #module("@mizchi/three-mbt/rigging")
 pub extern "js" fn IKChain::IKChain(
-  target : Int,
-  effector : Int,
+  target : Int32,
+  effector : Int32,
   links : FixedArray[IKLink],
 ) -> IKChain = "iKChain"
 
 ///|
-pub extern "js" fn IKChain::target(self : IKChain) -> Int =
+pub extern "js" fn IKChain::target(self : IKChain) -> Int32 =
   #| (self) => self.target
 
 ///|
-pub extern "js" fn IKChain::effector(self : IKChain) -> Int =
+pub extern "js" fn IKChain::effector(self : IKChain) -> Int32 =
   #| (self) => self.effector
 
 ///|
-pub extern "js" fn IKChain::iteration(self : IKChain) -> Int =
+pub extern "js" fn IKChain::iteration(self : IKChain) -> Int32 =
   #| (self) => self.iteration
 
 ///|
-pub extern "js" fn IKChain::set_iteration(self : IKChain, value : Int) -> Unit =
+pub extern "js" fn IKChain::set_iteration(
+  self : IKChain,
+  value : Int32,
+) -> Unit =
   #| (self, value) => { self.iteration = value; }
 
 ///|

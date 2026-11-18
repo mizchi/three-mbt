@@ -38,7 +38,7 @@ pub extern "js" fn Line2::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn Line2::id(self : Line2) -> Int =
+pub extern "js" fn Line2::id(self : Line2) -> Int32 =
   #| (self) => self.id
 
 ///|

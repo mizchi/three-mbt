@@ -67,7 +67,7 @@ pub extern "js" fn ArrayCamera::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn ArrayCamera::id(self : ArrayCamera) -> Int =
+pub extern "js" fn ArrayCamera::id(self : ArrayCamera) -> Int32 =
   #| (self) => self.id
 
 ///|

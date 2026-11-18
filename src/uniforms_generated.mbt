@@ -28,7 +28,7 @@ pub fn Uniforms::get_float(self : Uniforms, name : String) -> Double? {
 pub extern "js" fn Uniforms::set_int(
   self : Uniforms,
   name : String,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, name, value) => { if (Object.hasOwn(self, name)) self[name].value = value; else self[name] = { value }; }
 
@@ -36,11 +36,11 @@ pub extern "js" fn Uniforms::set_int(
 extern "js" fn Uniforms::ffi_get_int(
   self : Uniforms,
   name : String,
-) -> Nullable[Int] =
+) -> Nullable[Int32] =
   #| (self, name) => { const value = Object.hasOwn(self, name) ? self[name].value : undefined; return Number.isInteger(value) && value >= -2147483648 && value <= 2147483647 ? value : null; }
 
 ///|
-pub fn Uniforms::get_int(self : Uniforms, name : String) -> Int? {
+pub fn Uniforms::get_int(self : Uniforms, name : String) -> Int32? {
   self.ffi_get_int(name).to_option()
 }
 

@@ -7,8 +7,8 @@ pub type Uint8ClampedBufferAttribute
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn Uint8ClampedBufferAttribute::Uint8ClampedBufferAttribute(
-  values : FixedArray[UInt],
-  item_size : Int,
+  values : FixedArray[UInt32],
+  item_size : Int32,
   normalized : Bool,
 ) -> Uint8ClampedBufferAttribute = "typedUint8ClampedBufferAttribute"
 

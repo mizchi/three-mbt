@@ -8,7 +8,7 @@ pub type TessellateModifier
 #module("@mizchi/three-mbt/modeling")
 pub extern "js" fn TessellateModifier::TessellateModifier(
   max_edge_length : Double,
-  max_iterations : Int,
+  max_iterations : Int32,
 ) -> TessellateModifier = "tessellateModifier"
 
 ///|
@@ -27,13 +27,13 @@ pub extern "js" fn TessellateModifier::set_max_edge_length(
 ///|
 pub extern "js" fn TessellateModifier::max_iterations(
   self : TessellateModifier,
-) -> Int =
+) -> Int32 =
   #| (self) => self.maxIterations
 
 ///|
 pub extern "js" fn TessellateModifier::set_max_iterations(
   self : TessellateModifier,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.maxIterations = value; }
 

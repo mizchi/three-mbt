@@ -8,9 +8,9 @@ pub type PolyhedronGeometry
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn PolyhedronGeometry::PolyhedronGeometry(
   vertices : FixedArray[Double],
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
   radius : Double,
-  detail : Int,
+  detail : Int32,
 ) -> PolyhedronGeometry = "polyhedronGeometry"
 
 ///|
@@ -19,7 +19,7 @@ pub fn PolyhedronGeometry::as_buffer_geometry(
 ) -> BufferGeometry = "%identity"
 
 ///|
-pub extern "js" fn PolyhedronGeometry::id(self : PolyhedronGeometry) -> Int =
+pub extern "js" fn PolyhedronGeometry::id(self : PolyhedronGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -68,7 +68,7 @@ pub extern "js" fn PolyhedronGeometry::has_attribute(
 ///|
 pub extern "js" fn PolyhedronGeometry::set_indices(
   self : PolyhedronGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

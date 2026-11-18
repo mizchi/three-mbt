@@ -8,7 +8,7 @@ pub type BufferAttribute
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn BufferAttribute::from_floats(
   values : FixedArray[Double],
-  item_size : Int,
+  item_size : Int32,
 ) -> BufferAttribute = "float32BufferAttribute"
 
 ///|
@@ -23,11 +23,11 @@ pub extern "js" fn BufferAttribute::set_name(
   #| (self, value) => { self.name = value; }
 
 ///|
-pub extern "js" fn BufferAttribute::count(self : BufferAttribute) -> Int =
+pub extern "js" fn BufferAttribute::count(self : BufferAttribute) -> Int32 =
   #| (self) => self.count
 
 ///|
-pub extern "js" fn BufferAttribute::item_size(self : BufferAttribute) -> Int =
+pub extern "js" fn BufferAttribute::item_size(self : BufferAttribute) -> Int32 =
   #| (self) => self.itemSize
 
 ///|
@@ -37,35 +37,35 @@ pub extern "js" fn BufferAttribute::normalized(self : BufferAttribute) -> Bool =
 ///|
 pub extern "js" fn BufferAttribute::get_x(
   self : BufferAttribute,
-  index : Int,
+  index : Int32,
 ) -> Double =
   #| (self, index) => self.getX(index)
 
 ///|
 pub extern "js" fn BufferAttribute::get_y(
   self : BufferAttribute,
-  index : Int,
+  index : Int32,
 ) -> Double =
   #| (self, index) => self.getY(index)
 
 ///|
 pub extern "js" fn BufferAttribute::get_z(
   self : BufferAttribute,
-  index : Int,
+  index : Int32,
 ) -> Double =
   #| (self, index) => self.getZ(index)
 
 ///|
 pub extern "js" fn BufferAttribute::get_w(
   self : BufferAttribute,
-  index : Int,
+  index : Int32,
 ) -> Double =
   #| (self, index) => self.getW(index)
 
 ///|
 pub extern "js" fn BufferAttribute::set_xyz(
   self : BufferAttribute,
-  index : Int,
+  index : Int32,
   x : Double,
   y : Double,
   z : Double,
@@ -75,16 +75,16 @@ pub extern "js" fn BufferAttribute::set_xyz(
 ///|
 pub extern "js" fn BufferAttribute::get_component(
   self : BufferAttribute,
-  index : Int,
-  component : Int,
+  index : Int32,
+  component : Int32,
 ) -> Double =
   #| (self, index, component) => self.getComponent(index, component)
 
 ///|
 pub extern "js" fn BufferAttribute::set_component(
   self : BufferAttribute,
-  index : Int,
-  component : Int,
+  index : Int32,
+  component : Int32,
   value : Double,
 ) -> BufferAttribute =
   #| (self, index, component, value) => self.setComponent(index, component, value)
@@ -111,8 +111,8 @@ pub extern "js" fn BufferAttribute::set_usage(
 ///|
 pub extern "js" fn BufferAttribute::add_update_range(
   self : BufferAttribute,
-  start : Int,
-  count : Int,
+  start : Int32,
+  count : Int32,
 ) -> Unit =
   #| (self, start, count) => (self.isInterleavedBufferAttribute ? self.data : self).addUpdateRange(start, count)
 
@@ -144,7 +144,7 @@ pub fn BufferAttribute::as_packed(
 ///|
 pub extern "js" fn BufferAttribute::set_x(
   self : BufferAttribute,
-  index : Int,
+  index : Int32,
   value : Double,
 ) -> BufferAttribute =
   #| (self, index, value) => self.setX(index, value)
@@ -152,7 +152,7 @@ pub extern "js" fn BufferAttribute::set_x(
 ///|
 pub extern "js" fn BufferAttribute::set_y(
   self : BufferAttribute,
-  index : Int,
+  index : Int32,
   value : Double,
 ) -> BufferAttribute =
   #| (self, index, value) => self.setY(index, value)
@@ -160,7 +160,7 @@ pub extern "js" fn BufferAttribute::set_y(
 ///|
 pub extern "js" fn BufferAttribute::set_z(
   self : BufferAttribute,
-  index : Int,
+  index : Int32,
   value : Double,
 ) -> BufferAttribute =
   #| (self, index, value) => self.setZ(index, value)
@@ -168,7 +168,7 @@ pub extern "js" fn BufferAttribute::set_z(
 ///|
 pub extern "js" fn BufferAttribute::set_w(
   self : BufferAttribute,
-  index : Int,
+  index : Int32,
   value : Double,
 ) -> BufferAttribute =
   #| (self, index, value) => self.setW(index, value)
@@ -176,7 +176,7 @@ pub extern "js" fn BufferAttribute::set_w(
 ///|
 pub extern "js" fn BufferAttribute::set_xy(
   self : BufferAttribute,
-  index : Int,
+  index : Int32,
   x : Double,
   y : Double,
 ) -> BufferAttribute =
@@ -185,7 +185,7 @@ pub extern "js" fn BufferAttribute::set_xy(
 ///|
 pub extern "js" fn BufferAttribute::set_xyzw(
   self : BufferAttribute,
-  index : Int,
+  index : Int32,
   x : Double,
   y : Double,
   z : Double,

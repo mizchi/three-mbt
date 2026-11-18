@@ -17,7 +17,7 @@ pub fn EdgesGeometry::as_buffer_geometry(
 ) -> BufferGeometry = "%identity"
 
 ///|
-pub extern "js" fn EdgesGeometry::id(self : EdgesGeometry) -> Int =
+pub extern "js" fn EdgesGeometry::id(self : EdgesGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -64,7 +64,7 @@ pub extern "js" fn EdgesGeometry::has_attribute(
 ///|
 pub extern "js" fn EdgesGeometry::set_indices(
   self : EdgesGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

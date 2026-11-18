@@ -7,8 +7,8 @@ pub type Float16BufferAttribute
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn Float16BufferAttribute::Float16BufferAttribute(
-  values : FixedArray[UInt],
-  item_size : Int,
+  values : FixedArray[UInt32],
+  item_size : Int32,
   normalized : Bool,
 ) -> Float16BufferAttribute = "typedFloat16BufferAttribute"
 

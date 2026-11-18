@@ -1,6 +1,6 @@
 name = "mizchi/three"
 
-version = "0.1.3"
+version = "0.1.4"
 
 license = "MIT"
 
@@ -15,5 +15,5 @@ repository = "https://github.com/mizchi/three-mbt"
 description = "Typed three.js bindings for MoonBit: math, rendering, animation and GLB/glTF loading"
 
 import {
-  "moonbitlang/async@0.21.2",
+  "moonbitlang/async@0.22.5",
 }

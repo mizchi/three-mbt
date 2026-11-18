@@ -46,7 +46,7 @@ pub extern "js" fn GTAOSettings::set_scale(
 ///|
 pub extern "js" fn GTAOSettings::set_samples(
   self : GTAOSettings,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.samples = value; }
 

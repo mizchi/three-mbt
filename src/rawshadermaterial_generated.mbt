@@ -21,7 +21,7 @@ pub fn RawShaderMaterial::as_shader_material(
 ) -> ShaderMaterial = "%identity"
 
 ///|
-pub extern "js" fn RawShaderMaterial::id(self : RawShaderMaterial) -> Int =
+pub extern "js" fn RawShaderMaterial::id(self : RawShaderMaterial) -> Int32 =
   #| (self) => self.id
 
 ///|

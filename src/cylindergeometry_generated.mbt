@@ -10,7 +10,7 @@ pub extern "js" fn CylinderGeometry::CylinderGeometry(
   radius_top : Double,
   radius_bottom : Double,
   height : Double,
-  radial_segments : Int,
+  radial_segments : Int32,
 ) -> CylinderGeometry = "cylinderGeometry"
 
 ///|
@@ -19,8 +19,8 @@ pub extern "js" fn CylinderGeometry::section(
   radius_top : Double,
   radius_bottom : Double,
   height : Double,
-  radial_segments : Int,
-  height_segments : Int,
+  radial_segments : Int32,
+  height_segments : Int32,
   open_ended : Bool,
   theta_start : Double,
   theta_length : Double,
@@ -51,7 +51,7 @@ pub fn CylinderGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn CylinderGeometry::id(self : CylinderGeometry) -> Int =
+pub extern "js" fn CylinderGeometry::id(self : CylinderGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -98,7 +98,7 @@ pub extern "js" fn CylinderGeometry::has_attribute(
 ///|
 pub extern "js" fn CylinderGeometry::set_indices(
   self : CylinderGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

@@ -8,16 +8,16 @@ pub type TextureMipLevel
 #module("@mizchi/three-mbt/material-edit")
 pub extern "js" fn TextureMipLevel::TextureMipLevel(
   data : Bytes,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> TextureMipLevel = "textureMipLevel"
 
 ///|
-pub extern "js" fn TextureMipLevel::width(self : TextureMipLevel) -> Int =
+pub extern "js" fn TextureMipLevel::width(self : TextureMipLevel) -> Int32 =
   #| (self) => self.width
 
 ///|
-pub extern "js" fn TextureMipLevel::height(self : TextureMipLevel) -> Int =
+pub extern "js" fn TextureMipLevel::height(self : TextureMipLevel) -> Int32 =
   #| (self) => self.height
 
 ///|

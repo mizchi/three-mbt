@@ -30,5 +30,5 @@ pub extern "js" fn Interpolant::result_buffer(
   #| (self) => Array.from(self.resultBuffer)
 
 ///|
-pub extern "js" fn Interpolant::value_size(self : Interpolant) -> Int =
+pub extern "js" fn Interpolant::value_size(self : Interpolant) -> Int32 =
   #| (self) => self.valueSize

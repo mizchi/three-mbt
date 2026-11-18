@@ -71,7 +71,7 @@ pub extern "js" fn SelectionBox::collection(
 pub extern "js" fn SelectionBox::instance_ids(
   self : SelectionBox,
   mesh : InstancedMesh,
-) -> FixedArray[Int] =
+) -> FixedArray[Int32] =
   #| (self, mesh) => (self.instances[mesh.uuid] ?? []).slice()
 
 ///|

@@ -120,7 +120,9 @@ pub extern "js" fn MeshDistanceMaterial::set_displacement_bias(
   #| (self, value) => { self.displacementBias = value; }
 
 ///|
-pub extern "js" fn MeshDistanceMaterial::id(self : MeshDistanceMaterial) -> Int =
+pub extern "js" fn MeshDistanceMaterial::id(
+  self : MeshDistanceMaterial,
+) -> Int32 =
   #| (self) => self.id
 
 ///|

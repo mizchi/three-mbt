@@ -7,7 +7,7 @@ import {
 }
 
 // Values
-pub fn view(head_tilt? : () -> Double, tail_angle? : () -> Double, eyes_open? : () -> Double, palette? : () -> Int) -> @core.Node[Unit, @luna_three.Property]
+pub fn view(head_tilt? : () -> Double, tail_angle? : () -> Double, eyes_open? : () -> Double, palette? : () -> Int32) -> @core.Node[Unit, @luna_three.Property]
 
 // Errors
 

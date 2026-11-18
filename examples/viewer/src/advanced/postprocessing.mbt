@@ -1,5 +1,5 @@
 ///|
-pub fn render_effects() -> FixedArray[Int] {
+pub fn render_effects() -> FixedArray[Int32] {
   let renderer = @three.WebGLRenderer(antialias=false)
   defer {
     renderer.dispose()
@@ -44,7 +44,7 @@ pub fn render_effects() -> FixedArray[Int] {
   bloom.as_pass().set_enabled(false)
   outline.as_pass().set_enabled(false)
   composer.render(0)
-  let plain = Bytes::new(4)
+  let plain = Bytes::make(4, b'\x00')
   renderer.read_render_target_pixels(
     composer.read_buffer(),
     21,
@@ -55,11 +55,11 @@ pub fn render_effects() -> FixedArray[Int] {
   )
   bloom.as_pass().set_enabled(true)
   composer.render(0)
-  let glow = Bytes::new(4)
+  let glow = Bytes::make(4, b'\x00')
   renderer.read_render_target_pixels(composer.read_buffer(), 21, 16, 1, 1, glow)
   outline.as_pass().set_enabled(true)
   composer.render(0)
-  let pixels = Bytes::new(32 * 32 * 4)
+  let pixels = Bytes::make(32 * 32 * 4, b'\x00')
   renderer.read_render_target_pixels(
     composer.read_buffer(),
     0,

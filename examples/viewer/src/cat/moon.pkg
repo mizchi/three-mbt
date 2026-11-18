@@ -6,8 +6,4 @@ import {
   "moonbitlang/core/math",
 }
 
-import {
-  "mizchi/signals",
-} for "test"
-
 supported_targets = "js"

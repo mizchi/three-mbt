@@ -7,7 +7,7 @@ pub type PointsMaterial
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn PointsMaterial::PointsMaterial(
-  color : Int,
+  color : Int32,
   size : Double,
 ) -> PointsMaterial = "pointsMaterial"
 
@@ -103,7 +103,7 @@ pub extern "js" fn PointsMaterial::set_fog(
   #| (self, value) => { self.fog = value; }
 
 ///|
-pub extern "js" fn PointsMaterial::id(self : PointsMaterial) -> Int =
+pub extern "js" fn PointsMaterial::id(self : PointsMaterial) -> Int32 =
   #| (self) => self.id
 
 ///|

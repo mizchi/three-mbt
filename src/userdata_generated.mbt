@@ -80,11 +80,11 @@ pub extern "js" fn UserData::set_double(
 extern "js" fn UserData::ffi_get_int(
   self : UserData,
   key : String,
-) -> Nullable[Int] =
+) -> Nullable[Int32] =
   #| (self, key) => { const value = Object.hasOwn(self, key) ? self[key] : undefined; return Number.isInteger(value) && value >= -2147483648 && value <= 2147483647 ? value : null; }
 
 ///|
-pub fn UserData::get_int(self : UserData, key : String) -> Int? {
+pub fn UserData::get_int(self : UserData, key : String) -> Int32? {
   self.ffi_get_int(key).to_option()
 }
 
@@ -92,7 +92,7 @@ pub fn UserData::get_int(self : UserData, key : String) -> Int? {
 pub extern "js" fn UserData::set_int(
   self : UserData,
   key : String,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, key, value) => { Object.defineProperty(self, key, { value, enumerable: true, configurable: true, writable: true }); }
 

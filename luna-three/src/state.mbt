@@ -4,9 +4,9 @@ pub struct Root {
   priv container : @three.Object3D
   priv mut children : Array[Mounted]
   priv mut active : Bool
-  priv mut updating : Int
+  priv mut updating : Int32
   priv on_change : () -> Unit
-  priv claims : Map[Int, Bool]
+  priv claims : Map[Int32, Bool]
 }
 
 ///|

@@ -7,7 +7,7 @@ pub type SpriteMaterial
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn SpriteMaterial::SpriteMaterial(
-  color : Int,
+  color : Int32,
 ) -> SpriteMaterial = "spriteMaterial"
 
 ///|
@@ -102,7 +102,7 @@ pub extern "js" fn SpriteMaterial::set_size_attenuation(
   #| (self, value) => { self.sizeAttenuation = value; }
 
 ///|
-pub extern "js" fn SpriteMaterial::id(self : SpriteMaterial) -> Int =
+pub extern "js" fn SpriteMaterial::id(self : SpriteMaterial) -> Int32 =
   #| (self) => self.id
 
 ///|

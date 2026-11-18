@@ -53,6 +53,6 @@ pub extern "js" fn DenoiseSettings::set_rings(
 ///|
 pub extern "js" fn DenoiseSettings::set_samples(
   self : DenoiseSettings,
-  value : Int,
+  value : Int32,
 ) -> Unit =
   #| (self, value) => { self.samples = value; }

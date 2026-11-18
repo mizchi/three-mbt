@@ -42,8 +42,8 @@ pub extern "js" fn Pass::set_render_to_screen(
 ///|
 pub extern "js" fn Pass::set_size(
   self : Pass,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> Unit =
   #| (self, width, height) => self.setSize(width, height)
 

@@ -7,8 +7,8 @@ pub type FramebufferTexture
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn FramebufferTexture::FramebufferTexture(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> FramebufferTexture = "framebufferTexture"
 
 ///|

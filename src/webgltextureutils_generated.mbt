@@ -12,7 +12,7 @@ pub extern "js" fn WebGLTextureUtils::WebGLTextureUtils() -> WebGLTextureUtils =
 extern "js" fn WebGLTextureUtils::ffi_decompress(
   self : WebGLTextureUtils,
   texture : Texture,
-  max_size : Int,
+  max_size : Int32,
 ) -> JsResult[Texture] =
   #| (self, texture, max_size) => { try { return { ok: true, value: (() => self.decompress(texture, max_size))() }; } catch (error) { return { ok: false, error: String(error) }; } }
 
@@ -20,7 +20,7 @@ extern "js" fn WebGLTextureUtils::ffi_decompress(
 pub fn WebGLTextureUtils::decompress(
   self : WebGLTextureUtils,
   texture : Texture,
-  max_size : Int,
+  max_size : Int32,
 ) -> Texture raise ExportError {
   match self.ffi_decompress(texture, max_size).into_result() {
     Ok(value) => value

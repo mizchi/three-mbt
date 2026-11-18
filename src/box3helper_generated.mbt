@@ -8,7 +8,7 @@ pub type Box3Helper
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn Box3Helper::Box3Helper(
   box : Box3,
-  color : Int,
+  color : Int32,
 ) -> Box3Helper = "box3Helper"
 
 ///|
@@ -41,7 +41,7 @@ pub extern "js" fn Box3Helper::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn Box3Helper::id(self : Box3Helper) -> Int =
+pub extern "js" fn Box3Helper::id(self : Box3Helper) -> Int32 =
   #| (self) => self.id
 
 ///|

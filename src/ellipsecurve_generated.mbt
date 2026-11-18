@@ -121,7 +121,7 @@ extern "js" fn EllipseCurve::ffi_get_point(
 pub fn EllipseCurve::get_point(
   self : EllipseCurve,
   t : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_point(t, target)
 }
@@ -139,7 +139,7 @@ extern "js" fn EllipseCurve::ffi_get_point_at(
 pub fn EllipseCurve::get_point_at(
   self : EllipseCurve,
   u : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_point_at(u, target)
 }
@@ -157,7 +157,7 @@ extern "js" fn EllipseCurve::ffi_get_tangent(
 pub fn EllipseCurve::get_tangent(
   self : EllipseCurve,
   t : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_tangent(t, target)
 }
@@ -175,7 +175,7 @@ extern "js" fn EllipseCurve::ffi_get_tangent_at(
 pub fn EllipseCurve::get_tangent_at(
   self : EllipseCurve,
   u : Double,
-  target? : Vector2 = Vector2(0, 0),
+  target~ : Vector2 = Vector2(0, 0),
 ) -> Vector2 {
   self.ffi_get_tangent_at(u, target)
 }
@@ -183,14 +183,14 @@ pub fn EllipseCurve::get_tangent_at(
 ///|
 pub extern "js" fn EllipseCurve::get_points(
   self : EllipseCurve,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector2] =
   #| (self, divisions) => self.getPoints(divisions)
 
 ///|
 pub extern "js" fn EllipseCurve::get_spaced_points(
   self : EllipseCurve,
-  divisions : Int,
+  divisions : Int32,
 ) -> FixedArray[Vector2] =
   #| (self, divisions) => self.getSpacedPoints(divisions)
 

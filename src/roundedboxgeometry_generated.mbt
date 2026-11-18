@@ -10,7 +10,7 @@ pub extern "js" fn RoundedBoxGeometry::RoundedBoxGeometry(
   width : Double,
   height : Double,
   depth : Double,
-  segments : Int,
+  segments : Int32,
   radius : Double,
 ) -> RoundedBoxGeometry = "roundedBoxGeometry"
 
@@ -25,7 +25,7 @@ pub fn RoundedBoxGeometry::as_box_geometry(
 ) -> BoxGeometry = "%identity"
 
 ///|
-pub extern "js" fn RoundedBoxGeometry::id(self : RoundedBoxGeometry) -> Int =
+pub extern "js" fn RoundedBoxGeometry::id(self : RoundedBoxGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -74,7 +74,7 @@ pub extern "js" fn RoundedBoxGeometry::has_attribute(
 ///|
 pub extern "js" fn RoundedBoxGeometry::set_indices(
   self : RoundedBoxGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

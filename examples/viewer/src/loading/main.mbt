@@ -37,7 +37,7 @@ pub fn abort_file(loader : @three.FileLoader) -> Unit {
 }
 
 ///|
-pub fn load_geometry(url : String) -> @js_async.Promise[Int] {
+pub fn load_geometry(url : String) -> @js_async.Promise[Int32] {
   @js_async.Promise::from_async(async fn() {
     let geometry = @three.BufferGeometryLoader().load(url)
     defer geometry.dispose()
@@ -46,7 +46,7 @@ pub fn load_geometry(url : String) -> @js_async.Promise[Int] {
 }
 
 ///|
-pub fn load_material(url : String) -> @js_async.Promise[Int] {
+pub fn load_material(url : String) -> @js_async.Promise[Int32] {
   @js_async.Promise::from_async(async fn() {
     let material = @three.MaterialLoader().load(url)
     defer material.dispose()
@@ -97,7 +97,7 @@ pub fn render_object(url : String) -> @js_async.Promise[Bytes] {
     camera.as_object3d().position().set(0, 0, 3) |> ignore
     renderer.set_render_target(Some(target))
     renderer.render(scene, camera.as_camera())
-    let pixels = Bytes::new(4)
+    let pixels = Bytes::make(4, b'\x00')
     renderer.read_render_target_pixels(target, 16, 16, 1, 1, pixels)
     pixels
   })

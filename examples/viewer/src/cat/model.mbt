@@ -1,5 +1,5 @@
 ///|
-fn matte(color : Int, metalness? : Double = 0) -> @three.MeshStandardMaterial {
+fn matte(color : Int32, metalness~ : Double = 0) -> @three.MeshStandardMaterial {
   @three.MeshStandardMaterial(
     color,
     roughness=0.85,
@@ -12,10 +12,10 @@ fn matte(color : Int, metalness? : Double = 0) -> @three.MeshStandardMaterial {
 /// A sitting cat assembled entirely as Luna nodes. Angles are radians and eye
 /// openness is 0..1. Shared flat-shaded resources live for the component's scope.
 pub fn view(
-  head_tilt? : () -> Double = fn() { 0 },
-  tail_angle? : () -> Double = fn() { 0 },
-  eyes_open? : () -> Double = fn() { 1 },
-  palette? : () -> Int = fn() { 0 },
+  head_tilt~ : () -> Double = fn() { 0 },
+  tail_angle~ : () -> Double = fn() { 0 },
+  eyes_open~ : () -> Double = fn() { 1 },
+  palette~ : () -> Int32 = fn() { 0 },
 ) -> @lt.Node {
   @luna.component(fn() {
     let round = @three.IcosahedronGeometry(1, 1).as_buffer_geometry()

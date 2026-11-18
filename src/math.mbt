@@ -1,4 +1,5 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum EulerOrder {
   XYZ
   YXZ
@@ -6,7 +7,7 @@ pub(all) enum EulerOrder {
   ZYX
   YZX
   XZY
-} derive(Eq, Debug)
+}
 
 ///|
 fn EulerOrder::to_js(self : EulerOrder) -> String {
@@ -34,7 +35,7 @@ pub fn Euler::Euler(
   x : Double,
   y : Double,
   z : Double,
-  order? : EulerOrder = XYZ,
+  order~ : EulerOrder = XYZ,
 ) -> Euler {
   new_euler(x, y, z, order.to_js())
 }

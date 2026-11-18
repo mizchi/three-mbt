@@ -64,9 +64,9 @@ pub extern "js" fn Triangle::set(
 pub extern "js" fn Triangle::set_from_points_and_indices(
   self : Triangle,
   points : FixedArray[Vector3],
-  a : Int,
-  b : Int,
-  c : Int,
+  a : Int32,
+  b : Int32,
+  c : Int32,
 ) -> Triangle =
   #| (self, points, a, b, c) => self.setFromPointsAndIndices(points, a, b, c)
 
@@ -74,9 +74,9 @@ pub extern "js" fn Triangle::set_from_points_and_indices(
 pub extern "js" fn Triangle::set_from_attribute_and_indices(
   self : Triangle,
   attribute : BufferAttribute,
-  a : Int,
-  b : Int,
-  c : Int,
+  a : Int32,
+  b : Int32,
+  c : Int32,
 ) -> Triangle =
   #| (self, attribute, a, b, c) => self.setFromAttributeAndIndices(attribute, a, b, c)
 
@@ -295,9 +295,9 @@ pub fn Triangle::interpolate_vector2(
 #module("@mizchi/three-mbt/statics")
 pub extern "js" fn Triangle::interpolate_attribute2(
   attribute : BufferAttribute,
-  a : Int,
-  b : Int,
-  c : Int,
+  a : Int32,
+  b : Int32,
+  c : Int32,
   barycentric : Vector3,
   target : Vector2,
 ) -> Vector2 = "Triangle_interpolate_attribute2"
@@ -329,9 +329,9 @@ pub fn Triangle::interpolate_vector3(
 #module("@mizchi/three-mbt/statics")
 pub extern "js" fn Triangle::interpolate_attribute3(
   attribute : BufferAttribute,
-  a : Int,
-  b : Int,
-  c : Int,
+  a : Int32,
+  b : Int32,
+  c : Int32,
   barycentric : Vector3,
   target : Vector3,
 ) -> Vector3 = "Triangle_interpolate_attribute3"
@@ -363,9 +363,9 @@ pub fn Triangle::interpolate_vector4(
 #module("@mizchi/three-mbt/statics")
 pub extern "js" fn Triangle::interpolate_attribute4(
   attribute : BufferAttribute,
-  a : Int,
-  b : Int,
-  c : Int,
+  a : Int32,
+  b : Int32,
+  c : Int32,
   barycentric : Vector3,
   target : Vector4,
 ) -> Vector4 = "Triangle_interpolate_attribute4"

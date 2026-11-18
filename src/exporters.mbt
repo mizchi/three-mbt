@@ -1,7 +1,8 @@
 ///|
+#derive(Debug)
 pub suberror ExportError {
   ExportError(String)
-} derive(Debug)
+}
 
 ///|
 #module("@mizchi/three-mbt/exporters")
@@ -24,7 +25,7 @@ extern "js" fn GLTFExporter::gltf_promise(
 pub async fn GLTFExporter::export_glb(
   self : GLTFExporter,
   root : Object3D,
-  options? : GLTFExportOptions = GLTFExportOptions(),
+  options~ : GLTFExportOptions = GLTFExportOptions(),
 ) -> Bytes raise ExportError {
   self.glb_promise(root, options).wait() catch {
     error => raise ExportError(error.to_string())
@@ -36,7 +37,7 @@ pub async fn GLTFExporter::export_glb(
 pub async fn GLTFExporter::export_gltf(
   self : GLTFExporter,
   root : Object3D,
-  options? : GLTFExportOptions = GLTFExportOptions(),
+  options~ : GLTFExportOptions = GLTFExportOptions(),
 ) -> String raise ExportError {
   self.gltf_promise(root, options).wait() catch {
     error => raise ExportError(error.to_string())

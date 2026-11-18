@@ -70,7 +70,7 @@ fn part(
   material : @three.Material,
   at~ : (Double, Double, Double),
   size~ : (Double, Double, Double),
-  rotation? : (Double, Double, Double) = (0, 0, 0),
+  rotation~ : (Double, Double, Double) = (0, 0, 0),
 ) -> @lt.Node {
   let (x, y, z) = at
   let (sx, sy, sz) = size
@@ -91,8 +91,8 @@ fn whisker(
   from : (Double, Double),
   to : (Double, Double),
   material : @three.Material,
-  z? : Double = 0.575,
-  radius? : Double = 0.009,
+  z~ : Double = 0.575,
+  radius~ : Double = 0.009,
 ) -> @lt.Node {
   let (x1, y1) = from
   let (x2, y2) = to

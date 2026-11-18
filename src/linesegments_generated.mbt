@@ -49,7 +49,7 @@ pub extern "js" fn LineSegments::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn LineSegments::id(self : LineSegments) -> Int =
+pub extern "js" fn LineSegments::id(self : LineSegments) -> Int32 =
   #| (self) => self.id
 
 ///|

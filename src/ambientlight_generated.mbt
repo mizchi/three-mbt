@@ -7,7 +7,7 @@ pub type AmbientLight
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn AmbientLight::AmbientLight(
-  color : Int,
+  color : Int32,
   intensity : Double,
 ) -> AmbientLight = "ambientLight"
 
@@ -40,7 +40,7 @@ pub extern "js" fn AmbientLight::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn AmbientLight::id(self : AmbientLight) -> Int =
+pub extern "js" fn AmbientLight::id(self : AmbientLight) -> Int32 =
   #| (self) => self.id
 
 ///|

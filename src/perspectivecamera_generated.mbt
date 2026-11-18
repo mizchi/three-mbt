@@ -231,7 +231,7 @@ pub extern "js" fn PerspectiveCamera::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn PerspectiveCamera::id(self : PerspectiveCamera) -> Int =
+pub extern "js" fn PerspectiveCamera::id(self : PerspectiveCamera) -> Int32 =
   #| (self) => self.id
 
 ///|

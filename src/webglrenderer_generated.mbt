@@ -83,10 +83,10 @@ pub fn WebGLRenderer::set_render_target(
 pub extern "js" fn WebGLRenderer::read_render_target_pixels(
   self : WebGLRenderer,
   target : WebGLRenderTarget,
-  x : Int,
-  y : Int,
-  width : Int,
-  height : Int,
+  x : Int32,
+  y : Int32,
+  width : Int32,
+  height : Int32,
   buffer : Bytes,
 ) -> Unit =
   #| (self, target, x, y, width, height, buffer) => self.readRenderTargetPixels(target, x, y, width, height, buffer)
@@ -150,10 +150,10 @@ pub extern "js" fn WebGLRenderer::force_context_loss(
 ///|
 pub extern "js" fn WebGLRenderer::set_viewport(
   self : WebGLRenderer,
-  x : Int,
-  y : Int,
-  width : Int,
-  height : Int,
+  x : Int32,
+  y : Int32,
+  width : Int32,
+  height : Int32,
 ) -> Unit =
   #| (self, x, y, width, height) => self.setViewport(x, y, width, height)
 
@@ -167,10 +167,10 @@ pub extern "js" fn WebGLRenderer::get_viewport(
 ///|
 pub extern "js" fn WebGLRenderer::set_scissor(
   self : WebGLRenderer,
-  x : Int,
-  y : Int,
-  width : Int,
-  height : Int,
+  x : Int32,
+  y : Int32,
+  width : Int32,
+  height : Int32,
 ) -> Unit =
   #| (self, x, y, width, height) => self.setScissor(x, y, width, height)
 
@@ -250,8 +250,8 @@ pub extern "js" fn WebGLRenderer::compile(
 pub extern "js" fn WebGLRenderer::set_cube_render_target(
   self : WebGLRenderer,
   target : WebGLCubeRenderTarget,
-  face : Int,
-  mip_level : Int,
+  face : Int32,
+  mip_level : Int32,
 ) -> Unit =
   #| (self, target, face, mip_level) => self.setRenderTarget(target, face, mip_level)
 
@@ -260,7 +260,7 @@ pub extern "js" fn WebGLRenderer::copy_framebuffer_to_texture(
   self : WebGLRenderer,
   texture : Texture,
   position : Vector2,
-  level : Int,
+  level : Int32,
 ) -> Unit =
   #| (self, texture, position, level) => self.copyFramebufferToTexture(texture, position, level)
 
@@ -271,8 +271,8 @@ pub extern "js" fn WebGLRenderer::copy_texture_2d(
   target : Texture,
   region : Box2,
   position : Vector2,
-  source_level : Int,
-  target_level : Int,
+  source_level : Int32,
+  target_level : Int32,
 ) -> Unit =
   #| (self, source, target, region, position, source_level, target_level) => self.copyTextureToTexture(source, target, region, position, source_level, target_level)
 
@@ -283,8 +283,8 @@ pub extern "js" fn WebGLRenderer::copy_texture_3d(
   target : Texture,
   region : Box3,
   position : Vector3,
-  source_level : Int,
-  target_level : Int,
+  source_level : Int32,
+  target_level : Int32,
 ) -> Unit =
   #| (self, source, target, region, position, source_level, target_level) => self.copyTextureToTexture(source, target, region, position, source_level, target_level)
 
@@ -328,19 +328,21 @@ pub fn WebGLRenderer::render_target(self : WebGLRenderer) -> WebGLRenderTarget? 
 ///|
 pub extern "js" fn WebGLRenderer::active_mipmap_level(
   self : WebGLRenderer,
-) -> Int =
+) -> Int32 =
   #| (self) => self.getActiveMipmapLevel()
 
 ///|
-pub extern "js" fn WebGLRenderer::active_cube_face(self : WebGLRenderer) -> Int =
+pub extern "js" fn WebGLRenderer::active_cube_face(
+  self : WebGLRenderer,
+) -> Int32 =
   #| (self) => self.getActiveCubeFace()
 
 ///|
 pub extern "js" fn WebGLRenderer::set_3d_render_target(
   self : WebGLRenderer,
   target : WebGL3DRenderTarget,
-  layer : Int,
-  mip_level : Int,
+  layer : Int32,
+  mip_level : Int32,
 ) -> Unit =
   #| (self, target, layer, mip_level) => self.setRenderTarget(target, layer, mip_level)
 
@@ -348,7 +350,7 @@ pub extern "js" fn WebGLRenderer::set_3d_render_target(
 pub extern "js" fn WebGLRenderer::set_array_render_target(
   self : WebGLRenderer,
   target : WebGLArrayRenderTarget,
-  layer : Int,
-  mip_level : Int,
+  layer : Int32,
+  mip_level : Int32,
 ) -> Unit =
   #| (self, target, layer, mip_level) => self.setRenderTarget(target, layer, mip_level)

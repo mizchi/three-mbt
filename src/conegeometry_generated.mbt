@@ -9,7 +9,7 @@ pub type ConeGeometry
 pub extern "js" fn ConeGeometry::ConeGeometry(
   radius : Double,
   height : Double,
-  radial_segments : Int,
+  radial_segments : Int32,
 ) -> ConeGeometry = "coneGeometry"
 
 ///|
@@ -17,8 +17,8 @@ pub extern "js" fn ConeGeometry::ConeGeometry(
 pub extern "js" fn ConeGeometry::section(
   radius : Double,
   height : Double,
-  radial_segments : Int,
-  height_segments : Int,
+  radial_segments : Int32,
+  height_segments : Int32,
   open_ended : Bool,
   theta_start : Double,
   theta_length : Double,
@@ -47,7 +47,7 @@ pub fn ConeGeometry::parameters_json(
 }
 
 ///|
-pub extern "js" fn ConeGeometry::id(self : ConeGeometry) -> Int =
+pub extern "js" fn ConeGeometry::id(self : ConeGeometry) -> Int32 =
   #| (self) => self.id
 
 ///|
@@ -94,7 +94,7 @@ pub extern "js" fn ConeGeometry::has_attribute(
 ///|
 pub extern "js" fn ConeGeometry::set_indices(
   self : ConeGeometry,
-  indices : FixedArray[Int],
+  indices : FixedArray[Int32],
 ) -> BufferGeometry =
   #| (self, indices) => self.setIndex(indices)
 

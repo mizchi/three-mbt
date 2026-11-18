@@ -46,7 +46,7 @@ pub extern "js" fn SpotLightHelper::set_receive_shadow(
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn SpotLightHelper::id(self : SpotLightHelper) -> Int =
+pub extern "js" fn SpotLightHelper::id(self : SpotLightHelper) -> Int32 =
   #| (self) => self.id
 
 ///|

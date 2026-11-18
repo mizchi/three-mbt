@@ -9,7 +9,7 @@ pub type BezierInterpolant
 pub extern "js" fn BezierInterpolant::BezierInterpolant(
   positions : FixedArray[Double],
   values : FixedArray[Double],
-  value_size : Int,
+  value_size : Int32,
 ) -> BezierInterpolant = "bezierInterpolant"
 
 ///|

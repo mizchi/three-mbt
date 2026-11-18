@@ -11,7 +11,10 @@ extern "js" fn node_position_x(node : @react_three_fiber.Node) -> Double =
   #| node => node.props.position[0]
 
 ///|
-extern "js" fn node_arg(node : @react_three_fiber.Node, index : Int) -> Double =
+extern "js" fn node_arg(
+  node : @react_three_fiber.Node,
+  index : Int32,
+) -> Double =
   #| (node, index) => node.props.args[index]
 
 ///|

@@ -28,7 +28,7 @@ pub extern "js" fn Bone::set_receive_shadow(self : Bone, value : Bool) -> Unit =
   #| (self, value) => { self.receiveShadow = value; }
 
 ///|
-pub extern "js" fn Bone::id(self : Bone) -> Int =
+pub extern "js" fn Bone::id(self : Bone) -> Int32 =
   #| (self) => self.id
 
 ///|

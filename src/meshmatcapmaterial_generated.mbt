@@ -7,7 +7,7 @@ pub type MeshMatcapMaterial
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn MeshMatcapMaterial::MeshMatcapMaterial(
-  color : Int,
+  color : Int32,
 ) -> MeshMatcapMaterial = "meshMatcapMaterial"
 
 ///|
@@ -286,7 +286,7 @@ pub extern "js" fn MeshMatcapMaterial::set_fog(
   #| (self, value) => { self.fog = value; }
 
 ///|
-pub extern "js" fn MeshMatcapMaterial::id(self : MeshMatcapMaterial) -> Int =
+pub extern "js" fn MeshMatcapMaterial::id(self : MeshMatcapMaterial) -> Int32 =
   #| (self) => self.id
 
 ///|

@@ -55,7 +55,7 @@ pub extern "js" fn KeyframeTrack::get_interpolation(
   #| (self) => self.getInterpolation()
 
 ///|
-pub extern "js" fn KeyframeTrack::get_value_size(self : KeyframeTrack) -> Int =
+pub extern "js" fn KeyframeTrack::get_value_size(self : KeyframeTrack) -> Int32 =
   #| (self) => self.getValueSize()
 
 ///|

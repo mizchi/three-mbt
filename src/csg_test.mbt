@@ -62,7 +62,7 @@ async test "CSG validation failures stay inside ModelingError" {
   } noraise {
     _ => fail("uninitialized CSG must reject")
   }
-  try csg.initialize_from_bytes(Bytes::new(4)) catch {
+  try csg.initialize_from_bytes(Bytes::make(4, b'\x00')) catch {
     @three.ModelingError(_) => ()
   } noraise {
     _ => fail("invalid WASM must reject")

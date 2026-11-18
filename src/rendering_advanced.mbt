@@ -1,15 +1,16 @@
 ///|
 #module("@mizchi/three-mbt/constructors")
 pub extern "js" fn WebGLRenderTarget::with_attachments(
-  width : Int,
-  height : Int,
-  count : Int,
+  width : Int32,
+  height : Int32,
+  count : Int32,
 ) -> WebGLRenderTarget = "renderTargetWithAttachments"
 
 ///|
+#derive(Debug)
 pub suberror RenderError {
   RenderError(String)
-} derive(Debug)
+}
 
 ///|
 extern "js" fn WebGLRenderer::compile_promise(
@@ -34,10 +35,10 @@ pub async fn WebGLRenderer::compile_async(
 extern "js" fn WebGLRenderer::read_pixels_promise(
   self : WebGLRenderer,
   target : WebGLRenderTarget,
-  x : Int,
-  y : Int,
-  width : Int,
-  height : Int,
+  x : Int32,
+  y : Int32,
+  width : Int32,
+  height : Int32,
   bytes : Bytes,
 ) -> @js_async.Promise[Unit] =
   #| (self, target, x, y, width, height, bytes) => Promise.resolve().then(() => self.readRenderTargetPixelsAsync(target, x, y, width, height, bytes)).then(() => undefined)
@@ -47,10 +48,10 @@ extern "js" fn WebGLRenderer::read_pixels_promise(
 pub async fn WebGLRenderer::read_render_target_pixels_async(
   self : WebGLRenderer,
   target : WebGLRenderTarget,
-  x : Int,
-  y : Int,
-  width : Int,
-  height : Int,
+  x : Int32,
+  y : Int32,
+  width : Int32,
+  height : Int32,
   bytes : Bytes,
 ) -> Unit raise RenderError {
   self.read_pixels_promise(target, x, y, width, height, bytes).wait() catch {
