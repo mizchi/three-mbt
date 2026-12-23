@@ -212,3 +212,12 @@ pub fn Octree::triangle_capsule_intersect(
 ) -> OctreeTriangleIntersection? {
   self.ffi_triangle_capsule_intersect(shape, triangle).to_option()
 }
+
+///|
+pub extern "js" fn Octree::calc_box(self : Octree) -> Octree =
+  #| (self) => self.calcBox()
+
+///|
+/// build() starts at level 0.
+pub extern "js" fn Octree::split(self : Octree, level : Int32) -> Octree =
+  #| (self, level) => self.split(level)

@@ -198,3 +198,365 @@ pub async fn GLTFParser::get_buffer_view(
     error => raise LoadError((error : Error).to_string())
   }
 }
+
+///|
+extern "js" fn GLTFParser::ffi_load_node(
+  self : GLTFParser,
+  index : Int32,
+) -> @js_async.Promise[Object3D] =
+  #| (self, index) => Promise.resolve().then(() => self.loadNode(index))
+
+///|
+/// Bypasses plugins and the cache; use get_* for normal dependencies.
+pub async fn GLTFParser::load_node(
+  self : GLTFParser,
+  index : Int32,
+) -> Object3D raise LoadError {
+  try {
+    let value = self.ffi_load_node(index).wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn GLTFParser::ffi_load_mesh(
+  self : GLTFParser,
+  index : Int32,
+) -> @js_async.Promise[Object3D] =
+  #| (self, index) => Promise.resolve().then(() => self.loadMesh(index))
+
+///|
+/// Bypasses plugins and the cache; use get_* for normal dependencies.
+pub async fn GLTFParser::load_mesh(
+  self : GLTFParser,
+  index : Int32,
+) -> Object3D raise LoadError {
+  try {
+    let value = self.ffi_load_mesh(index).wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn GLTFParser::ffi_load_material(
+  self : GLTFParser,
+  index : Int32,
+) -> @js_async.Promise[Material] =
+  #| (self, index) => Promise.resolve().then(() => self.loadMaterial(index))
+
+///|
+/// Bypasses plugins and the cache; use get_* for normal dependencies.
+pub async fn GLTFParser::load_material(
+  self : GLTFParser,
+  index : Int32,
+) -> Material raise LoadError {
+  try {
+    let value = self.ffi_load_material(index).wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn GLTFParser::ffi_load_texture(
+  self : GLTFParser,
+  index : Int32,
+) -> @js_async.Promise[Texture] =
+  #| (self, index) => Promise.resolve().then(() => self.loadTexture(index))
+
+///|
+/// Bypasses plugins and the cache; use get_* for normal dependencies.
+pub async fn GLTFParser::load_texture(
+  self : GLTFParser,
+  index : Int32,
+) -> Texture raise LoadError {
+  try {
+    let value = self.ffi_load_texture(index).wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn GLTFParser::ffi_load_camera(
+  self : GLTFParser,
+  index : Int32,
+) -> @js_async.Promise[Camera] =
+  #| (self, index) => Promise.resolve().then(() => self.loadCamera(index))
+
+///|
+/// Bypasses plugins and the cache; use get_* for normal dependencies.
+pub async fn GLTFParser::load_camera(
+  self : GLTFParser,
+  index : Int32,
+) -> Camera raise LoadError {
+  try {
+    let value = self.ffi_load_camera(index).wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn GLTFParser::ffi_load_animation(
+  self : GLTFParser,
+  index : Int32,
+) -> @js_async.Promise[AnimationClip] =
+  #| (self, index) => Promise.resolve().then(() => self.loadAnimation(index))
+
+///|
+/// Bypasses plugins and the cache; use get_* for normal dependencies.
+pub async fn GLTFParser::load_animation(
+  self : GLTFParser,
+  index : Int32,
+) -> AnimationClip raise LoadError {
+  try {
+    let value = self.ffi_load_animation(index).wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn GLTFParser::ffi_load_scene(
+  self : GLTFParser,
+  index : Int32,
+) -> @js_async.Promise[Group] =
+  #| (self, index) => Promise.resolve().then(() => self.loadScene(index))
+
+///|
+/// Bypasses plugins and the cache; use get_* for normal dependencies.
+pub async fn GLTFParser::load_scene(
+  self : GLTFParser,
+  index : Int32,
+) -> Group raise LoadError {
+  try {
+    let value = self.ffi_load_scene(index).wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn GLTFParser::ffi_load_accessor(
+  self : GLTFParser,
+  index : Int32,
+) -> @js_async.Promise[BufferAttribute] =
+  #| (self, index) => Promise.resolve().then(() => self.loadAccessor(index))
+
+///|
+/// Bypasses plugins and the cache; use get_* for normal dependencies.
+pub async fn GLTFParser::load_accessor(
+  self : GLTFParser,
+  index : Int32,
+) -> BufferAttribute raise LoadError {
+  try {
+    let value = self.ffi_load_accessor(index).wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn GLTFParser::ffi_get_all_nodes(
+  self : GLTFParser,
+) -> @js_async.Promise[FixedArray[Object3D]] =
+  #| (self) => Promise.resolve().then(() => self.getDependencies("node").then(items => items ?? []))
+
+///|
+pub async fn GLTFParser::get_all_nodes(
+  self : GLTFParser,
+) -> FixedArray[Object3D] raise LoadError {
+  try {
+    let value = self.ffi_get_all_nodes().wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn GLTFParser::ffi_get_all_meshes(
+  self : GLTFParser,
+) -> @js_async.Promise[FixedArray[Object3D]] =
+  #| (self) => Promise.resolve().then(() => self.getDependencies("mesh").then(items => items ?? []))
+
+///|
+pub async fn GLTFParser::get_all_meshes(
+  self : GLTFParser,
+) -> FixedArray[Object3D] raise LoadError {
+  try {
+    let value = self.ffi_get_all_meshes().wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn GLTFParser::ffi_get_all_materials(
+  self : GLTFParser,
+) -> @js_async.Promise[FixedArray[Material]] =
+  #| (self) => Promise.resolve().then(() => self.getDependencies("material").then(items => items ?? []))
+
+///|
+pub async fn GLTFParser::get_all_materials(
+  self : GLTFParser,
+) -> FixedArray[Material] raise LoadError {
+  try {
+    let value = self.ffi_get_all_materials().wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn GLTFParser::ffi_get_all_textures(
+  self : GLTFParser,
+) -> @js_async.Promise[FixedArray[Texture]] =
+  #| (self) => Promise.resolve().then(() => self.getDependencies("texture").then(items => items ?? []))
+
+///|
+pub async fn GLTFParser::get_all_textures(
+  self : GLTFParser,
+) -> FixedArray[Texture] raise LoadError {
+  try {
+    let value = self.ffi_get_all_textures().wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn GLTFParser::ffi_get_all_cameras(
+  self : GLTFParser,
+) -> @js_async.Promise[FixedArray[Camera]] =
+  #| (self) => Promise.resolve().then(() => self.getDependencies("camera").then(items => items ?? []))
+
+///|
+pub async fn GLTFParser::get_all_cameras(
+  self : GLTFParser,
+) -> FixedArray[Camera] raise LoadError {
+  try {
+    let value = self.ffi_get_all_cameras().wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn GLTFParser::ffi_get_all_animations(
+  self : GLTFParser,
+) -> @js_async.Promise[FixedArray[AnimationClip]] =
+  #| (self) => Promise.resolve().then(() => self.getDependencies("animation").then(items => items ?? []))
+
+///|
+pub async fn GLTFParser::get_all_animations(
+  self : GLTFParser,
+) -> FixedArray[AnimationClip] raise LoadError {
+  try {
+    let value = self.ffi_get_all_animations().wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn GLTFParser::ffi_load_texture_image(
+  self : GLTFParser,
+  texture_index : Int32,
+  image_index : Int32,
+  loader : Loader,
+) -> @js_async.Promise[Texture] =
+  #| (self, texture_index, image_index, loader) => Promise.resolve().then(() => self.loadTextureImage(texture_index, image_index, loader).then(texture => { if (!texture) throw new Error("Texture image failed to load"); return texture; }))
+
+///|
+/// Loads a texture with another image source, for texture extensions.
+pub async fn GLTFParser::load_texture_image(
+  self : GLTFParser,
+  texture_index : Int32,
+  image_index : Int32,
+  loader : Loader,
+) -> Texture raise LoadError {
+  try {
+    let value = self
+      .ffi_load_texture_image(texture_index, image_index, loader)
+      .wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+pub extern "js" fn GLTFParser::create_unique_name(
+  self : GLTFParser,
+  name : String,
+) -> String =
+  #| (self, name) => self.createUniqueName(name)
+
+///|
+pub extern "js" fn GLTFParser::assign_final_material(
+  self : GLTFParser,
+  mesh : Mesh,
+) -> Unit =
+  #| (self, mesh) => self.assignFinalMaterial(mesh)
+
+///|
+extern "js" fn GLTFParser::ffi_object_association(
+  self : GLTFParser,
+  object : Object3D,
+) -> Nullable[GLTFAssociation] =
+  #| (self, object) => self.associations.get(object)
+
+///|
+pub fn GLTFParser::object_association(
+  self : GLTFParser,
+  object : Object3D,
+) -> GLTFAssociation? {
+  self.ffi_object_association(object).to_option()
+}
+
+///|
+extern "js" fn GLTFParser::ffi_material_association(
+  self : GLTFParser,
+  material : Material,
+) -> Nullable[GLTFAssociation] =
+  #| (self, material) => self.associations.get(material)
+
+///|
+pub fn GLTFParser::material_association(
+  self : GLTFParser,
+  material : Material,
+) -> GLTFAssociation? {
+  self.ffi_material_association(material).to_option()
+}
+
+///|
+extern "js" fn GLTFParser::ffi_texture_association(
+  self : GLTFParser,
+  texture : Texture,
+) -> Nullable[GLTFAssociation] =
+  #| (self, texture) => self.associations.get(texture)
+
+///|
+pub fn GLTFParser::texture_association(
+  self : GLTFParser,
+  texture : Texture,
+) -> GLTFAssociation? {
+  self.ffi_texture_association(texture).to_option()
+}

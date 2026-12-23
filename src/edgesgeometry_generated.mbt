@@ -17,6 +17,23 @@ pub fn EdgesGeometry::as_buffer_geometry(
 ) -> BufferGeometry = "%identity"
 
 ///|
+extern "js" fn EdgesGeometry::ffi_source_geometry(
+  self : EdgesGeometry,
+) -> Nullable[BufferGeometry] =
+  #| (self) => self.parameters.geometry
+
+///|
+pub fn EdgesGeometry::source_geometry(self : EdgesGeometry) -> BufferGeometry? {
+  self.ffi_source_geometry().to_option()
+}
+
+///|
+pub extern "js" fn EdgesGeometry::threshold_angle(
+  self : EdgesGeometry,
+) -> Double =
+  #| (self) => self.parameters.thresholdAngle
+
+///|
 pub extern "js" fn EdgesGeometry::id(self : EdgesGeometry) -> Int32 =
   #| (self) => self.id
 

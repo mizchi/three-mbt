@@ -19,6 +19,28 @@ pub extern "js" fn Line2::compute_line_distances(self : Line2) -> Line2 =
   #| (self) => self.computeLineDistances()
 
 ///|
+pub extern "js" fn Line2::geometry(self : Line2) -> LineGeometry =
+  #| (self) => self.geometry
+
+///|
+pub extern "js" fn Line2::set_geometry(
+  self : Line2,
+  value : LineGeometry,
+) -> Unit =
+  #| (self, value) => { self.geometry = value; }
+
+///|
+pub extern "js" fn Line2::material(self : Line2) -> LineMaterial =
+  #| (self) => self.material
+
+///|
+pub extern "js" fn Line2::set_material(
+  self : Line2,
+  value : LineMaterial,
+) -> Unit =
+  #| (self, value) => { self.material = value; }
+
+///|
 pub extern "js" fn Line2::cast_shadow(self : Line2) -> Bool =
   #| (self) => self.castShadow
 

@@ -25,6 +25,40 @@ pub extern "js" fn SphereGeometry::section(
 ) -> SphereGeometry = "SphereGeometry_section"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn SphereGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[SphereGeometry] = "sphereGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn SphereGeometry::from_json(
+  json : Json,
+) -> SphereGeometry raise SerializationError {
+  match SphereGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn SphereGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[SphereGeometry] = "sphereGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn SphereGeometry::from_json_string(
+  text : String,
+) -> SphereGeometry raise SerializationError {
+  match SphereGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn SphereGeometry::as_buffer_geometry(
   self : SphereGeometry,
 ) -> BufferGeometry = "%identity"

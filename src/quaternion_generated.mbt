@@ -262,3 +262,19 @@ pub fn Quaternion::to_json_string(
     Err(message) => raise SerializationError(message)
   }
 }
+
+///|
+pub extern "js" fn Quaternion::set_x(self : Quaternion, value : Double) -> Unit =
+  #| (self, value) => { self.x = value; }
+
+///|
+pub extern "js" fn Quaternion::set_y(self : Quaternion, value : Double) -> Unit =
+  #| (self, value) => { self.y = value; }
+
+///|
+pub extern "js" fn Quaternion::set_z(self : Quaternion, value : Double) -> Unit =
+  #| (self, value) => { self.z = value; }
+
+///|
+pub extern "js" fn Quaternion::set_w(self : Quaternion, value : Double) -> Unit =
+  #| (self, value) => { self.w = value; }

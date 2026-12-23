@@ -139,3 +139,26 @@ pub fn KeyframeTrack::to_json_string(
     Err(message) => raise SerializationError(message)
   }
 }
+
+///|
+pub extern "js" fn KeyframeTrack::set_name(
+  self : KeyframeTrack,
+  value : String,
+) -> Unit =
+  #| (self, value) => { self.name = value; }
+
+///|
+extern "js" fn KeyframeTrack::ffi_numeric_interpolant_with(
+  self : KeyframeTrack,
+  interpolation : InterpolationMode,
+) -> Nullable[Interpolant] =
+  #| (self, interpolation) => { if (!Array.from(self.values).every(value => typeof value === "number")) return null; const name = { 2300: "Discrete", 2301: "Linear", 2302: "Smooth", 2303: "Bezier" }[interpolation]; return self[`InterpolantFactoryMethod${name}`]?.() ?? null; }
+
+///|
+/// Creates an interpolant without changing the track. None for string and boolean tracks.
+pub fn KeyframeTrack::numeric_interpolant_with(
+  self : KeyframeTrack,
+  interpolation : InterpolationMode,
+) -> Interpolant? {
+  self.ffi_numeric_interpolant_with(interpolation).to_option()
+}

@@ -25,6 +25,41 @@ pub extern "js" fn TorusKnotGeometry::with_winding(
 ) -> TorusKnotGeometry = "TorusKnotGeometry_with_winding"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn TorusKnotGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[TorusKnotGeometry] = "torusKnotGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn TorusKnotGeometry::from_json(
+  json : Json,
+) -> TorusKnotGeometry raise SerializationError {
+  match
+    TorusKnotGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn TorusKnotGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[TorusKnotGeometry] = "torusKnotGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn TorusKnotGeometry::from_json_string(
+  text : String,
+) -> TorusKnotGeometry raise SerializationError {
+  match TorusKnotGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn TorusKnotGeometry::as_buffer_geometry(
   self : TorusKnotGeometry,
 ) -> BufferGeometry = "%identity"

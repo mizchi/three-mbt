@@ -442,3 +442,6 @@ pub extern "js" fn OrbitControls::position0(self : OrbitControls) -> Vector3 =
 ///|
 pub extern "js" fn OrbitControls::zoom0(self : OrbitControls) -> Double =
   #| (self) => self.zoom0
+
+///|
+pub fn OrbitControls::as_controls(self : OrbitControls) -> Controls = "%identity"

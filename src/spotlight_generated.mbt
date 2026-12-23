@@ -114,6 +114,14 @@ pub fn SpotLight::set_map(self : SpotLight, value : Texture?) -> Unit {
 }
 
 ///|
+/// Add a target outside the scene graph to the scene so its world matrix updates.
+pub extern "js" fn SpotLight::set_target(
+  self : SpotLight,
+  value : Object3D,
+) -> Unit =
+  #| (self, value) => { self.target = value; }
+
+///|
 pub extern "js" fn SpotLight::cast_shadow(self : SpotLight) -> Bool =
   #| (self) => self.castShadow
 

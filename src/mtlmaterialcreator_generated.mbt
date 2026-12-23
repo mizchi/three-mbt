@@ -67,3 +67,40 @@ pub extern "js" fn MTLMaterialCreator::set_manager(
   manager : LoadingManager,
 ) -> Unit =
   #| (self, manager) => self.setManager(manager)
+
+///|
+pub extern "js" fn MTLMaterialCreator::base_url(
+  self : MTLMaterialCreator,
+) -> String =
+  #| (self) => self.baseUrl
+
+///|
+pub extern "js" fn MTLMaterialCreator::side(self : MTLMaterialCreator) -> Side =
+  #| (self) => self.side
+
+///|
+pub extern "js" fn MTLMaterialCreator::wrap(
+  self : MTLMaterialCreator,
+) -> Wrapping =
+  #| (self) => self.wrap
+
+///|
+pub extern "js" fn MTLMaterialCreator::cross_origin(
+  self : MTLMaterialCreator,
+) -> String =
+  #| (self) => self.crossOrigin
+
+///|
+extern "js" fn MTLMaterialCreator::ffi_get_index(
+  self : MTLMaterialCreator,
+  name : String,
+) -> Nullable[Int32] =
+  #| (self, name) => self.getIndex(name)
+
+///|
+pub fn MTLMaterialCreator::get_index(
+  self : MTLMaterialCreator,
+  name : String,
+) -> Int32? {
+  self.ffi_get_index(name).to_option()
+}

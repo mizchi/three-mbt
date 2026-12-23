@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
@@ -37,4 +38,14 @@ test('static module exports and material property types match the contract', () 
     }
     instance.dispose();
   }
+});
+test('every generated factory resolves to an export of its companion module', async () => {
+  const { exports } = JSON.parse(readFileSync(new URL('../../js/package.json', import.meta.url), 'utf8'));
+  const missing = [];
+  for(const {type,factory,factories=[]} of bindings) for(const item of [factory,...factories].filter(Boolean)) {
+    const entry = item.module ?? 'constructors';
+    const module = await import(new URL(exports[`./${entry}`], new URL('../../js/', import.meta.url)));
+    if(typeof module[item.js] !== 'function') missing.push(`${type}::${item.name} (${entry}.${item.js})`);
+  }
+  assert.deepEqual(missing,[]);
 });

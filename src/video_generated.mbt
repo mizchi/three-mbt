@@ -55,3 +55,6 @@ pub extern "js" fn Video::height(self : Video) -> Int32 =
 ///|
 pub extern "js" fn Video::pause(self : Video) -> Unit =
   #| (self) => self.pause()
+
+///|
+pub fn Video::as_texture_image(self : Video) -> TextureImage = "%identity"

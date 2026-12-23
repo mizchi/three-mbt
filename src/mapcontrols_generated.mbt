@@ -13,3 +13,6 @@ pub extern "js" fn MapControls::MapControls(
 
 ///|
 pub fn MapControls::as_orbit_controls(self : MapControls) -> OrbitControls = "%identity"
+
+///|
+pub fn MapControls::as_controls(self : MapControls) -> Controls = "%identity"

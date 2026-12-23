@@ -27,6 +27,40 @@ pub extern "js" fn CylinderGeometry::section(
 ) -> CylinderGeometry = "CylinderGeometry_section"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn CylinderGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[CylinderGeometry] = "cylinderGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn CylinderGeometry::from_json(
+  json : Json,
+) -> CylinderGeometry raise SerializationError {
+  match CylinderGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn CylinderGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[CylinderGeometry] = "cylinderGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn CylinderGeometry::from_json_string(
+  text : String,
+) -> CylinderGeometry raise SerializationError {
+  match CylinderGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn CylinderGeometry::as_buffer_geometry(
   self : CylinderGeometry,
 ) -> BufferGeometry = "%identity"

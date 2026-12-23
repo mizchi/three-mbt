@@ -369,3 +369,84 @@ pub extern "js" fn Triangle::interpolate_attribute4(
   barycentric : Vector3,
   target : Vector4,
 ) -> Vector4 = "Triangle_interpolate_attribute4"
+
+///|
+#module("@mizchi/three-mbt/statics")
+extern "js" fn Triangle::ffi_interpolate_points2(
+  point : Vector3,
+  p1 : Vector3,
+  p2 : Vector3,
+  p3 : Vector3,
+  v1 : Vector2,
+  v2 : Vector2,
+  v3 : Vector2,
+  target : Vector2,
+) -> Nullable[Vector2] = "Triangle_interpolate_points2"
+
+///|
+pub fn Triangle::interpolate_points2(
+  point : Vector3,
+  p1 : Vector3,
+  p2 : Vector3,
+  p3 : Vector3,
+  v1 : Vector2,
+  v2 : Vector2,
+  v3 : Vector2,
+  target : Vector2,
+) -> Vector2? {
+  Triangle::ffi_interpolate_points2(point, p1, p2, p3, v1, v2, v3, target).to_option()
+}
+
+///|
+#module("@mizchi/three-mbt/statics")
+extern "js" fn Triangle::ffi_interpolate_points3(
+  point : Vector3,
+  p1 : Vector3,
+  p2 : Vector3,
+  p3 : Vector3,
+  v1 : Vector3,
+  v2 : Vector3,
+  v3 : Vector3,
+  target : Vector3,
+) -> Nullable[Vector3] = "Triangle_interpolate_points3"
+
+///|
+pub fn Triangle::interpolate_points3(
+  point : Vector3,
+  p1 : Vector3,
+  p2 : Vector3,
+  p3 : Vector3,
+  v1 : Vector3,
+  v2 : Vector3,
+  v3 : Vector3,
+  target : Vector3,
+) -> Vector3? {
+  Triangle::ffi_interpolate_points3(point, p1, p2, p3, v1, v2, v3, target).to_option()
+}
+
+///|
+#module("@mizchi/three-mbt/statics")
+extern "js" fn Triangle::ffi_interpolate_points4(
+  point : Vector3,
+  p1 : Vector3,
+  p2 : Vector3,
+  p3 : Vector3,
+  v1 : Vector4,
+  v2 : Vector4,
+  v3 : Vector4,
+  target : Vector4,
+) -> Nullable[Vector4] = "Triangle_interpolate_points4"
+
+///|
+pub fn Triangle::interpolate_points4(
+  point : Vector3,
+  p1 : Vector3,
+  p2 : Vector3,
+  p3 : Vector3,
+  v1 : Vector4,
+  v2 : Vector4,
+  v3 : Vector4,
+  target : Vector4,
+) -> Vector4? {
+  Triangle::ffi_interpolate_points4(point, p1, p2, p3, v1, v2, v3, target).to_option()
+}

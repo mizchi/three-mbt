@@ -1,11 +1,11 @@
 // User-facing three.js core members that had no typed facade. Internal render
 // state, TypeScript brand flags and WebGPU-only members stay out of scope.
 import { m, p, s, rw, expr, nullable, optional, upcast, node, cls } from './helpers.mjs';
-const snake = name => name.replace(/([a-z0-9])([A-Z])/g, '$1_$2').replace(/([A-Z])([A-Z][a-z])/g, '$1_$2').toLowerCase();
-const call = (js, args = '', returns = 'Unit') => m(snake(js), args, returns, js);
+export const snake = name => name.replace(/([a-z0-9])([A-Z])/g, '$1_$2').replace(/([A-Z])([A-Z][a-z])/g, '$1_$2').toLowerCase();
+export const call = (js, args = '', returns = 'Unit') => m(snake(js), args, returns, js);
 const maybe = (name, type, js = name) => [nullable(name, '', type, `self.${js}`), optional(name, type, js)];
 // `js` is reserved for plain method forwarding; expressions name their member through `upstream`.
-const fixed = (name, args, returns, js, expression) => ({
+export const fixed = (name, args, returns, js, expression) => ({
   ...(expression ? { ...expr(name, args, returns, expression), upstream: `static ${js}` } : m(name, args, returns, js)), static: true,
 });
 const fixedRW = (type, name, value, js) => [
@@ -17,7 +17,7 @@ const choice = (name, type, js, values) => [
   { ...expr(name, '', type, `${JSON.stringify(values)}.indexOf(self.${js})`), upstream: js },
   expr(`set_${name}`, `value : ${type}`, 'Unit', `{ self.${js} = ${JSON.stringify(values)}[value]; }`),
 ];
-const documented = (doc, method) => ({ ...method, doc });
+export const documented = (doc, method) => ({ ...method, doc });
 
 export const coreGaps = [
   cls('PolarGridHelper', '', [...node(), m('dispose')], { factory: {

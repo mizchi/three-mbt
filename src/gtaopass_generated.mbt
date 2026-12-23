@@ -93,3 +93,11 @@ pub extern "js" fn GTAOPass::set_camera(
   value : Camera,
 ) -> Unit =
   #| (self, value) => { self.camera = value; }
+
+///|
+pub extern "js" fn GTAOPass::width(self : GTAOPass) -> Int32 =
+  #| (self) => self.width
+
+///|
+pub extern "js" fn GTAOPass::height(self : GTAOPass) -> Int32 =
+  #| (self) => self.height

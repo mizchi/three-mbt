@@ -9,4 +9,24 @@ pub type CubeTexture
 pub extern "js" fn CubeTexture::CubeTexture() -> CubeTexture = "cubeTexture"
 
 ///|
+/// Takes six decoded square images in +X, -X, +Y, -Y, +Z, -Z order.
+#module("@mizchi/three-mbt/core-extra")
+pub extern "js" fn CubeTexture::from_images(
+  images : FixedArray[TextureImage],
+) -> CubeTexture = "cubeTextureFromImages"
+
+///|
 pub fn CubeTexture::as_texture(self : CubeTexture) -> Texture = "%identity"
+
+///|
+pub extern "js" fn CubeTexture::images(
+  self : CubeTexture,
+) -> FixedArray[TextureImage] =
+  #| (self) => (Array.isArray(self.images) ? self.images.filter(image => image instanceof Object && ![Object.prototype, Array.prototype].includes(Object.getPrototypeOf(image)) && !image.isTexture) : [])
+
+///|
+pub extern "js" fn CubeTexture::set_images(
+  self : CubeTexture,
+  images : FixedArray[TextureImage],
+) -> Unit =
+  #| (self, images) => { if (images.length !== 6) throw new RangeError("Six cube faces are required"); self.images = images.slice(); self.needsUpdate = true; }

@@ -5,6 +5,11 @@
 pub type Pass
 
 ///|
+/// Render to the context's write buffer, or to None while render_to_screen() is true. set_needs_swap(false) keeps the read buffer.
+#module("@mizchi/three-mbt/core-extra")
+pub extern "js" fn Pass::custom(render : (PassContext) -> Unit) -> Pass = "customPass"
+
+///|
 pub extern "js" fn Pass::enabled(self : Pass) -> Bool =
   #| (self) => self.enabled
 
@@ -50,3 +55,22 @@ pub extern "js" fn Pass::set_size(
 ///|
 pub extern "js" fn Pass::dispose(self : Pass) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn Pass::render(
+  self : Pass,
+  renderer : WebGLRenderer,
+  write_buffer : WebGLRenderTarget,
+  read_buffer : WebGLRenderTarget,
+  delta_time : Double,
+  mask_active : Bool,
+) -> Unit =
+  #| (self, renderer, write_buffer, read_buffer, delta_time, mask_active) => self.render(renderer, write_buffer, read_buffer, delta_time, mask_active)
+
+///|
+/// For custom passes; replaces the built-in resize behavior of other passes.
+pub extern "js" fn Pass::set_on_resize(
+  self : Pass,
+  callback : (Int32, Int32) -> Unit,
+) -> Unit =
+  #| (self, callback) => { self.setSize = callback; }

@@ -14,6 +14,40 @@ pub extern "js" fn LatheGeometry::LatheGeometry(
 ) -> LatheGeometry = "latheGeometry"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn LatheGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[LatheGeometry] = "latheGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn LatheGeometry::from_json(
+  json : Json,
+) -> LatheGeometry raise SerializationError {
+  match LatheGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn LatheGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[LatheGeometry] = "latheGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn LatheGeometry::from_json_string(
+  text : String,
+) -> LatheGeometry raise SerializationError {
+  match LatheGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn LatheGeometry::as_buffer_geometry(
   self : LatheGeometry,
 ) -> BufferGeometry = "%identity"

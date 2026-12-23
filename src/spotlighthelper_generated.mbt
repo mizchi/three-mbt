@@ -52,6 +52,12 @@ pub fn SpotLightHelper::set_color(
 }
 
 ///|
+pub extern "js" fn SpotLightHelper::cone(
+  self : SpotLightHelper,
+) -> LineSegments =
+  #| (self) => self.cone
+
+///|
 pub extern "js" fn SpotLightHelper::cast_shadow(self : SpotLightHelper) -> Bool =
   #| (self) => self.castShadow
 

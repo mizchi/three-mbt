@@ -208,6 +208,30 @@ pub extern "js" fn ShaderMaterial::set_uniforms_groups(
   #| (self, groups) => { self.uniformsGroups=groups.slice();self.needsUpdate=true; }
 
 ///|
+extern "js" fn ShaderMaterial::ffi_default_attribute_value(
+  self : ShaderMaterial,
+  name : String,
+) -> Nullable[FixedArray[Double]] =
+  #| (self, name) => (Object.hasOwn(self.defaultAttributeValues, name) ? Array.from(self.defaultAttributeValues[name]) : null)
+
+///|
+pub fn ShaderMaterial::default_attribute_value(
+  self : ShaderMaterial,
+  name : String,
+) -> FixedArray[Double]? {
+  self.ffi_default_attribute_value(name).to_option()
+}
+
+///|
+/// Used when the geometry has no such attribute.
+pub extern "js" fn ShaderMaterial::set_default_attribute_value(
+  self : ShaderMaterial,
+  name : String,
+  values : FixedArray[Double],
+) -> Unit =
+  #| (self, name, values) => { self.defaultAttributeValues[name] = values.slice(); }
+
+///|
 pub extern "js" fn ShaderMaterial::id(self : ShaderMaterial) -> Int32 =
   #| (self) => self.id
 

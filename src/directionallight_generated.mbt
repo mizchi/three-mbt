@@ -37,6 +37,14 @@ pub extern "js" fn DirectionalLight::copy(
   #| (self, source) => self.copy(source)
 
 ///|
+/// Add a target outside the scene graph to the scene so its world matrix updates.
+pub extern "js" fn DirectionalLight::set_target(
+  self : DirectionalLight,
+  value : Object3D,
+) -> Unit =
+  #| (self, value) => { self.target = value; }
+
+///|
 pub extern "js" fn DirectionalLight::cast_shadow(
   self : DirectionalLight,
 ) -> Bool =

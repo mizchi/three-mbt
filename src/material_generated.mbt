@@ -700,3 +700,86 @@ pub fn Material::set_precision(
 ) -> Unit {
   self.ffi_set_precision(Nullable::from_option(value))
 }
+
+///|
+pub fn Material::as_event_dispatcher(self : Material) -> EventDispatcher = "%identity"
+
+///|
+extern "js" fn Material::ffi_set_values(
+  self : Material,
+  json : String,
+) -> JsResult[Unit] =
+  #| (self, json) => { try { return { ok: true, value: (() => { self.setValues(JSON.parse(json)); })() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+/// Assigns native three.js property names and constants. Unknown names only log a warning.
+pub fn Material::set_values(
+  self : Material,
+  json : Json,
+) -> Unit raise SerializationError {
+  match self.ffi_set_values(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+extern "js" fn Material::ffi_set_values_string(
+  self : Material,
+  text : String,
+) -> JsResult[Unit] =
+  #| (self, text) => { try { return { ok: true, value: (() => { self.setValues(JSON.parse(text)); })() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+/// Assigns native three.js property names and constants. Unknown names only log a warning.
+pub fn Material::set_values_string(
+  self : Material,
+  text : String,
+) -> Unit raise SerializationError {
+  match self.ffi_set_values_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+extern "js" fn Material::ffi_from_json(
+  self : Material,
+  json : String,
+  textures : TextureDictionary,
+) -> JsResult[Material] =
+  #| (self, json, textures) => { try { return { ok: true, value: (() => self.fromJSON(JSON.parse(json), textures))() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+/// Applies to_json() output to this material. Textures are looked up by UUID.
+pub fn Material::from_json(
+  self : Material,
+  json : Json,
+  textures : TextureDictionary,
+) -> Material raise SerializationError {
+  match self.ffi_from_json(json.stringify(), textures).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+extern "js" fn Material::ffi_from_json_string(
+  self : Material,
+  text : String,
+  textures : TextureDictionary,
+) -> JsResult[Material] =
+  #| (self, text, textures) => { try { return { ok: true, value: (() => self.fromJSON(JSON.parse(text), textures))() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+/// Applies to_json() output to this material. Textures are looked up by UUID.
+pub fn Material::from_json_string(
+  self : Material,
+  text : String,
+  textures : TextureDictionary,
+) -> Material raise SerializationError {
+  match self.ffi_from_json_string(text, textures).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}

@@ -89,3 +89,9 @@ pub fn MeshSurfaceSampler::sample_full(
     Err(message) => raise ModelingError(message)
   }
 }
+
+///|
+pub extern "js" fn MeshSurfaceSampler::geometry(
+  self : MeshSurfaceSampler,
+) -> BufferGeometry =
+  #| (self) => self.geometry

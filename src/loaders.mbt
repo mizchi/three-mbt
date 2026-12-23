@@ -1,7 +1,7 @@
 ///|
 /// A network, decoding, or parsing error from a three.js loader.
 #derive(Debug)
-pub suberror LoadError {
+pub(all) suberror LoadError {
   LoadError(String)
 }
 

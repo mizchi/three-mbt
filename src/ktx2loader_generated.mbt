@@ -60,3 +60,41 @@ pub extern "js" fn KTX2Loader::set_worker_limit(
   limit : Int32,
 ) -> KTX2Loader =
   #| (self, limit) => self.setWorkerLimit(limit)
+
+///|
+extern "js" fn KTX2Loader::ffi_parse(
+  self : KTX2Loader,
+  data : Bytes,
+) -> @js_async.Promise[Texture] =
+  #| (self, data) => Promise.resolve().then(() => new Promise((resolve, reject) => self.parse(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength), resolve, reject)))
+
+///|
+/// Requires detect_support().
+pub async fn KTX2Loader::parse(
+  self : KTX2Loader,
+  data : Bytes,
+) -> Texture raise LoadError {
+  try {
+    let value = self.ffi_parse(data).wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn KTX2Loader::ffi_preload(
+  self : KTX2Loader,
+) -> @js_async.Promise[Unit] =
+  #| (self) => Promise.resolve().then(() => self.init().then(() => undefined))
+
+///|
+/// Downloads the transcoder before the first texture.
+pub async fn KTX2Loader::preload(self : KTX2Loader) -> Unit raise LoadError {
+  try {
+    let value = self.ffi_preload().wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}

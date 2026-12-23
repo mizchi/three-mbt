@@ -2,17 +2,32 @@
 package "mizchi/three-viewer/advanced"
 
 import {
+  "mizchi/three",
   "moonbitlang/async/js_async",
 }
 
 // Values
+pub fn base_controls() -> FixedArray[Bool]
+
 pub fn composer_state() -> FixedArray[Bool]
+
+pub fn compressed_textures() -> @js_async.Promise[FixedArray[Int32]]
 
 pub fn controls_state() -> FixedArray[Double]
 
+pub fn custom_pass() -> FixedArray[Int32]
+
 pub fn dispose_controls() -> Unit
 
+pub fn draw_order() -> FixedArray[Int32]
+
 pub fn export_roundtrip() -> @js_async.Promise[FixedArray[Int32]]
+
+pub fn gl_buffers() -> FixedArray[Int32]
+
+pub fn html_texture(String) -> FixedArray[Bool]
+
+pub fn image_sources(@three.Canvas, String) -> @js_async.Promise[FixedArray[Int32]]
 
 pub fn lock_pointer() -> Unit
 
@@ -24,11 +39,15 @@ pub fn render_order() -> FixedArray[Int32]
 
 pub fn render_regions() -> @js_async.Promise[FixedArray[Int32]]
 
+pub fn renderer_effects(@three.Canvas, Bool) -> FixedArray[Bool]
+
 pub fn renderer_settings() -> FixedArray[Bool]
 
 pub fn renderer_updates() -> FixedArray[Int32]
 
 pub fn setup_controls() -> Unit
+
+pub fn shader_errors() -> FixedArray[Int32]
 
 pub fn unlock_pointer() -> Unit
 

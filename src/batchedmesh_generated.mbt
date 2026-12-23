@@ -317,6 +317,49 @@ pub fn BatchedMesh::bounding_sphere(self : BatchedMesh) -> Sphere? {
 }
 
 ///|
+extern "js" fn BatchedMesh::ffi_set_bounding_box(
+  self : BatchedMesh,
+  value : Nullable[Box3],
+) -> Unit =
+  #| (self, value) => { self.boundingBox = value; }
+
+///|
+/// None makes three.js compute it again when needed.
+pub fn BatchedMesh::set_bounding_box(self : BatchedMesh, value : Box3?) -> Unit {
+  self.ffi_set_bounding_box(Nullable::from_option(value))
+}
+
+///|
+extern "js" fn BatchedMesh::ffi_set_bounding_sphere(
+  self : BatchedMesh,
+  value : Nullable[Sphere],
+) -> Unit =
+  #| (self, value) => { self.boundingSphere = value; }
+
+///|
+/// None makes three.js compute it again when needed.
+pub fn BatchedMesh::set_bounding_sphere(
+  self : BatchedMesh,
+  value : Sphere?,
+) -> Unit {
+  self.ffi_set_bounding_sphere(Nullable::from_option(value))
+}
+
+///|
+/// A negative result draws the first item earlier. Applies only while sort_objects() is true.
+pub extern "js" fn BatchedMesh::set_custom_sort(
+  self : BatchedMesh,
+  compare : (BatchedDrawItem, BatchedDrawItem, Camera) -> Double,
+) -> BatchedMesh =
+  #| (self, compare) => self.setCustomSort((list, camera) => { list.sort((a, b) => compare(a, b, camera)); })
+
+///|
+pub extern "js" fn BatchedMesh::clear_custom_sort(
+  self : BatchedMesh,
+) -> BatchedMesh =
+  #| (self) => self.setCustomSort(null)
+
+///|
 pub extern "js" fn BatchedMesh::cast_shadow(self : BatchedMesh) -> Bool =
   #| (self) => self.castShadow
 

@@ -12,6 +12,41 @@ pub extern "js" fn IcosahedronGeometry::IcosahedronGeometry(
 ) -> IcosahedronGeometry = "icosahedronGeometry"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn IcosahedronGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[IcosahedronGeometry] = "icosahedronGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn IcosahedronGeometry::from_json(
+  json : Json,
+) -> IcosahedronGeometry raise SerializationError {
+  match
+    IcosahedronGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn IcosahedronGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[IcosahedronGeometry] = "icosahedronGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn IcosahedronGeometry::from_json_string(
+  text : String,
+) -> IcosahedronGeometry raise SerializationError {
+  match IcosahedronGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn IcosahedronGeometry::as_buffer_geometry(
   self : IcosahedronGeometry,
 ) -> BufferGeometry = "%identity"

@@ -12,6 +12,41 @@ pub extern "js" fn TetrahedronGeometry::TetrahedronGeometry(
 ) -> TetrahedronGeometry = "tetrahedronGeometry"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn TetrahedronGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[TetrahedronGeometry] = "tetrahedronGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn TetrahedronGeometry::from_json(
+  json : Json,
+) -> TetrahedronGeometry raise SerializationError {
+  match
+    TetrahedronGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn TetrahedronGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[TetrahedronGeometry] = "tetrahedronGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn TetrahedronGeometry::from_json_string(
+  text : String,
+) -> TetrahedronGeometry raise SerializationError {
+  match TetrahedronGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn TetrahedronGeometry::as_buffer_geometry(
   self : TetrahedronGeometry,
 ) -> BufferGeometry = "%identity"

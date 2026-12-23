@@ -60,3 +60,7 @@ pub extern "js" fn EXRLoader::set_part(
   part : Int32,
 ) -> EXRLoader =
   #| (self, part) => self.setPart(part)
+
+///|
+pub extern "js" fn EXRLoader::data_type(self : EXRLoader) -> HDRDataType =
+  #| (self) => self.type

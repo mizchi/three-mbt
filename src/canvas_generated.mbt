@@ -19,3 +19,6 @@ pub extern "js" fn Canvas::append_to_body(self : Canvas) -> Unit =
 ///|
 pub extern "js" fn Canvas::remove(self : Canvas) -> Unit =
   #| (self) => self.remove()
+
+///|
+pub fn Canvas::as_texture_image(self : Canvas) -> TextureImage = "%identity"

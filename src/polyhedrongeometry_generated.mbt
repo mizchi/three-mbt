@@ -14,9 +14,63 @@ pub extern "js" fn PolyhedronGeometry::PolyhedronGeometry(
 ) -> PolyhedronGeometry = "polyhedronGeometry"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn PolyhedronGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[PolyhedronGeometry] = "polyhedronGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn PolyhedronGeometry::from_json(
+  json : Json,
+) -> PolyhedronGeometry raise SerializationError {
+  match
+    PolyhedronGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn PolyhedronGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[PolyhedronGeometry] = "polyhedronGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn PolyhedronGeometry::from_json_string(
+  text : String,
+) -> PolyhedronGeometry raise SerializationError {
+  match PolyhedronGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn PolyhedronGeometry::as_buffer_geometry(
   self : PolyhedronGeometry,
 ) -> BufferGeometry = "%identity"
+
+///|
+extern "js" fn PolyhedronGeometry::ffi_parameters_json(
+  self : PolyhedronGeometry,
+) -> JsResult[String] =
+  #| (self) => { try { return { ok: true, value: (() => JSON.stringify(self.parameters))() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+pub fn PolyhedronGeometry::parameters_json(
+  self : PolyhedronGeometry,
+) -> Json raise SerializationError {
+  match self.ffi_parameters_json().into_result() {
+    Ok(value) =>
+      @json.parse(value) catch {
+        error => raise SerializationError((error : Error).to_string())
+      }
+    Err(message) => raise SerializationError(message)
+  }
+}
 
 ///|
 pub extern "js" fn PolyhedronGeometry::id(self : PolyhedronGeometry) -> Int32 =

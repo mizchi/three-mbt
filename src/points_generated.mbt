@@ -79,6 +79,20 @@ pub extern "js" fn Points::set_morph_weight(
   #| (self, name, weight) => { const dict = self.morphTargetDictionary; if (!dict || !Object.hasOwn(dict, name)) return false; const index = dict[name]; if (index < 0 || index >= (self.morphTargetInfluences?.length ?? 0)) return false; self.morphTargetInfluences[index] = weight; return true; }
 
 ///|
+pub extern "js" fn Points::set_geometry(
+  self : Points,
+  value : BufferGeometry,
+) -> Unit =
+  #| (self, value) => { self.geometry = value; }
+
+///|
+pub extern "js" fn Points::set_material(
+  self : Points,
+  value : Material,
+) -> Unit =
+  #| (self, value) => { self.material = value; }
+
+///|
 pub extern "js" fn Points::cast_shadow(self : Points) -> Bool =
   #| (self) => self.castShadow
 

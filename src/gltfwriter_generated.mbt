@@ -31,3 +31,11 @@ pub async fn GLTFWriter::process_texture(
     error => raise ExportError((error : Error).to_string())
   }
 }
+
+///|
+pub extern "js" fn GLTFWriter::apply_texture_transform(
+  self : GLTFWriter,
+  definition : GLTFDefinition,
+  texture : Texture,
+) -> Unit =
+  #| (self, definition, texture) => self.applyTextureTransform(definition, texture)

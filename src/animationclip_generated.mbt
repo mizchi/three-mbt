@@ -13,6 +13,38 @@ pub extern "js" fn AnimationClip::AnimationClip(
 ) -> AnimationClip = "animationClip"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn AnimationClip::ffi_create_from_json(
+  json : String,
+) -> JsResult[AnimationClip] = "animationClipFromJSON"
+
+///|
+pub fn AnimationClip::from_json(
+  json : Json,
+) -> AnimationClip raise SerializationError {
+  match AnimationClip::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn AnimationClip::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[AnimationClip] = "animationClipFromJSON"
+
+///|
+pub fn AnimationClip::from_json_string(
+  text : String,
+) -> AnimationClip raise SerializationError {
+  match AnimationClip::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub extern "js" fn AnimationClip::name(self : AnimationClip) -> String =
   #| (self) => self.name
 
@@ -137,3 +169,17 @@ pub extern "js" fn AnimationClip::clips_from_morph_targets(
   fps : Double,
   no_loop : Bool,
 ) -> FixedArray[AnimationClip] = "AnimationClip_clips_from_morph_targets"
+
+///|
+pub extern "js" fn AnimationClip::set_name(
+  self : AnimationClip,
+  value : String,
+) -> Unit =
+  #| (self, value) => { self.name = value; }
+
+///|
+pub extern "js" fn AnimationClip::set_duration(
+  self : AnimationClip,
+  value : Double,
+) -> Unit =
+  #| (self, value) => { self.duration = value; }

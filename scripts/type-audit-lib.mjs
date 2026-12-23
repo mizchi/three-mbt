@@ -83,7 +83,7 @@ export function bindingCoverage(bindings) {
  for(const binding of bindings) {
   const methods=result.get(binding.type)??new Map(); result.set(binding.type,methods);
   const add=(key,kind,name)=>{const old=methods.get(key);methods.set(key,{kind:old?.kind==='mapped'?'mapped':kind,bindings:[...new Set([...(old?.bindings??[]),name])]});};
-  for (const factory of [...(binding.factory ? [binding.factory] : []), ...(binding.factories ?? [])]) add('constructor','mapped',factory.name);
+  for (const factory of [...(binding.factory ? [binding.factory] : []), ...(binding.factories ?? [])]) add(factory.upstream??'constructor','mapped',factory.name);
   for(const method of binding.methods) {
    if(method.upstream) { for(const key of [].concat(method.upstream)) add(key,'mapped',method.name); continue; }
    if(method.identity)continue;
@@ -127,4 +127,31 @@ export function inheritConstructors(declarations) {
   const inherited = constructorFor(item);
   return inherited ? {...item, members: [{...inherited.member, inheritedFrom: inherited.owner}, ...item.members]} : item;
  });
+}
+
+// Base classes that a facade reaches through its public, non-optional as_*() conversions.
+export function reachableTypes(publicAPI) {
+ const direct = new Map();
+ for (const [, type, base] of publicAPI.matchAll(/^pub fn (\w+)::as_\w+\(Self\) -> (\w+)$/gm)) direct.set(type, [...(direct.get(type) ?? []), base]);
+ const reach = (type, seen = new Set()) => {
+  for (const next of direct.get(type) ?? []) if (!seen.has(next)) { seen.add(next); reach(next, seen); }
+  return seen;
+ };
+ return new Map([...direct.keys()].map(type => [type, reach(type)]));
+}
+
+// JavaScript dispatch makes a member redeclared by a subclass the same operation
+// as the base facade's binding. Constructors and static members are not shared.
+export function inheritedBinding(name, key, basesByName, coverage, reachable) {
+ if (key === 'constructor' || key.startsWith('static ')) return null;
+ const pending = [...(basesByName.get(name) ?? [])], seen = new Set();
+ while (pending.length) {
+  const base = pending.shift();
+  if (seen.has(base)) continue;
+  seen.add(base);
+  const entry = coverage.get(base)?.get(key);
+  if (entry && reachable.get(name)?.has(base)) return {kind: entry.kind, bindings: entry.bindings.map(binding => binding.includes('::') ? binding : `${base}::${binding}`)};
+  pending.push(...(basesByName.get(base) ?? []));
+ }
+ return null;
 }

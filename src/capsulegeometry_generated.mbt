@@ -14,6 +14,40 @@ pub extern "js" fn CapsuleGeometry::CapsuleGeometry(
 ) -> CapsuleGeometry = "capsuleGeometry"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn CapsuleGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[CapsuleGeometry] = "capsuleGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn CapsuleGeometry::from_json(
+  json : Json,
+) -> CapsuleGeometry raise SerializationError {
+  match CapsuleGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn CapsuleGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[CapsuleGeometry] = "capsuleGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn CapsuleGeometry::from_json_string(
+  text : String,
+) -> CapsuleGeometry raise SerializationError {
+  match CapsuleGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn CapsuleGeometry::as_buffer_geometry(
   self : CapsuleGeometry,
 ) -> BufferGeometry = "%identity"

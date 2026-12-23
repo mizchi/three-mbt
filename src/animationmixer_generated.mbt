@@ -131,3 +131,8 @@ pub extern "js" fn AnimationMixer::uncache_action_for_root(
   root : Object3D,
 ) -> Unit =
   #| (self, clip, root) => self.uncacheAction(clip, root)
+
+///|
+pub fn AnimationMixer::as_event_dispatcher(
+  self : AnimationMixer,
+) -> EventDispatcher = "%identity"

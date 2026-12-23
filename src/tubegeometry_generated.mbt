@@ -15,6 +15,40 @@ pub extern "js" fn TubeGeometry::TubeGeometry(
 ) -> TubeGeometry = "tubeGeometry"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn TubeGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[TubeGeometry] = "tubeGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn TubeGeometry::from_json(
+  json : Json,
+) -> TubeGeometry raise SerializationError {
+  match TubeGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn TubeGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[TubeGeometry] = "tubeGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn TubeGeometry::from_json_string(
+  text : String,
+) -> TubeGeometry raise SerializationError {
+  match TubeGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn TubeGeometry::as_buffer_geometry(self : TubeGeometry) -> BufferGeometry = "%identity"
 
 ///|

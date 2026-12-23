@@ -402,3 +402,41 @@ extern "js" fn TransformControls::ffi_axis(
 pub fn TransformControls::axis(self : TransformControls) -> String? {
   self.ffi_axis().to_option()
 }
+
+///|
+pub fn TransformControls::as_controls(self : TransformControls) -> Controls = "%identity"
+
+///|
+/// Coordinates are normalized device coordinates.
+pub extern "js" fn TransformControls::pointer_hover(
+  self : TransformControls,
+  x : Double,
+  y : Double,
+) -> Unit =
+  #| (self, x, y) => self.pointerHover({ x, y, button: 0 })
+
+///|
+pub extern "js" fn TransformControls::pointer_down(
+  self : TransformControls,
+  x : Double,
+  y : Double,
+  button : Int32,
+) -> Unit =
+  #| (self, x, y, button) => self.pointerDown({ x, y, button: button })
+
+///|
+pub extern "js" fn TransformControls::pointer_move(
+  self : TransformControls,
+  x : Double,
+  y : Double,
+) -> Unit =
+  #| (self, x, y) => self.pointerMove({ x, y, button: -1 })
+
+///|
+pub extern "js" fn TransformControls::pointer_up(
+  self : TransformControls,
+  x : Double,
+  y : Double,
+  button : Int32,
+) -> Unit =
+  #| (self, x, y, button) => self.pointerUp({ x, y, button: button })

@@ -65,3 +65,32 @@ test('guarded forwarding is mapped without counting string literals or nested mu
  assert.equal(coverage.get('buffer').kind,'partial');
  assert.equal(coverage.has('fake'),false);
 });
+test('redeclared members inherit only bindings that an upcast reaches', async () => {
+ const { reachableTypes, inheritedBinding } = await import('../../scripts/type-audit-lib.mjs');
+ const reachable = reachableTypes('pub fn Child::as_base(Self) -> Base\npub fn Base::as_root(Self) -> Root\npub fn Child::as_other(Self) -> Other?\n');
+ assert.deepEqual([...reachable.get('Child')],['Base','Root']);
+ const bases = new Map([['Child',['Base']],['Base',['Root']],['Orphan',['Root']]]);
+ const coverage = new Map([['Base',new Map([['filter',{kind:'partial',bindings:['filter']}]])],['Root',new Map([['toJSON',{kind:'mapped',bindings:['to_json']}],['constructor',{kind:'mapped',bindings:['Root']}],['static create',{kind:'mapped',bindings:['create']}]])]]);
+ assert.deepEqual(inheritedBinding('Child','toJSON',bases,coverage,reachable),{kind:'mapped',bindings:['Root::to_json']});
+ assert.equal(inheritedBinding('Child','filter',bases,coverage,reachable).kind,'partial');
+ assert.equal(inheritedBinding('Orphan','toJSON',bases,coverage,reachable),null);
+ for(const key of ['constructor','static create','missing']) assert.equal(inheritedBinding('Child',key,bases,coverage,reachable),null);
+});
+test('exclusions state a reason and never overlap served members', async () => {
+ const { exclusions, served } = await import('../../scripts/type-audit-scope.mjs');
+ assert.equal(new Set(exclusions.map(rule=>rule.id)).size,exclusions.length);
+ const seen = new Set();
+ for(const rule of exclusions) {
+  assert.ok(rule.reason.length>0,rule.id);
+  for(const [name,keys] of rule.members) for(const key of keys) {
+   assert.ok(!seen.has(`${name}.${key}`),`${name}.${key} is excluded twice`);
+   seen.add(`${name}.${key}`);
+   assert.ok(!Object.hasOwn(served[name] ?? {},key),`${name}.${key} is both served and excluded`);
+  }
+ }
+});
+test('factory bindings can name a static upstream member', () => {
+ const coverage = bindingCoverage([{type:'Clip',factory:{name:'Clip'},factories:[{name:'from_json',upstream:'static parse'}],methods:[]}]);
+ assert.deepEqual(coverage.get('Clip').get('static parse').bindings,['from_json']);
+ assert.deepEqual(coverage.get('Clip').get('constructor').bindings,['Clip']);
+});

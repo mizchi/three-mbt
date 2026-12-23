@@ -200,3 +200,38 @@ pub extern "js" fn InterleavedBufferAttribute::clone(
   self : InterleavedBufferAttribute,
 ) -> InterleavedBufferAttribute =
   #| (self) => self.clone({})
+
+///|
+extern "js" fn InterleavedBufferAttribute::ffi_to_json(
+  self : InterleavedBufferAttribute,
+) -> JsResult[String] =
+  #| (self) => { try { return { ok: true, value: (() => JSON.stringify(self.toJSON()))() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+pub fn InterleavedBufferAttribute::to_json(
+  self : InterleavedBufferAttribute,
+) -> Json raise SerializationError {
+  match self.ffi_to_json().into_result() {
+    Ok(value) =>
+      @json.parse(value) catch {
+        error => raise SerializationError((error : Error).to_string())
+      }
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+extern "js" fn InterleavedBufferAttribute::ffi_to_json_string(
+  self : InterleavedBufferAttribute,
+) -> JsResult[String] =
+  #| (self) => { try { return { ok: true, value: (() => JSON.stringify(self.toJSON()))() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+pub fn InterleavedBufferAttribute::to_json_string(
+  self : InterleavedBufferAttribute,
+) -> String raise SerializationError {
+  match self.ffi_to_json_string().into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}

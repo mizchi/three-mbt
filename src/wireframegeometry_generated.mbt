@@ -16,6 +16,19 @@ pub fn WireframeGeometry::as_buffer_geometry(
 ) -> BufferGeometry = "%identity"
 
 ///|
+extern "js" fn WireframeGeometry::ffi_source_geometry(
+  self : WireframeGeometry,
+) -> Nullable[BufferGeometry] =
+  #| (self) => self.parameters.geometry
+
+///|
+pub fn WireframeGeometry::source_geometry(
+  self : WireframeGeometry,
+) -> BufferGeometry? {
+  self.ffi_source_geometry().to_option()
+}
+
+///|
 pub extern "js" fn WireframeGeometry::id(self : WireframeGeometry) -> Int32 =
   #| (self) => self.id
 

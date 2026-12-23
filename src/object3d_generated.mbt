@@ -753,6 +753,9 @@ pub extern "js" fn Object3D::set_default_matrix_world_auto_update(
 ) -> Unit = "Object3D_set_default_matrix_world_auto_update"
 
 ///|
+pub fn Object3D::as_event_dispatcher(self : Object3D) -> EventDispatcher = "%identity"
+
+///|
 /// Copies coordinates into the live position vector; does not retain the input vector.
 pub extern "js" fn Object3D::set_position(
   self : Object3D,

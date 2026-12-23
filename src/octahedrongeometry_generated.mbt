@@ -12,6 +12,41 @@ pub extern "js" fn OctahedronGeometry::OctahedronGeometry(
 ) -> OctahedronGeometry = "octahedronGeometry"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn OctahedronGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[OctahedronGeometry] = "octahedronGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn OctahedronGeometry::from_json(
+  json : Json,
+) -> OctahedronGeometry raise SerializationError {
+  match
+    OctahedronGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn OctahedronGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[OctahedronGeometry] = "octahedronGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn OctahedronGeometry::from_json_string(
+  text : String,
+) -> OctahedronGeometry raise SerializationError {
+  match OctahedronGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn OctahedronGeometry::as_buffer_geometry(
   self : OctahedronGeometry,
 ) -> BufferGeometry = "%identity"

@@ -41,3 +41,27 @@ pub extern "js" fn Euler::set_from_rotation_matrix(
   matrix : Matrix4,
 ) -> Euler =
   #| (self, matrix) => self.setFromRotationMatrix(matrix)
+
+///|
+pub extern "js" fn Euler::set_x(self : Euler, value : Double) -> Unit =
+  #| (self, value) => { self.x = value; }
+
+///|
+pub extern "js" fn Euler::set_y(self : Euler, value : Double) -> Unit =
+  #| (self, value) => { self.y = value; }
+
+///|
+pub extern "js" fn Euler::set_z(self : Euler, value : Double) -> Unit =
+  #| (self, value) => { self.z = value; }
+
+///|
+pub extern "js" fn Euler::to_array(self : Euler) -> FixedArray[Double] =
+  #| (self) => [self.x, self.y, self.z]
+
+///|
+/// Reads three angles and keeps the current order.
+pub extern "js" fn Euler::from_array(
+  self : Euler,
+  values : FixedArray[Double],
+) -> Euler =
+  #| (self, values) => self.fromArray(values.slice(0, 3))

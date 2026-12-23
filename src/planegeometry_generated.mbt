@@ -21,6 +21,40 @@ pub extern "js" fn PlaneGeometry::segmented(
 ) -> PlaneGeometry = "PlaneGeometry_segmented"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn PlaneGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[PlaneGeometry] = "planeGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn PlaneGeometry::from_json(
+  json : Json,
+) -> PlaneGeometry raise SerializationError {
+  match PlaneGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn PlaneGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[PlaneGeometry] = "planeGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn PlaneGeometry::from_json_string(
+  text : String,
+) -> PlaneGeometry raise SerializationError {
+  match PlaneGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn PlaneGeometry::as_buffer_geometry(
   self : PlaneGeometry,
 ) -> BufferGeometry = "%identity"

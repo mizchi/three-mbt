@@ -1,4 +1,5 @@
 import { coreGaps, extendCoreGaps } from './core_gaps.mjs';
+import { coreExtra, extendCoreExtra } from './core_extra.mjs';
 import { modelingIO, extendModelingIO } from './modeling_io.mjs';
 import { materialEdit, extendMaterialEdit } from './material_edit.mjs';
 import { assetFormats } from './asset_formats.mjs';
@@ -254,6 +255,8 @@ bindings.push(...topology);
 bindings.push(...csg);
 bindings.push(...coreGaps);
 extendCoreGaps(bindings);
+bindings.push(...coreExtra);
+extendCoreExtra(bindings);
 
 extendDSL(bindings);
 extendErgonomics(bindings);

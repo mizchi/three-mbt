@@ -85,6 +85,13 @@ pub extern "js" fn Line::set_morph_weight(
   #| (self, name, weight) => { const dict = self.morphTargetDictionary; if (!dict || !Object.hasOwn(dict, name)) return false; const index = dict[name]; if (index < 0 || index >= (self.morphTargetInfluences?.length ?? 0)) return false; self.morphTargetInfluences[index] = weight; return true; }
 
 ///|
+pub extern "js" fn Line::set_geometry(
+  self : Line,
+  value : BufferGeometry,
+) -> Unit =
+  #| (self, value) => { self.geometry = value; }
+
+///|
 pub extern "js" fn Line::cast_shadow(self : Line) -> Bool =
   #| (self) => self.castShadow
 

@@ -32,3 +32,12 @@ pub extern "js" fn Interpolant::result_buffer(
 ///|
 pub extern "js" fn Interpolant::value_size(self : Interpolant) -> Int32 =
   #| (self) => self.valueSize
+
+///|
+/// Boundary behavior of smooth interpolation; other interpolants ignore it.
+pub extern "js" fn Interpolant::set_endings(
+  self : Interpolant,
+  start : InterpolationEnding,
+  end : InterpolationEnding,
+) -> Unit =
+  #| (self, start, end) => { self.settings = { endingStart: start, endingEnd: end }; }

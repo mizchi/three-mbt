@@ -359,3 +359,63 @@ pub fn BufferGeometry::to_json_string(
     Err(message) => raise SerializationError(message)
   }
 }
+
+///|
+pub extern "js" fn BufferGeometry::set_gl_attribute(
+  self : BufferGeometry,
+  name : String,
+  attribute : GLBufferAttribute,
+) -> BufferGeometry =
+  #| (self, name, attribute) => self.setAttribute(name, attribute)
+
+///|
+extern "js" fn BufferGeometry::ffi_gl_attribute(
+  self : BufferGeometry,
+  name : String,
+) -> Nullable[GLBufferAttribute] =
+  #| (self, name) => { const attribute = self.getAttribute(name); return attribute?.isGLBufferAttribute ? attribute : null; }
+
+///|
+pub fn BufferGeometry::gl_attribute(
+  self : BufferGeometry,
+  name : String,
+) -> GLBufferAttribute? {
+  self.ffi_gl_attribute(name).to_option()
+}
+
+///|
+extern "js" fn BufferGeometry::ffi_set_bounding_box(
+  self : BufferGeometry,
+  value : Nullable[Box3],
+) -> Unit =
+  #| (self, value) => { self.boundingBox = value; }
+
+///|
+/// None makes three.js compute it again when needed.
+pub fn BufferGeometry::set_bounding_box(
+  self : BufferGeometry,
+  value : Box3?,
+) -> Unit {
+  self.ffi_set_bounding_box(Nullable::from_option(value))
+}
+
+///|
+extern "js" fn BufferGeometry::ffi_set_bounding_sphere(
+  self : BufferGeometry,
+  value : Nullable[Sphere],
+) -> Unit =
+  #| (self, value) => { self.boundingSphere = value; }
+
+///|
+/// None makes three.js compute it again when needed.
+pub fn BufferGeometry::set_bounding_sphere(
+  self : BufferGeometry,
+  value : Sphere?,
+) -> Unit {
+  self.ffi_set_bounding_sphere(Nullable::from_option(value))
+}
+
+///|
+pub fn BufferGeometry::as_event_dispatcher(
+  self : BufferGeometry,
+) -> EventDispatcher = "%identity"

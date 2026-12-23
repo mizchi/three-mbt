@@ -32,3 +32,11 @@ pub fn GLTFExporter::unregister(
     Err(message) => raise ExportError(message)
   }
 }
+
+///|
+/// Required to export compressed textures.
+pub extern "js" fn GLTFExporter::set_texture_utils(
+  self : GLTFExporter,
+  utils : WebGLTextureUtils,
+) -> GLTFExporter =
+  #| (self, utils) => self.setTextureUtils(utils)

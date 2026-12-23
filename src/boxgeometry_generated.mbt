@@ -24,6 +24,40 @@ pub extern "js" fn BoxGeometry::segmented(
 ) -> BoxGeometry = "BoxGeometry_segmented"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn BoxGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[BoxGeometry] = "boxGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn BoxGeometry::from_json(
+  json : Json,
+) -> BoxGeometry raise SerializationError {
+  match BoxGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn BoxGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[BoxGeometry] = "boxGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn BoxGeometry::from_json_string(
+  text : String,
+) -> BoxGeometry raise SerializationError {
+  match BoxGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn BoxGeometry::as_buffer_geometry(self : BoxGeometry) -> BufferGeometry = "%identity"
 
 ///|

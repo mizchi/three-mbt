@@ -245,3 +245,28 @@ pub fn Color::to_json_string(self : Color) -> String raise SerializationError {
     Err(message) => raise SerializationError(message)
   }
 }
+
+///|
+pub extern "js" fn Color::set_r(self : Color, value : Double) -> Unit =
+  #| (self, value) => { self.r = value; }
+
+///|
+pub extern "js" fn Color::set_g(self : Color, value : Double) -> Unit =
+  #| (self, value) => { self.g = value; }
+
+///|
+pub extern "js" fn Color::set_b(self : Color, value : Double) -> Unit =
+  #| (self, value) => { self.b = value; }
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn Color::names() -> FixedArray[String] = "Color_names"
+
+///|
+#module("@mizchi/three-mbt/statics")
+extern "js" fn Color::ffi_named_hex(name : String) -> Nullable[Int32] = "Color_named_hex"
+
+///|
+pub fn Color::named_hex(name : String) -> Int32? {
+  Color::ffi_named_hex(name).to_option()
+}
