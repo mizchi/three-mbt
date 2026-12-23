@@ -35,6 +35,13 @@
     "./topology": "./topology.js",
     "./csg": "./csg.js",
     "./core-extra": "./core-extra.js",
+    "./addon-controls": "./addon-controls.js",
+    "./addon-geometry": "./addon-geometry.js",
+    "./addon-loaders": "./addon-loaders.js",
+    "./addon-passes": "./addon-passes.js",
+    "./addon-scene": "./addon-scene.js",
+    "./addon-shaders": "./addon-shaders.js",
+    "./addon-views": "./addon-views.js",
     "./react-three-fiber": "./react-three-fiber.js"
   },
   "files": [
@@ -75,6 +82,14 @@
     "core-extra.js",
     "csg-geometry.js",
     "topology-graph.js",
+    "addon-controls.js",
+    "addon-geometry.js",
+    "addon-loaders.js",
+    "addon-passes.js",
+    "addon-scene.js",
+    "addon-shaders.js",
+    "addon-views.js",
+    "addon-support.js",
     "react-three-fiber.js"
   ],
   "peerDependencies": {

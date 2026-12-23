@@ -34,6 +34,11 @@ pub extern "js" fn LineGeometry::from_line(
   #| (self, line) => self.fromLine(line)
 
 ///|
+pub fn LineGeometry::as_line_segments_geometry(
+  self : LineGeometry,
+) -> LineSegmentsGeometry = "%identity"
+
+///|
 pub extern "js" fn LineGeometry::id(self : LineGeometry) -> Int32 =
   #| (self) => self.id
 

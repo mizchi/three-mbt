@@ -1,3 +1,9 @@
+import { addonControls } from './addons/controls.mjs';
+import { addonScene } from './addons/scene.mjs';
+import { addonPasses } from './addons/passes.mjs';
+import { addonViews, extendElements } from './addons/views.mjs';
+import { addonGeometry, extendLines } from './addons/geometry.mjs';
+import { addonLoaders } from './addons/loaders.mjs';
 import { coreGaps, extendCoreGaps } from './core_gaps.mjs';
 import { coreExtra, extendCoreExtra } from './core_extra.mjs';
 import { modelingIO, extendModelingIO } from './modeling_io.mjs';
@@ -257,6 +263,11 @@ bindings.push(...coreGaps);
 extendCoreGaps(bindings);
 bindings.push(...coreExtra);
 extendCoreExtra(bindings);
+
+bindings.push(...addonControls, ...addonScene, ...addonPasses, ...addonViews, ...addonGeometry, ...addonLoaders);
+const extendWith = (type, methods) => bindings.find(binding => binding.type === type).methods.push(...methods);
+extendElements(extendWith);
+extendLines(extendWith);
 
 extendDSL(bindings);
 extendErgonomics(bindings);

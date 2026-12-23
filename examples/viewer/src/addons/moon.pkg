@@ -1,0 +1,13 @@
+import {
+  "mizchi/three",
+  "moonbitlang/async/js_async",
+  "moonbitlang/core/math",
+}
+
+supported_targets = "js"
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)

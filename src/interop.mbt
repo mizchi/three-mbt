@@ -13,6 +13,10 @@ fn[T] js_value(value : T) -> JsValue = "%identity"
 fn[T] js_cast(value : JsValue) -> T = "%identity"
 
 ///|
+extern "js" fn js_undefined() -> JsValue =
+  #| () => undefined
+
+///|
 extern "js" fn js_is_null(value : JsValue) -> Bool =
   #| value => value == null
 
@@ -34,6 +38,16 @@ fn[T] Nullable::to_option(self : Nullable[T]) -> T? {
 fn[T] Nullable::from_option(value : T?) -> Nullable[T] {
   match value {
     None => js_cast(js_null())
+    Some(value) => js_cast(js_value(value))
+  }
+}
+
+///|
+/// An omitted optional argument. Unlike null, undefined selects the default value
+/// of a JavaScript parameter.
+fn[T] Nullable::from_argument(value : T?) -> Nullable[T] {
+  match value {
+    None => js_cast(js_undefined())
     Some(value) => js_cast(js_value(value))
   }
 }

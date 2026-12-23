@@ -24,7 +24,7 @@ test('core forwarding methods exist in the pinned three.js runtime', () => {
 
 test('static module exports and material property types match the contract', () => {
   for (const binding of bindings) {
-    for (const method of binding.methods.filter(m => m.static)) {
+    for (const method of binding.methods.filter(m => m.static && !m.module)) {
       assert.equal(typeof statics[`${binding.type}_${method.name}`], 'function');
     }
     if (!binding.type.endsWith('Material') || !THREE[binding.type]) continue;
@@ -39,6 +39,17 @@ test('static module exports and material property types match the contract', () 
     instance.dispose();
   }
 });
+test('generated add-on modules load without a DOM and export every method that uses them', async () => {
+  const { exports, files } = JSON.parse(readFileSync(new URL('../../js/package.json', import.meta.url), 'utf8'));
+  const missing = [];
+  for (const { type, methods } of bindings) for (const { name, module } of methods.filter(method => method.module)) {
+    assert.ok(files.includes(`${module}.js`), module);
+    const companion = await import(new URL(exports[`./${module}`], new URL('../../js/', import.meta.url)));
+    if (typeof companion[`${type}_${name}`] !== 'function') missing.push(`${type}::${name} (${module})`);
+  }
+  assert.deepEqual(missing, []);
+});
+
 test('every generated factory resolves to an export of its companion module', async () => {
   const { exports } = JSON.parse(readFileSync(new URL('../../js/package.json', import.meta.url), 'utf8'));
   const missing = [];

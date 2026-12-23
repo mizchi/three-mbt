@@ -118,11 +118,52 @@ the companion's export map in both development and production.
 | Placement and baking | `OBB`, `Octree`, `Capsule`, `ConvexHull`, `HullFace`, typed collision results, `MeshSurfaceSampler`, `bake_flow_geometry`, `bake_flow_instance_geometry`, `bake_mesh_geometry`, `bake_mesh_hierarchy` |
 | Export and mesh interchange | `GLTFExporter`, `GLTFExportOptions`, `OBJExporter`, `OBJMTLExporter`, `TexturePaths`, `STLExporter`, `OBJLoader`, `MTLLoader`, `MTLMaterialCreator`, `STLLoader`, `PLYLoader`, `PLYExporter`, `ThreeMFLoader`, `USDLoader`, `USDZExporter`, `DRACOExporter`, `ExportError` |
 | Shader and texture editing | `ShaderDefines`, `ShaderProgram`, `RenderContext`, `Source`, `TextureMipLevel`, render callbacks, RGBA partial updates and manual mipmaps |
+| Add-ons | See [Add-ons](#add-ons) for the remaining `three/addons` modules: controls, passes, effects, scene objects, loaders, HTML and SVG views, line segments, knots, and utilities |
 
 The bindings cover common operations on the main classes, not the entire three.js API.
 WebGPU/TSL, audio, and XR are outside the current scope.
 glTF plugins expose typed hooks and selected parser/writer operations.
 See [`src/pkg.generated.mbti`](src/pkg.generated.mbti) for the public API.
+
+## Add-ons
+
+Every `three/addons` module that works with `WebGLRenderer` in a browser has a binding.
+`docs/type-audit.md` lists the modules without one, with the reason for each.
+
+| Area | Types |
+| --- | --- |
+| Controls | `DragControls`, `FirstPersonControls`, `FlyControls`, `TrackballControls`, `ArcballControls` |
+| Passes | `AfterimagePass`, `BloomPass`, `ClearPass`, `CubeTexturePass`, `DotScreenPass`, `FilmPass`, `FXAAPass`, `GlitchPass`, `HalftonePass`, `LUTPass`, `MaskPass`, `ClearMaskPass`, `RenderPixelatedPass`, `RenderTransitionPass`, `SAOPass`, `SSAOPass`, `SSRPass`, `SSAARenderPass`, `TAARenderPass`, `SavePass`, `TexturePass`, and `AddonShader` for the shader library |
+| Effects | `AnaglyphEffect`, `AsciiEffect`, `OutlineEffect`, `ParallaxBarrierEffect`, `StereoEffect` |
+| Scene objects | `Reflector`, `Refractor`, `Water`, `Water2`, `Sky`, `Lensflare`, `GroundedSkybox`, `MarchingCubes`, `ShadowMesh`, `RoomEnvironment`, `DebugEnvironment`, `ColorEnvironment`, `RollerCoasterGeometry` and its companions |
+| Light and shadow | `CSM`, `LightProbeGrid`, `LightProbeGenerator`, `ProgressiveLightMap`, `RectAreaLightHelper`, `LightProbeHelper`, `ShadowMapViewer` |
+| Simulation and animation | `GPUComputationRenderer`, `ConvexObjectBreaker`, `MorphAnimMesh`, `MorphBlendMesh`, `MD2Character`, `TubePainter`, `Volume`, `VolumeSlice` |
+| HTML and SVG | `CSS2DRenderer`, `CSS3DRenderer`, `SVGRenderer`, `HTMLMesh`, `InteractiveGroup`, `InteractionManager` |
+| Lines and geometry | `LineSegments2`, `LineSegmentsGeometry`, `Wireframe`, `BoxLineGeometry`, `TeapotGeometry`, `ParametricFunctions`, `TorusKnot` and 13 more curves |
+| Loaders | `AMFLoader`, `DDSLoader`, `GCodeLoader`, `HDRCubeTextureLoader`, `IESLoader`, `KMZLoader`, `KTXLoader`, `LDrawLoader`, `LUT3dlLoader`, `LUTCubeLoader`, `LUTImageLoader`, `LWOLoader`, `MD2Loader`, `MDDLoader`, `NRRDLoader`, `PCDLoader`, `PDBLoader`, `PVRLoader`, `TDSLoader`, `TGALoader`, `TIFFLoader`, `UltraHDRLoader`, `VOXLoader`, `VRMLLoader`, `VTKLoader`, `XYZLoader` |
+| Color and utilities | `Lut`, `ColorConverter`, `ColorSpaces`, `ColorUtils`, `CameraUtils`, `GeometryUtils`, `SortUtils`, `AnimationClipCreator`, `SceneOptimizer`, `ViewHelper`, `TextureHelper` |
+
+Options are labelled arguments, and an omitted one keeps the three.js default:
+
+```moonbit
+let table = @three.LUTCubeLoader().load("grade.cube")
+composer.add_pass(@three.LUTPass(lut=table.texture(), intensity=0.8).as_pass())
+
+let drag = @three.DragControls([mesh.as_object3d()], camera, canvas)
+let subscription = drag.on_drag_end(target => save(target.position()))
+```
+
+These modules live in seven companion modules, `@mizchi/three-mbt/addon-*`, that the
+bindings import. Bundlers keep only the add-ons that a program reaches.
+
+Some add-ons have limits that come from three.js r185:
+
+- `CSM` replaces shared shader chunks for the whole page. Create it before any lit material
+  compiles, and do not combine it with `LightProbeGrid`.
+- `ReflectorForSSRPass` clips everything below y = 0 from its reflection.
+- `BloomPass` only updates the composer buffers, so another pass must follow it.
+- `VTKLoader` and `LWOLoader` are deprecated upstream and will be removed in r194 and r195.
+- `AMFLoader`, `KMZLoader`, XML-based VTK files, and `Lut::create_canvas` need a browser.
 
 ## Type definition audit
 
@@ -141,8 +182,8 @@ serves through `as_*()`: JavaScript dispatch still runs the subclass implementat
 states the reason for each one, such as type brands, WebGPU-only members, or the internal
 render targets of a pass, and the audit fails when an entry no longer applies.
 Explicit typed facades are counted against their upstream contract. Removed math methods still present in the
-`.d.ts` files are marked unavailable. WebGPU/TSL, audio/XR, and addons without imports or existing facades remain
-outside the class coverage scope. Namespace functions have a separate count.
+`.d.ts` files are marked unavailable. Every `three/addons` module and each of its exports is either bound or
+listed with a reason, and the audit fails for a module that has neither. Namespace functions have a separate count.
 
 The runtime takes precedence where the type definitions disagree: for example,
 `Ray::distance_to_plane()` returns `Double?` for missed intersections. A base

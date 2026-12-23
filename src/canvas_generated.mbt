@@ -22,3 +22,6 @@ pub extern "js" fn Canvas::remove(self : Canvas) -> Unit =
 
 ///|
 pub fn Canvas::as_texture_image(self : Canvas) -> TextureImage = "%identity"
+
+///|
+pub fn Canvas::as_html_element(self : Canvas) -> HtmlElement = "%identity"

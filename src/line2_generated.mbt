@@ -41,6 +41,9 @@ pub extern "js" fn Line2::set_material(
   #| (self, value) => { self.material = value; }
 
 ///|
+pub fn Line2::as_line_segments2(self : Line2) -> LineSegments2 = "%identity"
+
+///|
 pub extern "js" fn Line2::cast_shadow(self : Line2) -> Bool =
   #| (self) => self.castShadow
 

@@ -20,3 +20,16 @@ pub extern "js" fn EXRExportOptions::set_data_type(
   value : HDRDataType,
 ) -> Unit =
   #| (self, value) => { self.type = value; }
+
+///|
+pub extern "js" fn EXRExportOptions::compression(
+  self : EXRExportOptions,
+) -> EXRCompression =
+  #| (self) => self.compression
+
+///|
+pub extern "js" fn EXRExportOptions::set_compression(
+  self : EXRExportOptions,
+  value : EXRCompression,
+) -> Unit =
+  #| (self, value) => { self.compression = value; }
