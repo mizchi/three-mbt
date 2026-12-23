@@ -55,6 +55,7 @@ test('MoonBit builds a finite, low-poly character with distinct anatomical parts
 });
 
 test('viewer renders, orbits, resets, and switches to wireframe without errors', async ({ page }) => {
+  test.slow(); // Software rendering takes up to 0.3 s per frame, and every action waits for frames.
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const canvas = page.getByRole('img', { name: 'Interactive low-poly mouse model' });
