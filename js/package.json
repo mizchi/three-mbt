@@ -34,6 +34,7 @@
     "./parametric": "./parametric.js",
     "./topology": "./topology.js",
     "./csg": "./csg.js",
+    "./core-extra": "./core-extra.js",
     "./react-three-fiber": "./react-three-fiber.js"
   },
   "files": [
@@ -71,6 +72,7 @@
     "topology-edit.js",
     "topology-bevel.js",
     "csg.js",
+    "core-extra.js",
     "csg-geometry.js",
     "topology-graph.js",
     "react-three-fiber.js"

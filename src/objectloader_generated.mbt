@@ -70,3 +70,41 @@ pub async fn ObjectLoader::parse_json_string(
     error => raise LoadError((error : Error).to_string())
   }
 }
+
+///|
+extern "js" fn ObjectLoader::ffi_parse_json_sync(
+  self : ObjectLoader,
+  json : String,
+) -> JsResult[Object3D] =
+  #| (self, json) => { try { return { ok: true, value: (() => self.parse(JSON.parse(json)))() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+/// Returns before external images finish loading. parse_json() waits for them.
+pub fn ObjectLoader::parse_json_sync(
+  self : ObjectLoader,
+  json : Json,
+) -> Object3D raise LoadError {
+  match self.ffi_parse_json_sync(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise LoadError(message)
+  }
+}
+
+///|
+extern "js" fn ObjectLoader::ffi_parse_json_sync_string(
+  self : ObjectLoader,
+  text : String,
+) -> JsResult[Object3D] =
+  #| (self, text) => { try { return { ok: true, value: (() => self.parse(JSON.parse(text)))() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+/// Returns before external images finish loading. parse_json() waits for them.
+pub fn ObjectLoader::parse_json_sync_string(
+  self : ObjectLoader,
+  text : String,
+) -> Object3D raise LoadError {
+  match self.ffi_parse_json_sync_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise LoadError(message)
+  }
+}

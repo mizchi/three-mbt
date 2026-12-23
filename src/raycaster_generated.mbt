@@ -112,3 +112,15 @@ pub extern "js" fn Raycaster::set_points_threshold(
   threshold : Double,
 ) -> Unit =
   #| (self, threshold) => { self.params.Points.threshold = threshold; }
+
+///|
+pub extern "js" fn Raycaster::line2_threshold(self : Raycaster) -> Double =
+  #| (self) => (self.params.Line2?.threshold ?? 0)
+
+///|
+/// Extra pick width for Line2 and LineSegments2.
+pub extern "js" fn Raycaster::set_line2_threshold(
+  self : Raycaster,
+  value : Double,
+) -> Unit =
+  #| (self, value) => { self.params.Line2 = { ...self.params.Line2, threshold: value }; }

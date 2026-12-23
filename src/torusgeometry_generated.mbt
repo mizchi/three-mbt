@@ -24,6 +24,40 @@ pub extern "js" fn TorusGeometry::arc(
 ) -> TorusGeometry = "TorusGeometry_arc"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn TorusGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[TorusGeometry] = "torusGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn TorusGeometry::from_json(
+  json : Json,
+) -> TorusGeometry raise SerializationError {
+  match TorusGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn TorusGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[TorusGeometry] = "torusGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn TorusGeometry::from_json_string(
+  text : String,
+) -> TorusGeometry raise SerializationError {
+  match TorusGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn TorusGeometry::as_buffer_geometry(
   self : TorusGeometry,
 ) -> BufferGeometry = "%identity"

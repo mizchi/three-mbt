@@ -5,6 +5,25 @@
 pub type PropertyBinding
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn PropertyBinding::ffi_create_PropertyBinding(
+  root : Object3D,
+  path : String,
+) -> JsResult[PropertyBinding] = "propertyBinding"
+
+///|
+/// Raises when the path is not a valid track name. A missing node is reported by bind().
+pub fn PropertyBinding::PropertyBinding(
+  root : Object3D,
+  path : String,
+) -> PropertyBinding raise AnimationError {
+  match PropertyBinding::ffi_create_PropertyBinding(root, path).into_result() {
+    Ok(value) => value
+    Err(message) => raise AnimationError(message)
+  }
+}
+
+///|
 #module("@mizchi/three-mbt/statics")
 pub extern "js" fn PropertyBinding::sanitize_node_name(name : String) -> String = "PropertyBinding_sanitize_node_name"
 
@@ -30,3 +49,61 @@ extern "js" fn PropertyBinding::ffi_find_node(
 pub fn PropertyBinding::find_node(root : Object3D, name : String) -> Object3D? {
   PropertyBinding::ffi_find_node(root, name).to_option()
 }
+
+///|
+pub extern "js" fn PropertyBinding::path(self : PropertyBinding) -> String =
+  #| (self) => self.path
+
+///|
+pub extern "js" fn PropertyBinding::track_name(
+  self : PropertyBinding,
+) -> TrackName =
+  #| (self) => self.parsedPath
+
+///|
+extern "js" fn PropertyBinding::ffi_node(
+  self : PropertyBinding,
+) -> Nullable[Object3D] =
+  #| (self) => self.node
+
+///|
+pub fn PropertyBinding::node(self : PropertyBinding) -> Object3D? {
+  self.ffi_node().to_option()
+}
+
+///|
+pub extern "js" fn PropertyBinding::root_node(
+  self : PropertyBinding,
+) -> Object3D =
+  #| (self) => self.rootNode
+
+///|
+/// Resolves the node and property now instead of on first access.
+pub extern "js" fn PropertyBinding::bind(self : PropertyBinding) -> Unit =
+  #| (self) => self.bind()
+
+///|
+pub extern "js" fn PropertyBinding::unbind(self : PropertyBinding) -> Unit =
+  #| (self) => self.unbind()
+
+///|
+extern "js" fn PropertyBinding::ffi_get_values(
+  self : PropertyBinding,
+) -> Nullable[FixedArray[Double]] =
+  #| (self) => { const values = []; self.getValue(values, 0); const numbers = values.length > 1 ? values.filter(value => typeof value !== "string") : values; return numbers.length && numbers.every(value => typeof value === "number" || typeof value === "boolean") ? numbers.map(Number) : null; }
+
+///|
+/// Booleans read as 0 or 1 and Euler angles without their order. None for unresolved or non-numeric properties.
+pub fn PropertyBinding::get_values(
+  self : PropertyBinding,
+) -> FixedArray[Double]? {
+  self.ffi_get_values().to_option()
+}
+
+///|
+/// False when the property is unresolved, non-numeric or longer than values.
+pub extern "js" fn PropertyBinding::set_values(
+  self : PropertyBinding,
+  values : FixedArray[Double],
+) -> Bool =
+  #| (self, values) => { const current = []; self.getValue(current, 0); const count = current.filter(value => typeof value === "number" || typeof value === "boolean").length; if (count === 0 || values.length < count) return false; self.setValue(typeof current[0] === "boolean" ? values.map(value => value !== 0) : values.slice(0, count), 0); return true; }

@@ -177,3 +177,34 @@ pub extern "js" fn WebGLRenderTarget::copy(
   source : WebGLRenderTarget,
 ) -> WebGLRenderTarget =
   #| (self, source) => self.copy(source)
+
+///|
+pub fn WebGLRenderTarget::as_event_dispatcher(
+  self : WebGLRenderTarget,
+) -> EventDispatcher = "%identity"
+
+///|
+pub extern "js" fn WebGLRenderTarget::multiview(
+  self : WebGLRenderTarget,
+) -> Bool =
+  #| (self) => self.multiview
+
+///|
+pub extern "js" fn WebGLRenderTarget::set_multiview(
+  self : WebGLRenderTarget,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.multiview = value; }
+
+///|
+pub extern "js" fn WebGLRenderTarget::use_array_depth_texture(
+  self : WebGLRenderTarget,
+) -> Bool =
+  #| (self) => self.useArrayDepthTexture
+
+///|
+pub extern "js" fn WebGLRenderTarget::set_use_array_depth_texture(
+  self : WebGLRenderTarget,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.useArrayDepthTexture = value; }

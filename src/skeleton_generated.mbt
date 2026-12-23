@@ -122,3 +122,45 @@ pub fn Skeleton::to_json_string(
     Err(message) => raise SerializationError(message)
   }
 }
+
+///|
+extern "js" fn Skeleton::ffi_from_json(
+  self : Skeleton,
+  json : String,
+  bones : FixedArray[Bone],
+) -> JsResult[Skeleton] =
+  #| (self, json, bones) => { try { return { ok: true, value: (() => { const data = JSON.parse(json), byId = Object.fromEntries(bones.map(bone => [bone.uuid, bone])); for (const id of data.bones) if (!byId[id]) throw new Error("No bone with UUID " + id); self.bones = []; self.boneInverses = []; return self.fromJSON(data, byId); })() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+/// Replaces this skeleton. Bones are matched by UUID; a missing bone raises.
+pub fn Skeleton::from_json(
+  self : Skeleton,
+  json : Json,
+  bones : FixedArray[Bone],
+) -> Skeleton raise SerializationError {
+  match self.ffi_from_json(json.stringify(), bones).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+extern "js" fn Skeleton::ffi_from_json_string(
+  self : Skeleton,
+  text : String,
+  bones : FixedArray[Bone],
+) -> JsResult[Skeleton] =
+  #| (self, text, bones) => { try { return { ok: true, value: (() => { const data = JSON.parse(text), byId = Object.fromEntries(bones.map(bone => [bone.uuid, bone])); for (const id of data.bones) if (!byId[id]) throw new Error("No bone with UUID " + id); self.bones = []; self.boneInverses = []; return self.fromJSON(data, byId); })() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+/// Replaces this skeleton. Bones are matched by UUID; a missing bone raises.
+pub fn Skeleton::from_json_string(
+  self : Skeleton,
+  text : String,
+  bones : FixedArray[Bone],
+) -> Skeleton raise SerializationError {
+  match self.ffi_from_json_string(text, bones).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}

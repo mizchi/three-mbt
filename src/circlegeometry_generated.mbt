@@ -21,6 +21,40 @@ pub extern "js" fn CircleGeometry::arc(
 ) -> CircleGeometry = "CircleGeometry_arc"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn CircleGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[CircleGeometry] = "circleGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn CircleGeometry::from_json(
+  json : Json,
+) -> CircleGeometry raise SerializationError {
+  match CircleGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn CircleGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[CircleGeometry] = "circleGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn CircleGeometry::from_json_string(
+  text : String,
+) -> CircleGeometry raise SerializationError {
+  match CircleGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn CircleGeometry::as_buffer_geometry(
   self : CircleGeometry,
 ) -> BufferGeometry = "%identity"

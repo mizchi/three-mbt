@@ -63,3 +63,19 @@ fn[T] JsResult::into_result(self : JsResult[T]) -> Result[T, String] {
     Err(js_result_error(raw))
   }
 }
+
+///|
+extern "js" fn js_ok(value : JsValue) -> JsValue =
+  #| value => ({ ok: true, value })
+
+///|
+extern "js" fn js_error(error : String) -> JsValue =
+  #| error => ({ ok: false, error })
+
+///|
+fn[T] JsResult::from_result(value : Result[T, String]) -> JsResult[T] {
+  match value {
+    Ok(value) => js_cast(js_ok(js_value(value)))
+    Err(error) => js_cast(js_error(error))
+  }
+}

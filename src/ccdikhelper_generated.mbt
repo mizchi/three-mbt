@@ -5,11 +5,59 @@
 pub type CCDIKHelper
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+pub extern "js" fn CCDIKHelper::CCDIKHelper(
+  mesh : SkinnedMesh,
+  chains : FixedArray[IKChain],
+  sphere_size : Double,
+) -> CCDIKHelper = "cCDIKHelper"
+
+///|
 pub fn CCDIKHelper::as_object3d(self : CCDIKHelper) -> Object3D = "%identity"
 
 ///|
 pub extern "js" fn CCDIKHelper::dispose(self : CCDIKHelper) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn CCDIKHelper::root(self : CCDIKHelper) -> SkinnedMesh =
+  #| (self) => self.root
+
+///|
+pub extern "js" fn CCDIKHelper::chains(
+  self : CCDIKHelper,
+) -> FixedArray[IKChain] =
+  #| (self) => self.iks.slice()
+
+///|
+pub extern "js" fn CCDIKHelper::target_material(
+  self : CCDIKHelper,
+) -> MeshBasicMaterial =
+  #| (self) => self.targetSphereMaterial
+
+///|
+pub extern "js" fn CCDIKHelper::effector_material(
+  self : CCDIKHelper,
+) -> MeshBasicMaterial =
+  #| (self) => self.effectorSphereMaterial
+
+///|
+pub extern "js" fn CCDIKHelper::link_material(
+  self : CCDIKHelper,
+) -> MeshBasicMaterial =
+  #| (self) => self.linkSphereMaterial
+
+///|
+pub extern "js" fn CCDIKHelper::line_material(
+  self : CCDIKHelper,
+) -> LineBasicMaterial =
+  #| (self) => self.lineMaterial
+
+///|
+pub extern "js" fn CCDIKHelper::sphere_geometry(
+  self : CCDIKHelper,
+) -> SphereGeometry =
+  #| (self) => self.sphereGeometry
 
 ///|
 pub extern "js" fn CCDIKHelper::cast_shadow(self : CCDIKHelper) -> Bool =

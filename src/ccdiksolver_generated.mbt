@@ -59,3 +59,9 @@ pub extern "js" fn CCDIKSolver::create_helper(
 ///|
 pub extern "js" fn CCDIKSolver::mesh(self : CCDIKSolver) -> SkinnedMesh =
   #| (self) => self.mesh
+
+///|
+pub extern "js" fn CCDIKSolver::chains(
+  self : CCDIKSolver,
+) -> FixedArray[IKChain] =
+  #| (self) => self.iks.slice()

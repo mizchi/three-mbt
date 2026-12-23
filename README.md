@@ -96,18 +96,18 @@ the companion's export map in both development and production.
 | Area | Supported types |
 | --- | --- |
 | Math | `Vector2/3/4`, `Euler`, `Quaternion`, `Matrix2/3/4`, `Color`, `ColorHSL`, `Box2/3`, `Line3`, `Triangle`, `Sphere`, `Plane`, `Ray`, `Frustum`, `FrustumArray`, `Spherical`, `Cylindrical`, `SphericalHarmonics3` |
-| Scene graph | `Object3D`, `Group`, `Scene`, `Layers`, `UserData`, `EventSubscription`, `LOD` |
+| Scene graph | `Object3D`, `Group`, `Scene`, `Layers`, `UserData`, `EventSubscription`, `LOD`, `EventDispatcher`, `DispatchedEvent` |
 | Cameras | `Camera`, `PerspectiveCamera`, `OrthographicCamera`, `CubeCamera`, `ArrayCamera`, `StereoCamera`, `CameraView` |
 | Geometry | `BufferGeometry`, `BufferAttribute`, and the `Box`, `Plane`, `Sphere`, `Cylinder`, `Cone`, `Torus`, `TorusKnot`, `Circle`, `Ring`, `Icosahedron`, `Capsule`, `Edges`, `Wireframe`, `Polyhedron`, `Tetrahedron`, `Octahedron`, `Dodecahedron` Geometry classes |
 | Materials | `MeshBasic/Standard/Physical/Phong/Lambert/Normal/Toon/Matcap/Depth/DistanceMaterial`, `ShadowMaterial`, `LineBasicMaterial`, `LineDashedMaterial`, `PointsMaterial`, `SpriteMaterial`, `ShaderMaterial`, `RawShaderMaterial`, `Uniforms` |
 | Objects | `Mesh`, `SkinnedMesh`, `Bone`, `Skeleton`, `InstancedMesh`, `BatchedMesh`, `Line2`, `LineGeometry`, `LineMaterial`, `Line`, `LineSegments`, `LineLoop`, `Points`, `Sprite` |
 | Lights and environment | `AmbientLight`, `DirectionalLight`, `PointLight`, `SpotLight`, `HemisphereLight`, `RectAreaLight`, `LightProbe`, `LightShadow`, `Fog`, `FogExp2`, `PMREMGenerator` |
-| Textures and rendering | `Texture`, `DataTexture`, `CanvasTexture`, `CubeTexture`, `DepthTexture`, `Data3DTexture`, `DataArrayTexture`, `Video`, `VideoTexture`, `WebGLRenderer`, `WebGLRenderTarget`, `WebGLCubeRenderTarget`, `RendererInfo`, `RendererCapabilities`, `Canvas` |
-| Loaders | `ObjectLoader`, `BufferGeometryLoader`, `MaterialLoader`, `AnimationLoader`, `FileLoader`, `Loader`, `RequestHeaders`, `TextureDictionary`, `GLTFLoader`, `GLTF`, `TextureLoader`, `CubeTextureLoader`, `HDRLoader`, `EXRLoader`, `LoadingManager`, `DRACOLoader`, `KTX2Loader`, `LoaderUtils`, Meshopt decoder integration |
-| Animation | `AnimationMixer`, `AnimationClip`, `AnimationAction`, `Number/Vector/Quaternion/Color/Boolean/StringKeyframeTrack`, `AnimationObjectGroup`, `PropertyBinding`, `TrackName`, `clone_skinned` |
-| Controls and helpers | `Raycaster`, `Intersection`, `OrbitControls`, `MapControls`, `TransformControls`, `PointerLockControls`, `Timer`, `Axes/Grid/PolarGrid/Box/CameraHelper`, `ArrowHelper`, `SkeletonHelper`, `Box3Helper`, `PlaneHelper`, light helpers |
-| Post-processing | `EffectComposer`, `Pass`, `RenderPass`, `OutputPass`, `UnrealBloomPass`, `OutlinePass` |
-| Dynamic geometry | `PackedBufferAttribute`, signed/unsigned integer and half-float buffer attributes, `InstancedInterleavedBuffer`, `InstancedBufferGeometry`, `InstancedBufferAttribute`, `InterleavedBuffer`, `InterleavedBufferAttribute`, geometry merge/weld utilities |
+| Textures and rendering | `Texture`, `DataTexture`, `CanvasTexture`, `CubeTexture`, `DepthTexture`, `Data3DTexture`, `DataArrayTexture`, `Video`, `VideoTexture`, `WebGLRenderer`, `WebGLRenderTarget`, `WebGLCubeRenderTarget`, `RendererInfo`, `RendererCapabilities`, `Canvas`, `CompressedTexture`, `CompressedArrayTexture`, `CompressedCubeTexture`, `CubeDepthTexture`, `VideoFrameTexture`, `HTMLTexture`, `ExternalTexture`, `TextureImage`, `GLContext`, `GLBuffer`, `GLTexture` |
+| Loaders | `ObjectLoader`, `BufferGeometryLoader`, `MaterialLoader`, `AnimationLoader`, `FileLoader`, `Loader`, `RequestHeaders`, `TextureDictionary`, `GLTFLoader`, `GLTF`, `TextureLoader`, `CubeTextureLoader`, `HDRLoader`, `EXRLoader`, `LoadingManager`, `DRACOLoader`, `KTX2Loader`, `LoaderUtils`, Meshopt decoder integration, `ImageLoader`, `ImageBitmapLoader`, `DataTextureLoader`, `CompressedTextureLoader`, `GLTFParser` |
+| Animation | `AnimationMixer`, `AnimationClip`, `AnimationAction`, `Number/Vector/Quaternion/Color/Boolean/StringKeyframeTrack`, `AnimationObjectGroup`, `PropertyBinding`, `TrackName`, `clone_skinned`, `PropertyMixer` |
+| Controls and helpers | `Raycaster`, `Intersection`, `OrbitControls`, `MapControls`, `TransformControls`, `PointerLockControls`, `Timer`, `Axes/Grid/PolarGrid/Box/CameraHelper`, `ArrowHelper`, `SkeletonHelper`, `Box3Helper`, `PlaneHelper`, light helpers, `Controls` |
+| Post-processing | `EffectComposer`, `Pass`, `RenderPass`, `OutputPass`, `UnrealBloomPass`, `OutlinePass`, `FullScreenQuad`, custom passes and renderer effects |
+| Dynamic geometry | `PackedBufferAttribute`, signed/unsigned integer and half-float buffer attributes, `InstancedInterleavedBuffer`, `InstancedBufferGeometry`, `InstancedBufferAttribute`, `InterleavedBuffer`, `InterleavedBufferAttribute`, geometry merge/weld utilities, `GLBufferAttribute` |
 | Curves and shapes | `Curve2/3`, `CurvePath2/3`, Line / Quadratic / Cubic Bezier curves, `CatmullRomCurve3`, `SplineCurve`, `EllipseCurve`, `Path`, `Shape`, `ShapeGeometry`, `ExtrudeGeometry`, `TubeGeometry`, `LatheGeometry` |
 | Utilities | `MathUtils`, `ShapeUtils`, `DataUtils`, `AnimationUtils`, static quaternion and triangle operations |
 | Interpolation | `Interpolant`, `LinearInterpolant`, `DiscreteInterpolant`, `CubicInterpolant`, `QuaternionLinearInterpolant`, `BezierInterpolant` |
@@ -133,9 +133,14 @@ Run `just audit-api` after changing the binding contract or type definitions.
 `just check` verifies that both the bindings and the audit are reproducible.
 
 “Mapped” means that at least one typed MoonBit facade exists for a member name. It does
-not mean every overload, optional parameter, or property setter is supported. Inherited
-methods are counted on the declaring class; concrete subclasses also list their inherited
-constructors. Explicit typed facades are counted against their upstream contract. Removed math methods still present in the
+not mean every overload, optional parameter, or property setter is supported. Methods
+are counted on the declaring class; concrete subclasses also list their inherited
+constructors. “Inherited” marks a member that a subclass redeclares and a base facade
+serves through `as_*()`: JavaScript dispatch still runs the subclass implementation.
+“Excluded” members are deliberately unbound. [`scripts/type-audit-scope.mjs`](scripts/type-audit-scope.mjs)
+states the reason for each one, such as type brands, WebGPU-only members, or the internal
+render targets of a pass, and the audit fails when an entry no longer applies.
+Explicit typed facades are counted against their upstream contract. Removed math methods still present in the
 `.d.ts` files are marked unavailable. WebGPU/TSL, audio/XR, and addons without imports or existing facades remain
 outside the class coverage scope. Namespace functions have a separate count.
 
@@ -870,6 +875,133 @@ Inputs must agree on indexing and attribute layout. three.js may log a diagnosti
 `to_creased_normals(geometry, crease_angle)` follows three.js mutation semantics: non-indexed input can be
 modified in place, while indexed input is expanded. Clone first if the input must remain unchanged.
 
+## Image sources and compressed textures
+
+```moonbit
+// Inside an async function that handles LoadError
+let image = @three.ImageLoader().load("/albedo.png")
+let texture = @three.Texture::from_image(image.as_texture_image())
+let faces = FixedArray::make(6, image.as_texture_image())
+let sky = @three.CubeTexture::from_images(faces)
+
+let level = @three.CompressedMipLevel(dxt1_blocks, 256, 256)
+let packed = @three.CompressedTexture([level], 256, 256, RGB_S3TC_DXT1)
+packed.as_texture().set_min_filter(Linear)
+packed.as_texture().mark_needs_update()
+```
+
+`TextureImage` covers loaded images, `ImageBitmap`, `Canvas`, `Video`, and WebCodecs
+`VideoFrame` values. `Texture::image()` returns `None` for typed-array, compressed, and
+render-target sources. Close bitmaps and video frames after the renderer has uploaded
+them; `VideoFrameTexture::set_frame` schedules the upload for the next render.
+
+Compressed data must already hold the blocks of the chosen format, and the GPU must
+support it: check `renderer.has_extension("WEBGL_compressed_texture_s3tc")` or the
+matching extension. Provide every mip level or use a filter without mipmaps.
+`GLTFExporter::set_texture_utils(WebGLTextureUtils())` and the `USDZExporter` equivalent
+decompress such textures during export; without it, exporting them fails.
+
+`HTMLTexture` draws a DOM element and depends on the experimental HTML-in-Canvas API.
+Creation and disposal are tested; its GPU upload is not, because the test browser lacks that API.
+
+### Custom texture formats
+
+```moonbit
+let loader = @three.DataTextureLoader(bytes => {
+  guard bytes.length() == 16 else {
+    raise @three.LoadError("expected a 2x2 RGBA8 file")
+  }
+  let data = @three.TextureData(bytes, 2, 2)
+  data.set_color_space(SRGB)
+  data
+})
+let swatch = loader.load("/swatch.rgba")
+```
+
+`CompressedTextureLoader` takes a parser that returns `CompressedTextureData`; its
+`load_cube` reads one file per face. An error raised by either parser rejects `load`
+with `LoadError`. The parser receives the complete file.
+
+## GPU buffers and external textures
+
+```moonbit
+let context = renderer.get_context()
+let buffer = context.create_float_buffer(positions, DynamicDraw)
+let attribute = @three.GLBufferAttribute(buffer, GLFloat, 3, vertex_count, false)
+let points = @three.BufferGeometry().set_gl_attribute("position", attribute)
+points.set_bounding_sphere(Some(@three.Sphere(@three.Vector3(0, 0, 0), 10)))
+```
+
+The caller owns `GLBuffer` and deletes it with `context.delete_buffer`. three.js cannot
+read its contents, so sorting and culling need the explicit bounding sphere, and
+CPU operations such as raycasting do not work. `ExternalTexture` samples a `GLTexture`
+created elsewhere on the same context; three.js does not delete it. `renderer.gl_texture(texture)`
+returns the handle that three.js uploaded, or `None` before the first render.
+
+## Renderer options, effects, and custom passes
+
+```moonbit
+let renderer = @three.WebGLRenderer::with_options(
+  canvas~,
+  alpha=true,
+  power_preference=HighPerformance,
+  output_buffer_type=HalfFloat,
+)
+let uniforms = @three.Uniforms()
+let material = @three.ShaderMaterial(vertex_shader, fragment_shader, uniforms)
+let quad = @three.FullScreenQuad(material.as_material())
+let tint = @three.Pass::custom(context => {
+  uniforms.set_texture("source", context.read_buffer().texture())
+  context.renderer().set_render_target(Some(context.write_buffer()))
+  quad.render(context.renderer())
+})
+composer.add_pass(tint)
+```
+
+Draw to `None` instead of the write buffer when `pass.render_to_screen()` is true, which
+the composer sets on its last enabled pass. `set_needs_swap(false)` keeps the read buffer
+for the next pass, and `set_on_resize` receives the drawing-buffer size.
+`renderer.set_effects(passes)` applies passes to every canvas render without a composer;
+it requires `output_buffer_type` `HalfFloat` or `Float`.
+
+`renderer.set_on_shader_error` replaces the console report with a `ShaderErrorInfo`
+holding the logs and sources. `render_buffer_direct` issues a single draw call and is
+valid only inside render callbacks. `BatchedMesh::set_custom_sort` orders the visible
+`BatchedDrawItem` values of a batch.
+
+## Property mixing and custom events
+
+```moonbit
+// Inside a function that handles AnimationError
+let binding = @three.PropertyBinding(root, "Arm.position")
+let mixer = @three.PropertyMixer(binding, BlendNumber, 3)
+mixer.save_original_state()
+mixer.set_incoming([1, 0, 0]) |> ignore
+mixer.accumulate(0, 0.25)
+mixer.apply(0)
+mixer.restore_original_state()
+
+let events = @three.EventDispatcher()
+let subscription = events.on("score", event => println(event.kind()))
+events.dispatch("score", data={ "value": 3 })
+subscription.unsubscribe()
+```
+
+Most animation needs only `AnimationMixer`; these types serve custom blending.
+`PropertyBinding::set_values` returns `false` for unresolved or non-numeric properties
+and for too few values. `as_event_dispatcher()` on objects, geometries, materials, textures,
+render targets, mixers, and controls subscribes to native events such as `dispose`.
+`event.data()` contains only payloads passed to `dispatch`; native events return `None`.
+
+## Restoring geometry, materials, and clips from JSON
+
+Each parametric geometry has `from_json` and `from_json_string` constructors for the
+output of its `to_json`. `ShapeGeometry` and `ExtrudeGeometry` also take the shapes, matched
+by UUID. A different `type` or a missing shape raises `SerializationError`.
+`AnimationClip::from_json`, `Skeleton::from_json`, and `Material::from_json` restore the other
+parts; use `ObjectLoader` for complete scenes. `Material::set_values` and
+`Texture::set_values` assign native three.js names and constants and only log unknown names.
+
 ## Curves and shapes
 
 `Curve2` and `Curve3` separate Vector2 and Vector3 sampling at the type level.
@@ -1065,7 +1197,8 @@ the source's local transform; attach it under the same parent to preserve placem
 
 `Triangle::interpolate_vector2/3/4` interpolates vertex values at a point and returns
 `None` for a degenerate triangle. Static `Triangle::interpolate_attribute2/3/4` takes
-three attribute indices, barycentric weights, and a target vector. Match the attribute
+three attribute indices, barycentric weights, and a target vector; static
+`Triangle::interpolate_points2/3/4` takes the triangle as three points. Match the attribute
 component count to the target vector. `uv_debug` visualizes existing UVs on a browser
 canvas; it does not generate UV coordinates. Use a power-of-two canvas size.
 
@@ -1193,7 +1326,10 @@ Loader plugins support before/after-root hooks (sync or Promise), plus filtered 
 overrides for nodes, meshes, materials, textures, buffer views, and node attachments.
 The predicate returns false to fall back to native loading. Avoid requesting the same
 dependency from its own override, which would recurse. Parser helpers expose typed
-dependencies, definitions, and a JSON snapshot.
+dependencies, definitions, and a JSON snapshot. `get_*` methods run plugins and share
+the cache; `load_*` methods bypass both. `gltf.parser()` stays available after loading:
+`object_association`, `material_association`, and `texture_association` map a loaded
+value to its definition indices.
 
 Exporter plugins provide node/mesh/texture/material hooks and before/after-parse hooks.
 Material hooks can return a Promise. GLTFDefinition's UserData view is live;

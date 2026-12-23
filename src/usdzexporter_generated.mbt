@@ -29,3 +29,11 @@ pub async fn USDZExporter::export_usdz(
     error => raise ExportError((error : Error).to_string())
   }
 }
+
+///|
+/// Required to export compressed textures.
+pub extern "js" fn USDZExporter::set_texture_utils(
+  self : USDZExporter,
+  utils : WebGLTextureUtils,
+) -> Unit =
+  #| (self, utils) => self.setTextureUtils(utils)

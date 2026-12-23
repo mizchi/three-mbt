@@ -32,3 +32,43 @@ pub extern "js" fn DRACOLoader::dispose(self : DRACOLoader) -> DRACOLoader =
 
 ///|
 pub fn DRACOLoader::as_loader(self : DRACOLoader) -> Loader = "%identity"
+
+///|
+extern "js" fn DRACOLoader::ffi_load(
+  self : DRACOLoader,
+  url : String,
+) -> @js_async.Promise[BufferGeometry] =
+  #| (self, url) => Promise.resolve().then(() => self.loadAsync(url))
+
+///|
+pub async fn DRACOLoader::load(
+  self : DRACOLoader,
+  url : String,
+) -> BufferGeometry raise LoadError {
+  try {
+    let value = self.ffi_load(url).wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}
+
+///|
+extern "js" fn DRACOLoader::ffi_parse(
+  self : DRACOLoader,
+  data : Bytes,
+) -> @js_async.Promise[BufferGeometry] =
+  #| (self, data) => Promise.resolve().then(() => new Promise((resolve, reject) => self.parse(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength), resolve, reject)))
+
+///|
+pub async fn DRACOLoader::parse(
+  self : DRACOLoader,
+  data : Bytes,
+) -> BufferGeometry raise LoadError {
+  try {
+    let value = self.ffi_parse(data).wait()
+    value
+  } catch {
+    error => raise LoadError((error : Error).to_string())
+  }
+}

@@ -118,6 +118,35 @@ pub extern "js" fn SkinnedMesh::set_bind_mode(
   #| (self, value) => { self.bindMode = ["attached","detached"][value]; }
 
 ///|
+extern "js" fn SkinnedMesh::ffi_set_bounding_box(
+  self : SkinnedMesh,
+  value : Nullable[Box3],
+) -> Unit =
+  #| (self, value) => { self.boundingBox = value; }
+
+///|
+/// None makes three.js compute it again when needed.
+pub fn SkinnedMesh::set_bounding_box(self : SkinnedMesh, value : Box3?) -> Unit {
+  self.ffi_set_bounding_box(Nullable::from_option(value))
+}
+
+///|
+extern "js" fn SkinnedMesh::ffi_set_bounding_sphere(
+  self : SkinnedMesh,
+  value : Nullable[Sphere],
+) -> Unit =
+  #| (self, value) => { self.boundingSphere = value; }
+
+///|
+/// None makes three.js compute it again when needed.
+pub fn SkinnedMesh::set_bounding_sphere(
+  self : SkinnedMesh,
+  value : Sphere?,
+) -> Unit {
+  self.ffi_set_bounding_sphere(Nullable::from_option(value))
+}
+
+///|
 pub extern "js" fn SkinnedMesh::cast_shadow(self : SkinnedMesh) -> Bool =
   #| (self) => self.castShadow
 

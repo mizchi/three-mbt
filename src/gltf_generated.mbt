@@ -32,3 +32,7 @@ pub extern "js" fn GLTF::animations(self : GLTF) -> FixedArray[AnimationClip] =
 ///|
 pub extern "js" fn GLTF::cameras(self : GLTF) -> FixedArray[Camera] =
   #| (self) => self.cameras.slice()
+
+///|
+pub extern "js" fn GLTF::parser(self : GLTF) -> GLTFParser =
+  #| (self) => self.parser

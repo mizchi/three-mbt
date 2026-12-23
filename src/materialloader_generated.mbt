@@ -97,3 +97,11 @@ pub fn MaterialLoader::create_material_from_type(
     Err(message) => raise LoadError(message)
   }
 }
+
+///|
+/// Restores a custom material type; the factory runs once per material.
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn MaterialLoader::register_material(
+  kind : String,
+  create : () -> Material,
+) -> Unit = "MaterialLoader_register_material"

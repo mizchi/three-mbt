@@ -152,6 +152,38 @@ pub fn InstancedMesh::morph_texture(self : InstancedMesh) -> DataTexture? {
 }
 
 ///|
+extern "js" fn InstancedMesh::ffi_set_bounding_box(
+  self : InstancedMesh,
+  value : Nullable[Box3],
+) -> Unit =
+  #| (self, value) => { self.boundingBox = value; }
+
+///|
+/// None makes three.js compute it again when needed.
+pub fn InstancedMesh::set_bounding_box(
+  self : InstancedMesh,
+  value : Box3?,
+) -> Unit {
+  self.ffi_set_bounding_box(Nullable::from_option(value))
+}
+
+///|
+extern "js" fn InstancedMesh::ffi_set_bounding_sphere(
+  self : InstancedMesh,
+  value : Nullable[Sphere],
+) -> Unit =
+  #| (self, value) => { self.boundingSphere = value; }
+
+///|
+/// None makes three.js compute it again when needed.
+pub fn InstancedMesh::set_bounding_sphere(
+  self : InstancedMesh,
+  value : Sphere?,
+) -> Unit {
+  self.ffi_set_bounding_sphere(Nullable::from_option(value))
+}
+
+///|
 pub extern "js" fn InstancedMesh::cast_shadow(self : InstancedMesh) -> Bool =
   #| (self) => self.castShadow
 

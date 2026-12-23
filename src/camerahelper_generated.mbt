@@ -35,6 +35,21 @@ pub extern "js" fn CameraHelper::set_colors(
   #| (self, frustum, cone, up, target, cross) => self.setColors(frustum, cone, up, target, cross)
 
 ///|
+extern "js" fn CameraHelper::ffi_point_indices(
+  self : CameraHelper,
+  name : String,
+) -> Nullable[FixedArray[Int32]] =
+  #| (self, name) => (Object.hasOwn(self.pointMap, name) ? self.pointMap[name].slice() : null)
+
+///|
+pub fn CameraHelper::point_indices(
+  self : CameraHelper,
+  name : String,
+) -> FixedArray[Int32]? {
+  self.ffi_point_indices(name).to_option()
+}
+
+///|
 pub extern "js" fn CameraHelper::cast_shadow(self : CameraHelper) -> Bool =
   #| (self) => self.castShadow
 

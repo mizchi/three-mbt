@@ -184,6 +184,7 @@ extern "js" fn LightShadow::ffi_map(
   #| (self) => self.map
 
 ///|
+/// Allocated by the renderer on the first shadow pass.
 pub fn LightShadow::map(self : LightShadow) -> WebGLRenderTarget? {
   self.ffi_map().to_option()
 }

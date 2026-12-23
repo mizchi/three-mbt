@@ -70,3 +70,29 @@ pub fn GLTFLoader::unregister(
     Err(message) => raise LoadError(message)
   }
 }
+
+///|
+extern "js" fn GLTFLoader::ffi_draco_loader(
+  self : GLTFLoader,
+) -> Nullable[DRACOLoader] =
+  #| (self) => self.dracoLoader
+
+///|
+pub fn GLTFLoader::draco_loader(self : GLTFLoader) -> DRACOLoader? {
+  self.ffi_draco_loader().to_option()
+}
+
+///|
+extern "js" fn GLTFLoader::ffi_ktx2_loader(
+  self : GLTFLoader,
+) -> Nullable[KTX2Loader] =
+  #| (self) => self.ktx2Loader
+
+///|
+pub fn GLTFLoader::ktx2_loader(self : GLTFLoader) -> KTX2Loader? {
+  self.ffi_ktx2_loader().to_option()
+}
+
+///|
+pub extern "js" fn GLTFLoader::meshopt_enabled(self : GLTFLoader) -> Bool =
+  #| (self) => self.meshoptDecoder !== null

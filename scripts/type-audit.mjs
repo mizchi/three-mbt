@@ -2,7 +2,8 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, relative } from 'node:path';
 import * as THREE from 'three';
 import { bindings } from '../bindings/api.mjs';
-import { parseDeclarations, parseModuleExports, bindingCoverage, inheritConstructors } from './type-audit-lib.mjs';
+import { parseDeclarations, parseModuleExports, bindingCoverage, inheritConstructors, reachableTypes, inheritedBinding } from './type-audit-lib.mjs';
+import { foreignFiles, served, exclusions } from './type-audit-scope.mjs';
 
 const root = resolve('node_modules/@types/three');
 function files(dir) {
@@ -33,6 +34,22 @@ for(const [name,items] of Object.entries(wrappers)) { const entry=coverage.get(n
 for (const [upstream, facade] of [['Curve', 'Curve3'], ['CurvePath', 'CurvePath3'], ['WebGLInfo', 'RendererInfo'], ['WebGLCapabilities', 'RendererCapabilities'], ['RenderTarget', 'WebGLRenderTarget']]) {
   if (coverage.has(facade)) coverage.set(upstream, coverage.get(facade));
 }
+// Another typed entry point serves these members. Stale names must not count as coverage.
+const publicAPI = readFileSync('src/pkg.generated.mbti', 'utf8');
+for (const [name, items] of Object.entries(served)) {
+  const entry = coverage.get(name) ?? new Map();
+  coverage.set(name, entry);
+  for (const [key, bindings] of Object.entries(items)) {
+    if (entry.has(key)) throw Error(`${name}.${key} already has a binding; remove it from type-audit-scope.mjs`);
+    for (const binding of bindings) {
+      const qualified = binding.includes('::') ? binding : `${name}::${binding}`;
+      if (!publicAPI.includes(` ${qualified}(`)) throw Error(`${name}.${key} names an unknown binding: ${qualified}`);
+    }
+    entry.set(key, {kind: 'mapped', bindings});
+  }
+}
+const reachable = reachableTypes(publicAPI);
+const usedExclusions = new Set();
 const addonNames = new Set();
 for (const file of files(resolve('js')).filter(f => f.endsWith('.js'))) {
   const text = readFileSync(file, 'utf8');
@@ -44,12 +61,14 @@ const sources = files(root).filter(f => f.endsWith('.d.ts')).map(file => ({file:
 const all = inheritConstructors(sources.flatMap(({file, text}) => parseDeclarations(text, file)));
 const otherExports = sources.flatMap(({file, text}) => parseModuleExports(text, file));
 const excluded = /^(Audio|AudioListener|AudioAnalyser|AudioContext|PositionalAudio|AudioLoader|WebXR)/;
+const basesByName = new Map();
+for (const {name, file, bases} of all) if (!foreignFiles.some(path => file.startsWith(path))) basesByName.set(name, [...(basesByName.get(name) ?? []), ...bases]);
 const classes = [], outside = [];
 for (const declaration of all) {
   const runtime = THREE[declaration.name];
   const isCore = declaration.file.startsWith('src/') && (typeof runtime === 'function' || coverage.has(declaration.name));
   const selectedAddon = declaration.file.startsWith('examples/') && (addonNames.has(declaration.name) || coverage.has(declaration.name));
-  if ((!isCore && !selectedAddon) || excluded.test(declaration.name)) {
+  if ((!isCore && !selectedAddon) || excluded.test(declaration.name) || foreignFiles.some(path => declaration.file.startsWith(path))) {
     outside.push({name: declaration.name, file: declaration.file});
     continue;
   }
@@ -65,14 +84,28 @@ for (const declaration of all) {
       const key = member.name === '[Symbol.iterator]' ? Symbol.iterator : member.name;
       runtimePresent = typeof owner?.[key] === 'function';
     }
-    return {...member, runtimePresent,
-      status: runtimePresent === false ? 'unavailable' : mapped?.get(member.key)?.kind ?? 'missing',
-      bindings: mapped?.get(member.key)?.bindings ?? []};
+    const described = {...member, runtimePresent};
+    if (runtimePresent === false) return {...described, status: 'unavailable', bindings: mapped?.get(member.key)?.bindings ?? []};
+    if (mapped?.has(member.key)) return {...described, status: mapped.get(member.key).kind, bindings: mapped.get(member.key).bindings};
+    const brand = exclusions.find(rule => rule.matches?.(member));
+    const inherited = !brand && inheritedBinding(declaration.name, member.key, basesByName, coverage, reachable);
+    if (inherited) return {...described, status: inherited.kind === 'mapped' ? 'inherited' : inherited.kind, bindings: inherited.bindings};
+    const rule = brand ?? exclusions.find(rule => rule.members.get(declaration.name)?.includes(member.key));
+    if (!rule) return {...described, status: 'missing', bindings: []};
+    usedExclusions.add(`${declaration.name}.${member.key}`);
+    return {...described, status: 'excluded', exclusion: rule.id, bindings: []};
   })});
 }
+for (const rule of exclusions) for (const [name, keys] of rule.members) for (const key of keys) {
+  if (!usedExclusions.has(`${name}.${key}`)) throw Error(`Stale exclusion in type-audit-scope.mjs: ${name}.${key} (${rule.id})`);
+}
 classes.sort((a, b) => a.name.localeCompare(b.name));
-const counts = {classes: classes.length, boundClasses: classes.filter(c => c.bound).length, mapped: 0, partial: 0, missing: 0, unavailable: 0};
-for (const c of classes) for (const m of c.members) counts[m.status]++;
+const counts = {classes: classes.length, boundClasses: classes.filter(c => c.bound).length, mapped: 0, inherited: 0, partial: 0, missing: 0, excluded: 0, unavailable: 0};
+const exclusionCounts = Object.fromEntries(exclusions.map(rule => [rule.id, 0]));
+for (const c of classes) for (const m of c.members) {
+  counts[m.status]++;
+  if (m.exclusion) exclusionCounts[m.exclusion]++;
+}
 // MathUtils is a module namespace, not a ClassDeclaration in DefinitelyTyped.
 const namespaces = [{name: 'MathUtils', members: otherExports.filter(e => e.file === 'src/math/MathUtils.d.ts' && ['function', 'value'].includes(e.kind) && e.name !== 'MathUtils').map(e => ({...e,
   status: coverage.get('MathUtils')?.get(`static ${e.name}`)?.kind ?? 'missing',
@@ -99,9 +132,9 @@ for (const [name,dir] of [['SceneUtils','utils'],['SkeletonUtils','utils'],['Web
 }
 const report = {
   versions: {three: JSON.parse(readFileSync('node_modules/three/package.json')).version, types: JSON.parse(readFileSync(root + '/package.json')).version},
-  scope: 'Runtime-exported WebGL core classes, existing core facades, currently imported addon classes and existing addon facades; excludes audio/XR, private/protected members and names with an underscore prefix or suffix. Includes merged local property interfaces. Inherited methods are counted on their declaring class; inherited constructors are reported on concrete subclasses with their original source location.',
-  caveat: 'Mapped means at least one typed facade/overload exists, not full signature compatibility or both getter and setter coverage. Partial means an indirect reference was detected. Unavailable means a math method declared in the types is absent from the pinned runtime. Namespace counts are separate. Other functions, constants, interfaces and structural option objects are inventoried in otherExports, outside class-member counts.',
-  counts, classes, namespaces, outside, otherExports,
+  scope: 'Runtime-exported WebGL core classes, existing core facades, currently imported addon classes and existing addon facades; excludes audio/XR, private/protected members and names with an underscore prefix or suffix. Includes merged local property interfaces. Same-named WebGPU, node-material and transpiler declarations are outside. Inherited methods are counted on their declaring class; inherited constructors are reported on concrete subclasses with their original source location.',
+  caveat: 'Mapped means at least one typed facade/overload exists, not full signature compatibility or both getter and setter coverage; a qualified binding name means another type or an equivalent function serves the member. Inherited means a subclass redeclares a member that a base facade binds and an as_*() conversion reaches. Excluded means deliberately unbound, for the stated reason. Partial means an indirect reference was detected. Unavailable means a math method declared in the types is absent from the pinned runtime. Namespace counts are separate. Other functions, constants, interfaces and structural option objects are inventoried in otherExports, outside class-member counts.',
+  counts, exclusions: exclusions.map(({id, reason}) => ({id, reason, members: exclusionCounts[id]})), classes, namespaces, outside, otherExports,
   knownTypeDifferences: [
     {member: 'NURBSUtils.calcBSplineDerivatives / calcNURBSDerivatives', declared: 'derivative arrays', runtime: 'r185 appends an extra entry and sets homogeneous zero-derivative weights to 1', binding: 'returns orders 0..n and corrects higher homogeneous derivatives to zero before rational conversion'},
     {member: 'NURBSUtils.calcSurfacePoint / calcVolumePoint', declared: 'Vector3 return', runtime: 'void; writes to target', binding: 'validated facade returns the supplied Vector3 target'},
@@ -125,22 +158,24 @@ const report = {
     {member: 'BatchedMesh.getGeometryRangeAt / getBoundingBoxAt / getBoundingSphereAt', declared: 'nullable results for invalid geometry IDs', runtime: 'range lookup throws on invalid/deleted IDs; bounds can retain deleted geometry', binding: 'validate through range lookup and return None for invalid/deleted IDs'},
   ],
 };
-const totals = c => ['mapped', 'partial', 'missing', 'unavailable'].map(status => c.members.filter(m => m.status === status).length);
+const totals = c => ['mapped', 'inherited', 'partial', 'missing', 'excluded', 'unavailable'].map(status => c.members.filter(m => m.status === status).length);
 const md = [
   '# Type definition audit', '', `three.js ${report.versions.three}; @types/three ${report.versions.types}.`, '', report.scope, '', report.caveat, '',
-  `Classes with bindings: ${counts.boundClasses}/${counts.classes}. Member names: ${counts.mapped} mapped, ${counts.partial} partial, ${counts.missing} missing, ${counts.unavailable} unavailable.`, '',
+  `Classes with bindings: ${counts.boundClasses}/${counts.classes}. Member names: ${counts.mapped} mapped, ${counts.inherited} inherited, ${counts.partial} partial, ${counts.missing} missing, ${counts.excluded} excluded, ${counts.unavailable} unavailable.`, '',
   'Run `just audit-api` to regenerate; `just check` rejects stale reports. Signatures, source locations, excluded classes and other exported contracts: [type-audit.json](type-audit.json).', '',
   '## Known type/runtime differences', '',
   ...report.knownTypeDifferences.map(d => `- \`${d.member}\`: types declare ${d.declared}; runtime: ${d.runtime}. MoonBit: ${d.binding}.`), '',
-  '## Class coverage', '', '| Class | Mapped | Partial | Missing | Unavailable |', '| --- | ---: | ---: | ---: | ---: |',
+  '## Excluded members', '', '| Reason | Members |', '| --- | ---: |', ...report.exclusions.map(rule => `| ${rule.reason} | ${rule.members} |`), '',
+  '## Class coverage', '', '| Class | Mapped | Inherited | Partial | Missing | Excluded | Unavailable |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
   ...classes.map(c => `| ${c.name} | ${totals(c).join(' | ')} |`), '',
   '## Namespace coverage', '', ...namespaces.flatMap(n => [
     `### ${n.name}`, '', `${n.members.filter(m => m.status === 'mapped').length}/${n.members.length} exported member names mapped.`, '',
     'Remaining: ' + (n.members.filter(m => m.status !== 'mapped').map(m => '\`' + m.name + '\`').join(', ') || 'none'), '',
   ]),
-  '## Remaining class members', '', ...classes.filter(c => c.members.some(m => m.status !== 'mapped')).flatMap(c => [
-    `### ${c.name}`, '', c.members.filter(m => m.status !== 'mapped').map(m => '\`' + m.key + '\`' + (m.status !== 'missing' ? ` (${m.status})` : '') + (m.deprecated ? ' (deprecated)' : '')).join(', '), '',
-  ]), '',
+  '## Remaining class members', '', 'Members without a label are missing. Excluded and inherited members are listed in the JSON report, except those excluded for a specific class.', '',
+  ...classes.map(c => [c, c.members.filter(m => ['partial', 'missing', 'unavailable'].includes(m.status) || m.status === 'excluded' && m.exclusion !== 'type-brand')])
+    .filter(([, members]) => members.length).flatMap(([c, members]) => [`### ${c.name}`, '', members.map(m => '\`' + m.key + '\`'
+      + (m.status === 'missing' ? '' : ` (${m.status === 'excluded' ? `excluded: ${m.exclusion}` : m.status})`) + (m.deprecated ? ' (deprecated)' : '')).join(', '), '']), '',
 ].join('\n');
 mkdirSync('docs', {recursive: true});
 for (const [file, text] of [['docs/type-audit.json', JSON.stringify(report, null, 2) + '\n'], ['docs/type-audit.md', md]]) {

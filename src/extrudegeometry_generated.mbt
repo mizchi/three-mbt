@@ -12,6 +12,46 @@ pub extern "js" fn ExtrudeGeometry::ExtrudeGeometry(
 ) -> ExtrudeGeometry = "extrudeGeometry"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn ExtrudeGeometry::ffi_create_from_json(
+  json : String,
+  shapes : FixedArray[Shape],
+) -> JsResult[ExtrudeGeometry] = "extrudeGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output. Shapes are matched by UUID.
+pub fn ExtrudeGeometry::from_json(
+  json : Json,
+  shapes : FixedArray[Shape],
+) -> ExtrudeGeometry raise SerializationError {
+  match
+    ExtrudeGeometry::ffi_create_from_json(json.stringify(), shapes).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn ExtrudeGeometry::ffi_create_from_json_string(
+  text : String,
+  shapes : FixedArray[Shape],
+) -> JsResult[ExtrudeGeometry] = "extrudeGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output. Shapes are matched by UUID.
+pub fn ExtrudeGeometry::from_json_string(
+  text : String,
+  shapes : FixedArray[Shape],
+) -> ExtrudeGeometry raise SerializationError {
+  match
+    ExtrudeGeometry::ffi_create_from_json_string(text, shapes).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn ExtrudeGeometry::as_buffer_geometry(
   self : ExtrudeGeometry,
 ) -> BufferGeometry = "%identity"

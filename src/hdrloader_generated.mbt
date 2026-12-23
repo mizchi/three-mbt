@@ -38,3 +38,7 @@ pub extern "js" fn HDRLoader::set_data_type(
 
 ///|
 pub fn HDRLoader::as_loader(self : HDRLoader) -> Loader = "%identity"
+
+///|
+pub extern "js" fn HDRLoader::data_type(self : HDRLoader) -> HDRDataType =
+  #| (self) => self.type

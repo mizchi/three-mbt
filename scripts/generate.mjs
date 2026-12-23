@@ -20,6 +20,11 @@ const publicParameters = (args, defaults) => parameterParts(args).map(arg => {
   const name = arg.split(':')[0].trim();
   return Object.hasOwn(defaults, name) ? arg.replace(name, `${name}?`) + ` = ${defaults[name]}` : arg;
 }).join(', ');
+// Json parameters cross the FFI as text.
+const jsonParameters = (args, jsonArgs = []) => ({
+  ffiArgs: parameterParts(args).map(arg => jsonArgs.includes(arg.split(':')[0].trim()) ? arg.replace(/: Json\b/, ': String') : arg).join(', '),
+  callArgs: parameterNames(args).map(name => jsonArgs.includes(name) ? `${name}.stringify()` : name).join(', '),
+});
 const declaration = (type, name, args, returns) =>
   `pub extern "js" fn ${type}::${name}(${args}) -> ${returns}`;
 const check = process.argv.includes('--check');
@@ -44,11 +49,12 @@ for (const { type, factory: primaryFactory, factories: extraFactories = [], meth
     }
     if (factory.throws) {
       const ffi = `ffi_create_${factory.name}`;
-      blocks.push(`///|\n#module("@mizchi/three-mbt/${factory.module ?? 'constructors'}")\nextern "js" fn ${type}::${ffi}(${factory.args}) -> JsResult[${type}] = "${factory.js}"`);
-      blocks.push(`///|\npub fn ${type}::${factory.name}(${factory.args}) -> ${type} raise ${factory.throws} { match ${type}::${ffi}(${parameterNames(factory.args).join(', ')}).into_result() { Ok(value) => value; Err(message) => raise ${factory.throws}(message) } }`);
+      const { ffiArgs, callArgs } = jsonParameters(factory.args, factory.jsonArgs);
+      blocks.push(`///|\n#module("@mizchi/three-mbt/${factory.module ?? 'constructors'}")\nextern "js" fn ${type}::${ffi}(${ffiArgs}) -> JsResult[${type}] = "${factory.js}"`);
+      blocks.push(`///|\n${factory.doc ? `/// ${factory.doc}\n` : ''}pub fn ${type}::${factory.name}(${factory.args}) -> ${type} raise ${factory.throws} { match ${type}::${ffi}(${callArgs}).into_result() { Ok(value) => value; Err(message) => raise ${factory.throws}(message) } }`);
       continue;
     }
-    blocks.push(`///|\n#module("@mizchi/three-mbt/${factory.module ?? 'constructors'}")\n${declaration(type, factory.name, factory.args, type)} = "${factory.js}"`);
+    blocks.push(`///|\n${factory.doc ? `/// ${factory.doc}\n` : ''}#module("@mizchi/three-mbt/${factory.module ?? 'constructors'}")\n${declaration(type, factory.name, factory.args, type)} = "${factory.js}"`);
   }
   for (const { name, args = '', returns, js, expression, identity, nullable, option, static: isStatic, throws, async: isAsync, jsonArgs = [], jsonResult, defaults, doc } of methods) {
     if (defaults) {
@@ -62,8 +68,8 @@ for (const { type, factory: primaryFactory, factories: extraFactories = [], meth
     if (isStatic) {
       const symbol = `${type}_${name}`;
       const signature = nullable ? `extern "js" fn ${type}::ffi_${name}(${args}) -> Nullable[${returns}]` : declaration(type, name, args, returns);
-      blocks.push(`///|\n#module("@mizchi/three-mbt/statics")\n${signature} = "${symbol}"`);
-      if (nullable) blocks.push(`///|\npub fn ${type}::${name}(${args}) -> ${returns}? { ${type}::ffi_${name}(${parameterNames(args).join(', ')}).to_option() }`);
+      blocks.push(`///|\n${doc && !nullable ? `/// ${doc}\n` : ''}#module("@mizchi/three-mbt/statics")\n${signature} = "${symbol}"`);
+      if (nullable) blocks.push(`///|\n${doc ? `/// ${doc}\n` : ''}pub fn ${type}::${name}(${args}) -> ${returns}? { ${type}::ffi_${name}(${parameterNames(args).join(', ')}).to_option() }`);
       continue;
     }
     if (identity) {
@@ -72,15 +78,12 @@ for (const { type, factory: primaryFactory, factories: extraFactories = [], meth
     }
     if (option) {
       blocks.push(`///|\nextern "js" fn ${type}::ffi_${name}(self : ${type}, value : Nullable[${option}]) -> Unit =\n  #| (self, value) => ${expression}`);
-      blocks.push(`///|\npub fn ${type}::${name}(self : ${type}, value : ${option}?) -> Unit { self.ffi_${name}(Nullable::from_option(value)) }`);
+      blocks.push(`///|\n${doc ? `/// ${doc}\n` : ''}pub fn ${type}::${name}(self : ${type}, value : ${option}?) -> Unit { self.ffi_${name}(Nullable::from_option(value)) }`);
       continue;
     }
     if (throws) {
       const names = parameterNames(args);
-      const ffiArgs = parameterParts(args).map(arg => {
-        const name = arg.split(':')[0].trim();
-        return jsonArgs.includes(name) ? arg.replace(/: Json\b/, ': String') : arg;
-      }).join(', ');
+      const { ffiArgs, callArgs } = jsonParameters(args, jsonArgs);
       const ffiParameters = `self : ${type}${ffiArgs ? `, ${ffiArgs}` : ''}`;
       const parameters = `self : ${type}${args ? `, ${args}` : ''}`;
       const resultType = jsonResult ? 'String' : returns;
@@ -90,14 +93,13 @@ for (const { type, factory: primaryFactory, factories: extraFactories = [], meth
       const ffiReturn = isAsync ? `@js_async.Promise[${resultType}]` : `JsResult[${resultType}]`;
       const ffiBody = isAsync ? `Promise.resolve().then(() => ${body})` : `{ try { return { ok: true, value: ${evaluate} }; } catch (error) { return { ok: false, error: String(error) }; } }`;
       blocks.push(`///|\nextern "js" fn ${type}::ffi_${name}(${ffiParameters}) -> ${ffiReturn} =\n  #| (${params}) => ${ffiBody}`);
-      const callArgs = names.map(n => jsonArgs.includes(n) ? `${n}.stringify()` : n).join(', ');
       const result = `self.ffi_${name}(${callArgs})`;
       const convert = !jsonResult ? 'value' : isAsync ? '@json.parse(value)' : `try @json.parse(value) catch { error => raise ${throws}((error : Error).to_string()) }`;
       const bodyMbt = isAsync
         ? `let value = ${result}.wait(); ${convert}`
         : `match ${result}.into_result() { Ok(value) => ${convert}; Err(message) => raise ${throws}(message) }`;
       const checkedBody = isAsync ? `try { ${bodyMbt} } catch { error => raise ${throws}((error : Error).to_string()) }` : bodyMbt;
-      blocks.push(`///|\npub ${isAsync ? 'async ' : ''}fn ${type}::${name}(${parameters}) -> ${returns} raise ${throws} { ${checkedBody} }`);
+      blocks.push(`///|\n${doc ? `/// ${doc}\n` : ''}pub ${isAsync ? 'async ' : ''}fn ${type}::${name}(${parameters}) -> ${returns} raise ${throws} { ${checkedBody} }`);
       continue;
     }
     const params = ['self', ...parameterNames(args)];
@@ -105,7 +107,7 @@ for (const { type, factory: primaryFactory, factories: extraFactories = [], meth
     const parameters = `self : ${type}${args ? `, ${args}` : ''}`;
     if (nullable) {
       blocks.push(`///|\nextern "js" fn ${type}::ffi_${name}(${parameters}) -> Nullable[${returns}] =\n  #| (${params.join(', ')}) => ${body}`);
-      blocks.push(`///|\npub fn ${type}::${name}(${parameters}) -> ${returns}? { self.ffi_${name}(${parameterNames(args).join(', ')}).to_option() }`);
+      blocks.push(`///|\n${doc ? `/// ${doc}\n` : ''}pub fn ${type}::${name}(${parameters}) -> ${returns}? { self.ffi_${name}(${parameterNames(args).join(', ')}).to_option() }`);
     } else {
       blocks.push(`///|\n${doc ? `/// ${doc}\n` : ''}${declaration(type, name, parameters, returns)} =\n  #| (${params.join(', ')}) => ${body}`);
     }

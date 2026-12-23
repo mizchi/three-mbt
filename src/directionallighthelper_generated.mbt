@@ -61,6 +61,18 @@ pub fn DirectionalLightHelper::set_color(
 }
 
 ///|
+pub extern "js" fn DirectionalLightHelper::light_plane(
+  self : DirectionalLightHelper,
+) -> Line =
+  #| (self) => self.lightPlane
+
+///|
+pub extern "js" fn DirectionalLightHelper::target_line(
+  self : DirectionalLightHelper,
+) -> Line =
+  #| (self) => self.targetLine
+
+///|
 pub extern "js" fn DirectionalLightHelper::cast_shadow(
   self : DirectionalLightHelper,
 ) -> Bool =

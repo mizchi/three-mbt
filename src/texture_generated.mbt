@@ -9,6 +9,11 @@ pub type Texture
 pub extern "js" fn Texture::Texture() -> Texture = "texture"
 
 ///|
+/// Marks the texture for upload; the image must already be decoded.
+#module("@mizchi/three-mbt/core-extra")
+pub extern "js" fn Texture::from_image(image : TextureImage) -> Texture = "textureFromImage"
+
+///|
 pub extern "js" fn Texture::user_data(self : Texture) -> UserData =
   #| (self) => self.userData
 
@@ -435,3 +440,79 @@ pub extern "js" fn Texture::default_anisotropy() -> Int32 = "Texture_default_ani
 ///|
 #module("@mizchi/three-mbt/statics")
 pub extern "js" fn Texture::set_default_anisotropy(value : Int32) -> Unit = "Texture_set_default_anisotropy"
+
+///|
+extern "js" fn Texture::ffi_image(self : Texture) -> Nullable[TextureImage] =
+  #| (self) => (self.image instanceof Object && ![Object.prototype, Array.prototype].includes(Object.getPrototypeOf(self.image)) && !self.image.isTexture ? self.image : null)
+
+///|
+/// None when the source is not a browser image: typed arrays, cube faces, compressed data and render targets.
+pub fn Texture::image(self : Texture) -> TextureImage? {
+  self.ffi_image().to_option()
+}
+
+///|
+/// Call dispose() first when the new image has another size than the uploaded one.
+pub extern "js" fn Texture::set_image(
+  self : Texture,
+  image : TextureImage,
+) -> Unit =
+  #| (self, image) => { self.image = image; self.needsUpdate = true; }
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn Texture::default_mapping() -> TextureMapping = "Texture_default_mapping"
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn Texture::set_default_mapping(value : TextureMapping) -> Unit = "Texture_set_default_mapping"
+
+///|
+#module("@mizchi/three-mbt/statics")
+extern "js" fn Texture::ffi_default_image() -> Nullable[TextureImage] = "Texture_default_image"
+
+///|
+pub fn Texture::default_image() -> TextureImage? {
+  Texture::ffi_default_image().to_option()
+}
+
+///|
+extern "js" fn Texture::ffi_set_values(
+  self : Texture,
+  json : String,
+) -> JsResult[Unit] =
+  #| (self, json) => { try { return { ok: true, value: (() => { self.setValues(JSON.parse(json)); })() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+/// Assigns native three.js property names and constants. Unknown names only log a warning.
+pub fn Texture::set_values(
+  self : Texture,
+  json : Json,
+) -> Unit raise SerializationError {
+  match self.ffi_set_values(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+extern "js" fn Texture::ffi_set_values_string(
+  self : Texture,
+  text : String,
+) -> JsResult[Unit] =
+  #| (self, text) => { try { return { ok: true, value: (() => { self.setValues(JSON.parse(text)); })() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+/// Assigns native three.js property names and constants. Unknown names only log a warning.
+pub fn Texture::set_values_string(
+  self : Texture,
+  text : String,
+) -> Unit raise SerializationError {
+  match self.ffi_set_values_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+pub fn Texture::as_event_dispatcher(self : Texture) -> EventDispatcher = "%identity"

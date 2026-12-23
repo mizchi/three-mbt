@@ -73,3 +73,11 @@ pub extern "js" fn Loader::set_with_credentials(
   enabled : Bool,
 ) -> Loader =
   #| (self, enabled) => self.setWithCredentials(enabled)
+
+///|
+pub extern "js" fn Loader::abort(self : Loader) -> Loader =
+  #| (self) => self.abort()
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn Loader::default_material_name() -> String = "Loader_default_material_name"

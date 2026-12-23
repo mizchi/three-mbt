@@ -26,6 +26,14 @@ pub extern "js" fn LineGeometry::set_colors(
   #| (self, colors) => self.setColors(colors)
 
 ///|
+/// Copies positions from a non-indexed line.
+pub extern "js" fn LineGeometry::from_line(
+  self : LineGeometry,
+  line : Line,
+) -> LineGeometry =
+  #| (self, line) => self.fromLine(line)
+
+///|
 pub extern "js" fn LineGeometry::id(self : LineGeometry) -> Int32 =
   #| (self) => self.id
 

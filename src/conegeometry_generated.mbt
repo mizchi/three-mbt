@@ -25,6 +25,40 @@ pub extern "js" fn ConeGeometry::section(
 ) -> ConeGeometry = "ConeGeometry_section"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn ConeGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[ConeGeometry] = "coneGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn ConeGeometry::from_json(
+  json : Json,
+) -> ConeGeometry raise SerializationError {
+  match ConeGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn ConeGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[ConeGeometry] = "coneGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn ConeGeometry::from_json_string(
+  text : String,
+) -> ConeGeometry raise SerializationError {
+  match ConeGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn ConeGeometry::as_buffer_geometry(self : ConeGeometry) -> BufferGeometry = "%identity"
 
 ///|

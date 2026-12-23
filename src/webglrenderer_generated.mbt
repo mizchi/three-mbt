@@ -548,3 +548,64 @@ pub extern "js" fn WebGLRenderer::clear_transparent_sort(
   self : WebGLRenderer,
 ) -> Unit =
   #| (self) => self.setTransparentSort(null)
+
+///|
+pub extern "js" fn WebGLRenderer::get_context(
+  self : WebGLRenderer,
+) -> GLContext =
+  #| (self) => self.getContext()
+
+///|
+pub extern "js" fn WebGLRenderer::context_attributes(
+  self : WebGLRenderer,
+) -> GLContextAttributes =
+  #| (self) => self.getContextAttributes()
+
+///|
+/// Applies passes to every canvas render. Requires with_options(output_buffer_type=HalfFloat) or Float.
+pub extern "js" fn WebGLRenderer::set_effects(
+  self : WebGLRenderer,
+  effects : FixedArray[Pass],
+) -> Unit =
+  #| (self, effects) => self.setEffects(effects.slice())
+
+///|
+pub extern "js" fn WebGLRenderer::clear_effects(self : WebGLRenderer) -> Unit =
+  #| (self) => self.setEffects(null)
+
+///|
+pub extern "js" fn WebGLRenderer::has_extension(
+  self : WebGLRenderer,
+  name : String,
+) -> Bool =
+  #| (self, name) => self.extensions.has(name)
+
+///|
+extern "js" fn WebGLRenderer::ffi_gl_texture(
+  self : WebGLRenderer,
+  texture : Texture,
+) -> Nullable[GLTexture] =
+  #| (self, texture) => self.properties.get(texture).__webglTexture
+
+///|
+/// The uploaded GPU texture, owned by three.js. None before the first upload.
+pub fn WebGLRenderer::gl_texture(
+  self : WebGLRenderer,
+  texture : Texture,
+) -> GLTexture? {
+  self.ffi_gl_texture(texture).to_option()
+}
+
+///|
+/// Replaces console output for failed shader programs.
+pub extern "js" fn WebGLRenderer::set_on_shader_error(
+  self : WebGLRenderer,
+  callback : (ShaderErrorInfo) -> Unit,
+) -> Unit =
+  #| (self, callback) => { const text = value => value ?? ""; self.debug.onShaderError = (gl, program, vertex, fragment) => callback({ programLog: text(gl.getProgramInfoLog(program)), vertexLog: text(gl.getShaderInfoLog(vertex)), fragmentLog: text(gl.getShaderInfoLog(fragment)), vertexSource: text(gl.getShaderSource(vertex)), fragmentSource: text(gl.getShaderSource(fragment)) }); }
+
+///|
+pub extern "js" fn WebGLRenderer::clear_on_shader_error(
+  self : WebGLRenderer,
+) -> Unit =
+  #| (self) => { self.debug.onShaderError = null; }

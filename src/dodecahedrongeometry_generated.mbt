@@ -12,6 +12,41 @@ pub extern "js" fn DodecahedronGeometry::DodecahedronGeometry(
 ) -> DodecahedronGeometry = "dodecahedronGeometry"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn DodecahedronGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[DodecahedronGeometry] = "dodecahedronGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn DodecahedronGeometry::from_json(
+  json : Json,
+) -> DodecahedronGeometry raise SerializationError {
+  match
+    DodecahedronGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn DodecahedronGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[DodecahedronGeometry] = "dodecahedronGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn DodecahedronGeometry::from_json_string(
+  text : String,
+) -> DodecahedronGeometry raise SerializationError {
+  match DodecahedronGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn DodecahedronGeometry::as_buffer_geometry(
   self : DodecahedronGeometry,
 ) -> BufferGeometry = "%identity"

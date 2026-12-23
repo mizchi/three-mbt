@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn decode_bytes(Bytes, String, Bytes) -> @js_async.Promise[FixedArray[Int32]]
+
 pub fn load_compressed(String, String) -> @js_async.Promise[FixedArray[Int32]]
 
 pub fn reject_invalid_assets(String) -> @js_async.Promise[FixedArray[Int32]]

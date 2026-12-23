@@ -108,3 +108,6 @@ pub extern "js" fn PointerLockControls::get_direction(
   target : Vector3,
 ) -> Vector3 =
   #| (self, target) => self.getDirection(target)
+
+///|
+pub fn PointerLockControls::as_controls(self : PointerLockControls) -> Controls = "%identity"

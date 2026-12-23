@@ -24,6 +24,40 @@ pub extern "js" fn RingGeometry::section(
 ) -> RingGeometry = "RingGeometry_section"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn RingGeometry::ffi_create_from_json(
+  json : String,
+) -> JsResult[RingGeometry] = "ringGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn RingGeometry::from_json(
+  json : Json,
+) -> RingGeometry raise SerializationError {
+  match RingGeometry::ffi_create_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn RingGeometry::ffi_create_from_json_string(
+  text : String,
+) -> JsResult[RingGeometry] = "ringGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output.
+pub fn RingGeometry::from_json_string(
+  text : String,
+) -> RingGeometry raise SerializationError {
+  match RingGeometry::ffi_create_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn RingGeometry::as_buffer_geometry(self : RingGeometry) -> BufferGeometry = "%identity"
 
 ///|

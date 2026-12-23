@@ -12,6 +12,45 @@ pub extern "js" fn ShapeGeometry::ShapeGeometry(
 ) -> ShapeGeometry = "shapeGeometry"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn ShapeGeometry::ffi_create_from_json(
+  json : String,
+  shapes : FixedArray[Shape],
+) -> JsResult[ShapeGeometry] = "shapeGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output. Shapes are matched by UUID.
+pub fn ShapeGeometry::from_json(
+  json : Json,
+  shapes : FixedArray[Shape],
+) -> ShapeGeometry raise SerializationError {
+  match
+    ShapeGeometry::ffi_create_from_json(json.stringify(), shapes).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+#module("@mizchi/three-mbt/core-extra")
+extern "js" fn ShapeGeometry::ffi_create_from_json_string(
+  text : String,
+  shapes : FixedArray[Shape],
+) -> JsResult[ShapeGeometry] = "shapeGeometryFromJSON"
+
+///|
+/// Rebuilds the geometry from to_json() output. Shapes are matched by UUID.
+pub fn ShapeGeometry::from_json_string(
+  text : String,
+  shapes : FixedArray[Shape],
+) -> ShapeGeometry raise SerializationError {
+  match ShapeGeometry::ffi_create_from_json_string(text, shapes).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
 pub fn ShapeGeometry::as_buffer_geometry(
   self : ShapeGeometry,
 ) -> BufferGeometry = "%identity"

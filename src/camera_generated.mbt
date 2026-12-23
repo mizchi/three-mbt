@@ -5,6 +5,11 @@
 pub type Camera
 
 ///|
+/// Has no projection of its own; set projection_matrix() directly.
+#module("@mizchi/three-mbt/constructors")
+pub extern "js" fn Camera::Camera() -> Camera = "baseCamera"
+
+///|
 pub fn Camera::as_object3d(self : Camera) -> Object3D = "%identity"
 
 ///|

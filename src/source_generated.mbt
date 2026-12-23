@@ -21,6 +21,10 @@ pub extern "js" fn Source::from_rgba(
 pub extern "js" fn Source::from_canvas(canvas : Canvas) -> Source = "sourceCanvas"
 
 ///|
+#module("@mizchi/three-mbt/core-extra")
+pub extern "js" fn Source::from_image(image : TextureImage) -> Source = "sourceFromImage"
+
+///|
 pub extern "js" fn Source::uuid(self : Source) -> String =
   #| (self) => self.uuid
 
@@ -56,3 +60,30 @@ pub fn Source::rgba_bytes(self : Source) -> Bytes? {
 ///|
 pub extern "js" fn Source::id(self : Source) -> Int32 =
   #| (self) => self.id
+
+///|
+extern "js" fn Source::ffi_to_json(self : Source) -> JsResult[String] =
+  #| (self) => { try { return { ok: true, value: (() => JSON.stringify(self.toJSON()))() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+pub fn Source::to_json(self : Source) -> Json raise SerializationError {
+  match self.ffi_to_json().into_result() {
+    Ok(value) =>
+      @json.parse(value) catch {
+        error => raise SerializationError((error : Error).to_string())
+      }
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+extern "js" fn Source::ffi_to_json_string(self : Source) -> JsResult[String] =
+  #| (self) => { try { return { ok: true, value: (() => JSON.stringify(self.toJSON()))() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+pub fn Source::to_json_string(self : Source) -> String raise SerializationError {
+  match self.ffi_to_json_string().into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}

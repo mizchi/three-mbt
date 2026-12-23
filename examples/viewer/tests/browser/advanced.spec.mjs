@@ -90,3 +90,98 @@ test('renderer settings, capabilities and manual updates follow native state', a
   expect(result.composer).toEqual(Array(5).fill(true));
   expect(errors).toEqual([]);
 });
+
+const watch = page => {
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if(['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver Message/.test(m.text())) errors.push(m.text()); });
+  return errors;
+};
+const [red, green, blue] = [0xff0000, 0x00ff00, 0x0000ff];
+
+test('compressed 2D and cube textures render, and export after texture utilities are set', async ({ page }) => {
+  const errors = watch(page);
+  const result = await page.evaluate(async url => Array.from(await (await import(url)).compressed_textures()), moduleUrl);
+  expect(result.slice(0, 4)).toEqual([1, red, blue, 1]);
+  expect(result[4]).toBeGreaterThan(100);
+  expect(result[5]).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test('caller-owned GL buffers draw with float and byte components', async ({ page }) => {
+  const errors = watch(page);
+  const result = await page.evaluate(async url => Array.from((await import(url)).gl_buffers()), moduleUrl);
+  expect(result).toEqual([red, green, 1, 1, 0]);
+  expect(errors).toEqual([]);
+});
+
+test('video frames, canvases, images, bitmaps and shared GPU textures reach the shader', async ({ page }) => {
+  const errors = watch(page);
+  await page.route('http://127.0.0.1:4999/', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><body></body>' }));
+  await page.goto('http://127.0.0.1:4999/');
+  const result = await page.evaluate(async url => {
+    const paint = color => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 8;
+      const context = canvas.getContext('2d');
+      context.fillStyle = color;
+      context.fillRect(0, 0, 8, 8);
+      return canvas;
+    };
+    return Array.from(await (await import(url)).image_sources(paint('#00ff00'), paint('#0000ff').toDataURL()));
+  }, moduleUrl);
+  expect(result).toEqual([green, 8, green, green, green, blue, 42, blue, 1, 6]);
+  expect(errors).toEqual([]);
+});
+
+test('custom passes run in the composer and as renderer effects', async ({ page }) => {
+  const errors = watch(page);
+  const { composer, effects, plain } = await page.evaluate(async url => {
+    const api = await import(url);
+    const draw = enabled => {
+      const canvas = document.createElement('canvas');
+      const contract = Array.from(api.renderer_effects(canvas, enabled));
+      const copy = document.createElement('canvas');
+      copy.width = copy.height = 8;
+      const context = copy.getContext('2d');
+      context.drawImage(canvas, 0, 0);
+      return { contract, pixel: Array.from(context.getImageData(4, 4, 1, 1).data) };
+    };
+    return { composer: Array.from(api.custom_pass()), effects: draw(true), plain: draw(false) };
+  }, moduleUrl);
+  expect(composer).toEqual([0, 0, 255, 16, 12]);
+  expect(effects.pixel).toEqual([0, 0, 255, 255]);
+  expect(plain.pixel).toEqual([255, 0, 0, 255]);
+  expect(effects.contract).toEqual(Array(6).fill(true));
+  expect(errors).toEqual([]);
+});
+
+test('shader failures reach the callback with logs and source', async ({ page }) => {
+  const result = await page.evaluate(async url => Array.from((await import(url)).shader_errors()), moduleUrl);
+  expect(result).toEqual([1, 1, 1]);
+});
+
+test('custom batch sorting and direct draws change real pixels', async ({ page }) => {
+  const errors = watch(page);
+  const result = await page.evaluate(async url => Array.from((await import(url)).draw_order()), moduleUrl);
+  // Without depth testing, the instance drawn last stays visible.
+  expect(result).toEqual([blue, red, blue, 12, green]);
+  expect(errors).toEqual([]);
+});
+
+test('base controls reconnect and the gizmo follows programmatic pointers', async ({ page }) => {
+  const errors = watch(page);
+  const result = await page.evaluate(async url => Array.from((await import(url)).base_controls()), moduleUrl);
+  expect(result).toEqual(Array(10).fill(true));
+  expect(errors).toEqual([]);
+});
+
+test('HTML textures bind an element and release it without the experimental API', async ({ page }) => {
+  const errors = watch(page);
+  const result = await page.evaluate(async url => {
+    document.body.innerHTML = '<div id="label">Text</div>';
+    return Array.from((await import(url)).html_texture('label'));
+  }, moduleUrl);
+  expect(result).toEqual([true, true, true]);
+  expect(errors).toEqual([]);
+});

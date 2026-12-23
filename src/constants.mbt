@@ -395,3 +395,77 @@ pub(all) enum ProperEulerOrder {
   YXY
   ZYZ
 }
+
+///|
+/// Block formats for precompressed texture data. The GPU must support the
+/// matching extension; check it with WebGLRenderer::has_extension.
+#derive(Eq, Debug)
+pub(all) enum CompressedTextureFormat {
+  RGB_S3TC_DXT1 = 33776
+  RGBA_S3TC_DXT1 = 33777
+  RGBA_S3TC_DXT3 = 33778
+  RGBA_S3TC_DXT5 = 33779
+  RGB_PVRTC_4BPPV1 = 35840
+  RGB_PVRTC_2BPPV1 = 35841
+  RGBA_PVRTC_4BPPV1 = 35842
+  RGBA_PVRTC_2BPPV1 = 35843
+  RGB_ETC1 = 36196
+  RGB_ETC2 = 37492
+  RGBA_ETC2_EAC = 37496
+  R11_EAC = 37488
+  SIGNED_R11_EAC = 37489
+  RG11_EAC = 37490
+  SIGNED_RG11_EAC = 37491
+  RGBA_ASTC_4x4 = 37808
+  RGBA_ASTC_5x4 = 37809
+  RGBA_ASTC_5x5 = 37810
+  RGBA_ASTC_6x5 = 37811
+  RGBA_ASTC_6x6 = 37812
+  RGBA_ASTC_8x5 = 37813
+  RGBA_ASTC_8x6 = 37814
+  RGBA_ASTC_8x8 = 37815
+  RGBA_ASTC_10x5 = 37816
+  RGBA_ASTC_10x6 = 37817
+  RGBA_ASTC_10x8 = 37818
+  RGBA_ASTC_10x10 = 37819
+  RGBA_ASTC_12x10 = 37820
+  RGBA_ASTC_12x12 = 37821
+  RGBA_BPTC = 36492
+  RGB_BPTC_SIGNED = 36494
+  RGB_BPTC_UNSIGNED = 36495
+  RED_RGTC1 = 36283
+  SIGNED_RED_RGTC1 = 36284
+  RED_GREEN_RGTC2 = 36285
+  SIGNED_RED_GREEN_RGTC2 = 36286
+}
+
+///|
+/// WebGL component types of a GLBufferAttribute.
+#derive(Eq, Debug)
+pub(all) enum GLComponentType {
+  GLByte = 5120
+  GLUnsignedByte = 5121
+  GLShort = 5122
+  GLUnsignedShort = 5123
+  GLInt = 5124
+  GLUnsignedInt = 5125
+  GLFloat = 5126
+  GLHalfFloat = 5131
+}
+
+///|
+/// How a PropertyMixer combines values. Boolean values are selected, not blended.
+#derive(Eq, Debug)
+pub(all) enum PropertyMixerKind {
+  BlendNumber
+  BlendQuaternion
+  SelectBoolean
+}
+
+///|
+#derive(Eq, Debug)
+pub(all) enum PowerPreference {
+  DefaultPower
+  HighPerformance
+  LowPower
+}

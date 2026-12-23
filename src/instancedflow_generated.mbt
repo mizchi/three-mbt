@@ -59,3 +59,15 @@ pub fn InstancedFlow::move_individual_along_curve(
     Err(message) => raise ModelingError(message)
   }
 }
+
+///|
+pub extern "js" fn InstancedFlow::offsets(
+  self : InstancedFlow,
+) -> FixedArray[Double] =
+  #| (self) => self.offsets.slice()
+
+///|
+pub extern "js" fn InstancedFlow::curve_indices(
+  self : InstancedFlow,
+) -> FixedArray[Int32] =
+  #| (self) => self.whichCurve.slice()

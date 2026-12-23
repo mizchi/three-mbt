@@ -2,11 +2,11 @@
 
 three.js 0.185.1; @types/three 0.185.4.
 
-Runtime-exported WebGL core classes, existing core facades, currently imported addon classes and existing addon facades; excludes audio/XR, private/protected members and names with an underscore prefix or suffix. Includes merged local property interfaces. Inherited methods are counted on their declaring class; inherited constructors are reported on concrete subclasses with their original source location.
+Runtime-exported WebGL core classes, existing core facades, currently imported addon classes and existing addon facades; excludes audio/XR, private/protected members and names with an underscore prefix or suffix. Includes merged local property interfaces. Same-named WebGPU, node-material and transpiler declarations are outside. Inherited methods are counted on their declaring class; inherited constructors are reported on concrete subclasses with their original source location.
 
-Mapped means at least one typed facade/overload exists, not full signature compatibility or both getter and setter coverage. Partial means an indirect reference was detected. Unavailable means a math method declared in the types is absent from the pinned runtime. Namespace counts are separate. Other functions, constants, interfaces and structural option objects are inventoried in otherExports, outside class-member counts.
+Mapped means at least one typed facade/overload exists, not full signature compatibility or both getter and setter coverage; a qualified binding name means another type or an equivalent function serves the member. Inherited means a subclass redeclares a member that a base facade binds and an as_*() conversion reaches. Excluded means deliberately unbound, for the stated reason. Partial means an indirect reference was detected. Unavailable means a math method declared in the types is absent from the pinned runtime. Namespace counts are separate. Other functions, constants, interfaces and structural option objects are inventoried in otherExports, outside class-member counts.
 
-Classes with bindings: 271/290. Member names: 2395 mapped, 32 partial, 654 missing, 7 unavailable.
+Classes with bindings: 284/286. Member names: 2634 mapped, 73 inherited, 27 partial, 0 missing, 319 excluded, 7 unavailable.
 
 Run `just audit-api` to regenerate; `just check` rejects stale reports. Signatures, source locations, excluded classes and other exported contracts: [type-audit.json](type-audit.json).
 
@@ -33,300 +33,313 @@ Run `just audit-api` to regenerate; `just check` rejects stale reports. Signatur
 - `Octree.getRayTriangles`: types declare Triangle[]; runtime: void; appends to the supplied array. MoonBit: ray_triangles returns the filled array.
 - `BatchedMesh.getGeometryRangeAt / getBoundingBoxAt / getBoundingSphereAt`: types declare nullable results for invalid geometry IDs; runtime: range lookup throws on invalid/deleted IDs; bounds can retain deleted geometry. MoonBit: validate through range lookup and return None for invalid/deleted IDs.
 
+## Excluded members
+
+| Reason | Members |
+| --- | ---: |
+| Runtime type brand. MoonBit types and the optional `as_*()` narrowing methods replace it. | 107 |
+| WebGLRenderer ignores it; only WebGPURenderer and node materials use it. | 9 |
+| WebGLRenderer ignores line caps and joins. | 12 |
+| WebXR is outside the binding scope. | 2 |
+| Deprecated by three.js. Use `Timer` for `Clock`. | 11 |
+| Base-class constructor. Construct a concrete type. | 6 |
+| Declared in the types but private or absent in the r185 runtime. | 13 |
+| Internal state of the WebGL renderer. | 8 |
+| Internal targets, materials and steps of a post-processing pass. The settings and outputs are bound. | 79 |
+| Intermediate stage or state of a loader, parser or exporter. The complete operation is bound. | 39 |
+| Intermediate step or buffer of an algorithm whose result is bound. | 28 |
+| Takes or returns raw JavaScript data that has no typed MoonBit form. | 5 |
+
 ## Class coverage
 
-| Class | Mapped | Partial | Missing | Unavailable |
-| --- | ---: | ---: | ---: | ---: |
-| AmbientLight | 1 | 0 | 1 | 0 |
-| AnimationAction | 35 | 0 | 1 | 0 |
-| AnimationClip | 16 | 0 | 2 | 0 |
-| AnimationLoader | 2 | 0 | 0 | 0 |
-| AnimationMixer | 13 | 0 | 0 | 0 |
-| AnimationObjectGroup | 5 | 0 | 1 | 0 |
-| AnimationUtils | 4 | 0 | 3 | 0 |
-| ArcCurve | 2 | 0 | 1 | 0 |
-| ArrayCamera | 4 | 0 | 0 | 0 |
-| ArrowHelper | 7 | 0 | 1 | 0 |
-| AxesHelper | 3 | 0 | 0 | 0 |
-| BatchedMesh | 31 | 0 | 3 | 0 |
-| BezierInterpolant | 1 | 0 | 0 | 0 |
-| BokehPass | 4 | 0 | 6 | 0 |
-| Bone | 2 | 0 | 1 | 0 |
-| BooleanKeyframeTrack | 1 | 0 | 0 | 0 |
-| Box2 | 25 | 0 | 0 | 2 |
-| Box3 | 36 | 0 | 1 | 0 |
-| Box3Helper | 3 | 0 | 0 | 0 |
-| BoxGeometry | 3 | 0 | 1 | 0 |
-| BoxHelper | 5 | 0 | 1 | 0 |
-| BufferAttribute | 40 | 1 | 1 | 0 |
-| BufferGeometry | 39 | 3 | 6 | 0 |
-| BufferGeometryLoader | 2 | 0 | 0 | 0 |
-| BVHLoader | 4 | 0 | 0 | 0 |
-| Camera | 8 | 0 | 2 | 0 |
-| CameraHelper | 5 | 0 | 1 | 0 |
-| CanvasTexture | 1 | 0 | 1 | 0 |
-| Capsule | 10 | 0 | 1 | 0 |
-| CapsuleGeometry | 3 | 0 | 1 | 0 |
-| CatmullRomCurve3 | 6 | 0 | 1 | 0 |
-| CCDIKHelper | 1 | 0 | 8 | 0 |
-| CCDIKSolver | 5 | 0 | 1 | 0 |
-| CircleGeometry | 3 | 0 | 1 | 0 |
-| Clock | 0 | 0 | 10 | 0 |
-| ColladaLoader | 2 | 0 | 0 | 0 |
-| Color | 39 | 0 | 3 | 0 |
-| ColorKeyframeTrack | 1 | 0 | 0 | 0 |
-| CompressedArrayTexture | 0 | 0 | 6 | 0 |
-| CompressedCubeTexture | 0 | 0 | 3 | 0 |
-| CompressedTexture | 0 | 0 | 6 | 0 |
-| CompressedTextureLoader | 0 | 0 | 2 | 0 |
-| ConeGeometry | 3 | 0 | 1 | 0 |
-| Controls | 0 | 0 | 8 | 0 |
-| ConvexGeometry | 1 | 0 | 0 | 0 |
-| ConvexHull | 9 | 0 | 19 | 0 |
-| CubeCamera | 6 | 0 | 0 | 0 |
-| CubeDepthTexture | 0 | 0 | 4 | 0 |
-| CubeTexture | 1 | 0 | 4 | 0 |
-| CubeTextureLoader | 1 | 0 | 1 | 0 |
-| CubicBezierCurve | 6 | 0 | 1 | 0 |
-| CubicBezierCurve3 | 6 | 0 | 1 | 0 |
-| CubicInterpolant | 1 | 0 | 0 | 0 |
-| Curve | 17 | 0 | 0 | 0 |
-| CurvePath | 12 | 0 | 0 | 0 |
-| CylinderGeometry | 3 | 0 | 1 | 0 |
-| Cylindrical | 9 | 0 | 0 | 0 |
-| Data3DTexture | 2 | 0 | 6 | 0 |
-| DataArrayTexture | 5 | 0 | 6 | 0 |
-| DataTexture | 1 | 0 | 6 | 0 |
-| DataTextureLoader | 0 | 0 | 4 | 0 |
-| DataUtils | 2 | 0 | 0 | 0 |
-| DecalGeometry | 1 | 0 | 0 | 0 |
-| DepthTexture | 4 | 0 | 5 | 0 |
-| DirectionalLight | 4 | 0 | 2 | 0 |
-| DirectionalLightHelper | 5 | 0 | 2 | 0 |
-| DiscreteInterpolant | 1 | 0 | 0 | 0 |
-| DodecahedronGeometry | 2 | 0 | 1 | 0 |
-| DRACOExporter | 2 | 0 | 0 | 0 |
-| DRACOLoader | 5 | 0 | 3 | 0 |
-| EdgesGeometry | 2 | 0 | 1 | 0 |
-| EdgeSplitModifier | 2 | 0 | 0 | 0 |
-| EffectComposer | 20 | 0 | 0 | 0 |
-| EllipseCurve | 10 | 0 | 1 | 0 |
-| Euler | 13 | 0 | 5 | 0 |
-| EventDispatcher | 0 | 0 | 5 | 0 |
-| EXRExporter | 1 | 0 | 0 | 0 |
-| EXRLoader | 6 | 0 | 2 | 0 |
-| ExternalTexture | 0 | 0 | 3 | 0 |
-| ExtrudeGeometry | 4 | 0 | 0 | 0 |
-| Face | 5 | 0 | 6 | 0 |
-| FBXLoader | 2 | 0 | 0 | 0 |
-| FileLoader | 5 | 0 | 1 | 0 |
-| Float16BufferAttribute | 1 | 0 | 0 | 0 |
-| Float32BufferAttribute | 1 | 0 | 0 | 0 |
-| Flow | 6 | 2 | 0 | 0 |
-| Flow | 6 | 2 | 0 | 0 |
-| Fog | 7 | 0 | 1 | 0 |
-| FogExp2 | 6 | 0 | 1 | 0 |
-| Font | 1 | 1 | 3 | 0 |
-| FontLoader | 2 | 0 | 1 | 0 |
-| FramebufferTexture | 1 | 0 | 4 | 0 |
-| Frustum | 11 | 0 | 0 | 0 |
-| FrustumArray | 9 | 0 | 0 | 0 |
-| GLBufferAttribute | 0 | 0 | 15 | 0 |
-| GLTFExporter | 4 | 0 | 3 | 0 |
-| GLTFLoader | 8 | 0 | 3 | 0 |
-| GLTFParser | 1 | 1 | 29 | 0 |
-| GLTFWriter | 1 | 2 | 6 | 0 |
-| GridHelper | 2 | 0 | 0 | 0 |
-| Group | 1 | 0 | 1 | 0 |
-| GTAOPass | 10 | 0 | 26 | 0 |
-| HDRLoader | 2 | 0 | 2 | 0 |
-| HemisphereLight | 2 | 0 | 3 | 0 |
-| HemisphereLightHelper | 5 | 1 | 0 | 0 |
-| HTMLTexture | 0 | 0 | 2 | 0 |
-| IcosahedronGeometry | 2 | 0 | 1 | 0 |
-| ImageBitmapLoader | 0 | 0 | 5 | 0 |
-| ImageLoader | 0 | 0 | 2 | 0 |
-| ImageUtils | 0 | 0 | 2 | 0 |
-| ImprovedNoise | 2 | 0 | 0 | 0 |
-| InstancedBufferAttribute | 2 | 0 | 1 | 0 |
-| InstancedBufferGeometry | 3 | 0 | 2 | 0 |
-| InstancedFlow | 4 | 1 | 1 | 0 |
-| InstancedInterleavedBuffer | 2 | 0 | 0 | 0 |
-| InstancedMesh | 16 | 0 | 3 | 0 |
-| Int16BufferAttribute | 1 | 0 | 0 | 0 |
-| Int32BufferAttribute | 1 | 0 | 0 | 0 |
-| Int8BufferAttribute | 1 | 0 | 0 | 0 |
-| InterleavedBuffer | 17 | 0 | 3 | 0 |
-| InterleavedBufferAttribute | 25 | 0 | 3 | 0 |
-| Interpolant | 5 | 0 | 2 | 0 |
-| KeyframeTrack | 15 | 0 | 7 | 0 |
-| KTX2Exporter | 1 | 0 | 0 | 0 |
-| KTX2Loader | 6 | 0 | 8 | 0 |
-| LatheGeometry | 3 | 0 | 1 | 0 |
-| Layers | 10 | 0 | 0 | 0 |
-| Light | 4 | 0 | 3 | 0 |
-| LightProbe | 3 | 0 | 2 | 0 |
-| LightShadow | 21 | 0 | 3 | 0 |
-| Line | 7 | 1 | 1 | 0 |
-| Line2 | 1 | 0 | 3 | 0 |
-| Line2 | 1 | 0 | 3 | 0 |
-| Line3 | 16 | 0 | 0 | 0 |
-| LinearInterpolant | 1 | 0 | 0 | 0 |
-| LineBasicMaterial | 5 | 0 | 4 | 0 |
-| LineCurve | 4 | 0 | 1 | 0 |
-| LineCurve3 | 4 | 0 | 1 | 0 |
-| LineDashedMaterial | 4 | 0 | 2 | 0 |
-| LineGeometry | 1 | 0 | 2 | 0 |
-| LineLoop | 2 | 0 | 1 | 0 |
-| LineMaterial | 9 | 0 | 1 | 0 |
-| LineSegments | 2 | 0 | 1 | 0 |
-| Loader | 11 | 0 | 5 | 0 |
-| LoaderUtils | 2 | 0 | 0 | 0 |
-| LoadingManager | 13 | 0 | 2 | 0 |
-| LOD | 9 | 0 | 2 | 0 |
-| LoftGeometry | 1 | 1 | 0 | 0 |
-| MapControls | 1 | 0 | 0 | 0 |
-| Material | 56 | 0 | 4 | 0 |
-| MaterialCreator | 5 | 0 | 14 | 0 |
-| MaterialLoader | 5 | 0 | 2 | 0 |
-| Matrix2 | 6 | 0 | 0 | 0 |
-| Matrix3 | 27 | 0 | 1 | 0 |
-| Matrix4 | 39 | 0 | 0 | 0 |
-| Mesh | 7 | 1 | 3 | 0 |
-| MeshBasicMaterial | 17 | 0 | 4 | 0 |
-| MeshDepthMaterial | 9 | 0 | 2 | 0 |
-| MeshDistanceMaterial | 6 | 0 | 2 | 0 |
-| MeshLambertMaterial | 30 | 0 | 4 | 0 |
-| MeshMatcapMaterial | 17 | 0 | 2 | 0 |
-| MeshNormalMaterial | 12 | 0 | 2 | 0 |
-| MeshPhongMaterial | 32 | 0 | 4 | 0 |
-| MeshPhysicalMaterial | 33 | 0 | 2 | 0 |
-| MeshStandardMaterial | 30 | 0 | 4 | 0 |
-| MeshSurfaceSampler | 5 | 1 | 4 | 0 |
-| MeshToonMaterial | 23 | 0 | 4 | 0 |
-| MTLLoader | 3 | 0 | 1 | 0 |
-| NumberKeyframeTrack | 1 | 0 | 0 | 0 |
-| NURBSCurve | 8 | 0 | 0 | 0 |
-| NURBSSurface | 2 | 0 | 0 | 0 |
-| NURBSVolume | 9 | 0 | 0 | 0 |
-| OBB | 19 | 0 | 0 | 0 |
-| Object3D | 79 | 0 | 1 | 0 |
-| ObjectLoader | 2 | 0 | 9 | 0 |
-| OBJExporter | 2 | 0 | 0 | 0 |
-| OBJLoader | 3 | 0 | 1 | 0 |
-| OctahedronGeometry | 2 | 0 | 1 | 0 |
-| Octree | 23 | 0 | 2 | 0 |
-| OrbitControls | 47 | 0 | 0 | 0 |
-| OrthographicCamera | 13 | 0 | 2 | 0 |
-| OutlinePass | 14 | 0 | 30 | 0 |
-| OutputPass | 1 | 0 | 3 | 0 |
-| ParametricGeometry | 3 | 0 | 0 | 0 |
-| Pass | 6 | 0 | 3 | 0 |
-| Path | 15 | 0 | 0 | 0 |
-| PerspectiveCamera | 21 | 0 | 2 | 0 |
-| Plane | 22 | 0 | 1 | 1 |
-| PlaneGeometry | 3 | 0 | 1 | 0 |
-| PlaneHelper | 4 | 0 | 0 | 0 |
-| PLYExporter | 2 | 0 | 0 | 0 |
-| PLYLoader | 4 | 0 | 2 | 0 |
-| PMREMGenerator | 7 | 0 | 0 | 0 |
-| PMREMGenerator | 7 | 0 | 3 | 0 |
-| PointerLockControls | 10 | 0 | 0 | 0 |
-| PointLight | 6 | 0 | 2 | 0 |
-| PointLightHelper | 5 | 0 | 0 | 0 |
-| Points | 6 | 1 | 1 | 0 |
-| PointsMaterial | 7 | 0 | 2 | 0 |
-| PolarGridHelper | 2 | 0 | 0 | 0 |
-| PolyhedronGeometry | 2 | 0 | 2 | 0 |
-| PropertyBinding | 3 | 0 | 8 | 0 |
-| PropertyMixer | 0 | 0 | 13 | 0 |
-| QuadraticBezierCurve | 5 | 0 | 1 | 0 |
-| QuadraticBezierCurve3 | 5 | 0 | 1 | 0 |
-| Quaternion | 34 | 0 | 2 | 0 |
-| QuaternionKeyframeTrack | 1 | 0 | 0 | 0 |
-| QuaternionLinearInterpolant | 1 | 0 | 0 | 0 |
-| RawShaderMaterial | 1 | 0 | 1 | 0 |
-| Ray | 23 | 0 | 0 | 3 |
-| Raycaster | 10 | 1 | 1 | 0 |
-| RectAreaLight | 5 | 0 | 1 | 0 |
-| RectAreaLightUniformsLib | 1 | 0 | 0 | 0 |
-| RenderPass | 8 | 0 | 2 | 0 |
-| RenderTarget | 19 | 0 | 3 | 0 |
-| RenderTarget3D | 0 | 0 | 2 | 0 |
-| Rhino3dmLoader | 5 | 0 | 0 | 0 |
-| RingGeometry | 3 | 0 | 1 | 0 |
-| RoundedBoxGeometry | 1 | 0 | 0 | 0 |
-| Scene | 10 | 0 | 3 | 0 |
-| SelectionBox | 8 | 2 | 0 | 0 |
-| SelectionHelper | 6 | 0 | 6 | 0 |
-| ShaderMaterial | 14 | 1 | 6 | 0 |
-| ShaderPass | 4 | 0 | 1 | 0 |
-| ShadowMaterial | 3 | 0 | 2 | 0 |
-| Shape | 8 | 0 | 0 | 0 |
-| ShapeGeometry | 3 | 0 | 1 | 0 |
-| ShapePath | 10 | 0 | 1 | 0 |
-| ShapeUtils | 3 | 0 | 0 | 0 |
-| SimplexNoise | 4 | 0 | 3 | 0 |
-| SimplifyModifier | 2 | 0 | 0 | 0 |
-| Skeleton | 16 | 0 | 1 | 0 |
-| SkeletonHelper | 5 | 0 | 1 | 0 |
-| SkinnedMesh | 14 | 0 | 2 | 0 |
-| SMAAPass | 1 | 0 | 13 | 0 |
-| Source | 7 | 1 | 2 | 0 |
-| Sphere | 23 | 0 | 1 | 1 |
-| SphereGeometry | 3 | 0 | 1 | 0 |
-| Spherical | 10 | 0 | 0 | 0 |
-| SphericalHarmonics3 | 16 | 0 | 1 | 0 |
-| SplineCurve | 3 | 0 | 1 | 0 |
-| SpotLight | 10 | 0 | 2 | 0 |
-| SpotLightHelper | 5 | 0 | 1 | 0 |
-| Sprite | 6 | 0 | 2 | 0 |
-| SpriteMaterial | 7 | 0 | 2 | 0 |
-| StereoCamera | 6 | 0 | 0 | 0 |
-| STLExporter | 2 | 0 | 0 | 0 |
-| STLLoader | 2 | 0 | 0 | 0 |
-| StringKeyframeTrack | 1 | 0 | 0 | 0 |
-| SVGLoader | 7 | 0 | 3 | 0 |
-| TessellateModifier | 4 | 0 | 0 | 0 |
-| TetrahedronGeometry | 2 | 0 | 1 | 0 |
-| TextGeometry | 2 | 0 | 0 | 0 |
-| Texture | 50 | 0 | 5 | 0 |
-| TextureLoader | 1 | 0 | 1 | 0 |
-| ThreeMFLoader | 2 | 0 | 2 | 0 |
-| Timer | 10 | 0 | 0 | 0 |
-| TorusGeometry | 3 | 0 | 1 | 0 |
-| TorusKnotGeometry | 3 | 0 | 1 | 0 |
-| TransformControls | 30 | 2 | 10 | 0 |
-| Triangle | 25 | 0 | 1 | 0 |
-| TubeGeometry | 6 | 0 | 1 | 0 |
-| Uint16BufferAttribute | 1 | 0 | 0 | 0 |
-| Uint32BufferAttribute | 1 | 0 | 0 | 0 |
-| Uint8BufferAttribute | 1 | 0 | 0 | 0 |
-| Uint8ClampedBufferAttribute | 1 | 0 | 0 | 0 |
-| Uniform | 1 | 0 | 3 | 0 |
-| Uniform | 3 | 0 | 0 | 0 |
-| UniformsGroup | 10 | 1 | 1 | 0 |
-| UnrealBloomPass | 6 | 0 | 12 | 0 |
-| USDLoader | 2 | 0 | 0 | 0 |
-| USDZExporter | 2 | 0 | 3 | 0 |
-| Vector2 | 56 | 0 | 1 | 0 |
-| Vector3 | 78 | 0 | 1 | 0 |
-| Vector4 | 55 | 0 | 1 | 0 |
-| VectorKeyframeTrack | 1 | 0 | 0 | 0 |
-| VertexNormalsHelper | 5 | 0 | 1 | 0 |
-| VertexTangentsHelper | 5 | 0 | 0 | 0 |
-| VideoFrameTexture | 0 | 0 | 2 | 0 |
-| VideoTexture | 2 | 0 | 5 | 0 |
-| WebGL3DRenderTarget | 2 | 0 | 2 | 0 |
-| WebGLArrayRenderTarget | 2 | 0 | 2 | 0 |
-| WebGLCapabilities | 17 | 0 | 2 | 0 |
-| WebGLCapabilities | 1 | 0 | 5 | 0 |
-| WebGLCubeRenderTarget | 4 | 0 | 1 | 0 |
-| WebGLInfo | 2 | 3 | 2 | 0 |
-| WebGLRenderer | 57 | 2 | 10 | 0 |
-| WebGLRenderTarget | 1 | 0 | 1 | 0 |
-| WebGLUtils | 0 | 0 | 2 | 0 |
-| WireframeGeometry | 2 | 0 | 1 | 0 |
+| Class | Mapped | Inherited | Partial | Missing | Excluded | Unavailable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AmbientLight | 1 | 0 | 0 | 0 | 1 | 0 |
+| AnimationAction | 36 | 0 | 0 | 0 | 0 | 0 |
+| AnimationClip | 18 | 0 | 0 | 0 | 0 | 0 |
+| AnimationLoader | 2 | 0 | 0 | 0 | 0 | 0 |
+| AnimationMixer | 13 | 0 | 0 | 0 | 0 | 0 |
+| AnimationObjectGroup | 5 | 0 | 0 | 0 | 1 | 0 |
+| AnimationUtils | 4 | 0 | 0 | 0 | 3 | 0 |
+| ArcCurve | 2 | 0 | 0 | 0 | 1 | 0 |
+| ArrayCamera | 4 | 0 | 0 | 0 | 0 | 0 |
+| ArrowHelper | 7 | 1 | 0 | 0 | 0 | 0 |
+| AxesHelper | 3 | 0 | 0 | 0 | 0 | 0 |
+| BatchedMesh | 33 | 0 | 0 | 0 | 1 | 0 |
+| BezierInterpolant | 1 | 0 | 0 | 0 | 0 | 0 |
+| BokehPass | 4 | 0 | 0 | 0 | 6 | 0 |
+| Bone | 2 | 0 | 0 | 0 | 1 | 0 |
+| BooleanKeyframeTrack | 1 | 0 | 0 | 0 | 0 | 0 |
+| Box2 | 25 | 0 | 0 | 0 | 0 | 2 |
+| Box3 | 36 | 0 | 0 | 0 | 1 | 0 |
+| Box3Helper | 3 | 0 | 0 | 0 | 0 | 0 |
+| BoxGeometry | 4 | 0 | 0 | 0 | 0 | 0 |
+| BoxHelper | 5 | 1 | 0 | 0 | 0 | 0 |
+| BufferAttribute | 41 | 0 | 1 | 0 | 0 | 0 |
+| BufferGeometry | 40 | 0 | 3 | 0 | 5 | 0 |
+| BufferGeometryLoader | 2 | 0 | 0 | 0 | 0 | 0 |
+| BVHLoader | 4 | 0 | 0 | 0 | 0 | 0 |
+| Camera | 9 | 0 | 0 | 0 | 1 | 0 |
+| CameraHelper | 6 | 0 | 0 | 0 | 0 | 0 |
+| CanvasTexture | 1 | 0 | 0 | 0 | 1 | 0 |
+| Capsule | 10 | 0 | 0 | 0 | 1 | 0 |
+| CapsuleGeometry | 4 | 0 | 0 | 0 | 0 | 0 |
+| CatmullRomCurve3 | 6 | 0 | 0 | 0 | 1 | 0 |
+| CCDIKHelper | 9 | 0 | 0 | 0 | 0 | 0 |
+| CCDIKSolver | 6 | 0 | 0 | 0 | 0 | 0 |
+| CircleGeometry | 4 | 0 | 0 | 0 | 0 | 0 |
+| Clock | 0 | 0 | 0 | 0 | 10 | 0 |
+| ColladaLoader | 2 | 0 | 0 | 0 | 0 | 0 |
+| Color | 41 | 0 | 0 | 0 | 1 | 0 |
+| ColorKeyframeTrack | 1 | 0 | 0 | 0 | 0 | 0 |
+| CompressedArrayTexture | 5 | 0 | 0 | 0 | 1 | 0 |
+| CompressedCubeTexture | 1 | 0 | 0 | 0 | 2 | 0 |
+| CompressedTexture | 3 | 2 | 0 | 0 | 1 | 0 |
+| CompressedTextureLoader | 2 | 0 | 0 | 0 | 0 | 0 |
+| ConeGeometry | 4 | 0 | 0 | 0 | 0 | 0 |
+| Controls | 7 | 0 | 0 | 0 | 1 | 0 |
+| ConvexGeometry | 1 | 0 | 0 | 0 | 0 | 0 |
+| ConvexHull | 9 | 0 | 0 | 0 | 19 | 0 |
+| CubeCamera | 6 | 0 | 0 | 0 | 0 | 0 |
+| CubeDepthTexture | 1 | 0 | 0 | 0 | 3 | 0 |
+| CubeTexture | 2 | 2 | 0 | 0 | 1 | 0 |
+| CubeTextureLoader | 2 | 0 | 0 | 0 | 0 | 0 |
+| CubicBezierCurve | 6 | 0 | 0 | 0 | 1 | 0 |
+| CubicBezierCurve3 | 6 | 0 | 0 | 0 | 1 | 0 |
+| CubicInterpolant | 1 | 0 | 0 | 0 | 0 | 0 |
+| Curve | 17 | 0 | 0 | 0 | 0 | 0 |
+| CurvePath | 12 | 0 | 0 | 0 | 0 | 0 |
+| CylinderGeometry | 4 | 0 | 0 | 0 | 0 | 0 |
+| Cylindrical | 9 | 0 | 0 | 0 | 0 | 0 |
+| Data3DTexture | 2 | 5 | 0 | 0 | 1 | 0 |
+| DataArrayTexture | 5 | 5 | 0 | 0 | 1 | 0 |
+| DataTexture | 1 | 5 | 0 | 0 | 1 | 0 |
+| DataTextureLoader | 4 | 0 | 0 | 0 | 0 | 0 |
+| DataUtils | 2 | 0 | 0 | 0 | 0 | 0 |
+| DecalGeometry | 1 | 0 | 0 | 0 | 0 | 0 |
+| DepthTexture | 4 | 4 | 0 | 0 | 1 | 0 |
+| DirectionalLight | 4 | 1 | 0 | 0 | 1 | 0 |
+| DirectionalLightHelper | 7 | 0 | 0 | 0 | 0 | 0 |
+| DiscreteInterpolant | 1 | 0 | 0 | 0 | 0 | 0 |
+| DodecahedronGeometry | 3 | 0 | 0 | 0 | 0 | 0 |
+| DRACOExporter | 2 | 0 | 0 | 0 | 0 | 0 |
+| DRACOLoader | 7 | 0 | 0 | 0 | 1 | 0 |
+| EdgesGeometry | 3 | 0 | 0 | 0 | 0 | 0 |
+| EdgeSplitModifier | 2 | 0 | 0 | 0 | 0 | 0 |
+| EffectComposer | 20 | 0 | 0 | 0 | 0 | 0 |
+| EllipseCurve | 10 | 0 | 0 | 0 | 1 | 0 |
+| Euler | 17 | 0 | 0 | 0 | 1 | 0 |
+| EventDispatcher | 5 | 0 | 0 | 0 | 0 | 0 |
+| EXRExporter | 1 | 0 | 0 | 0 | 0 | 0 |
+| EXRLoader | 8 | 0 | 0 | 0 | 0 | 0 |
+| ExternalTexture | 2 | 0 | 0 | 0 | 1 | 0 |
+| ExtrudeGeometry | 4 | 0 | 0 | 0 | 0 | 0 |
+| Face | 5 | 0 | 0 | 0 | 6 | 0 |
+| FBXLoader | 2 | 0 | 0 | 0 | 0 | 0 |
+| FileLoader | 6 | 0 | 0 | 0 | 0 | 0 |
+| Float16BufferAttribute | 1 | 0 | 0 | 0 | 0 | 0 |
+| Float32BufferAttribute | 1 | 0 | 0 | 0 | 0 | 0 |
+| Flow | 6 | 0 | 2 | 0 | 0 | 0 |
+| Fog | 7 | 0 | 0 | 0 | 1 | 0 |
+| FogExp2 | 6 | 0 | 0 | 0 | 1 | 0 |
+| Font | 2 | 0 | 1 | 0 | 2 | 0 |
+| FontLoader | 3 | 0 | 0 | 0 | 0 | 0 |
+| FramebufferTexture | 1 | 3 | 0 | 0 | 1 | 0 |
+| Frustum | 11 | 0 | 0 | 0 | 0 | 0 |
+| FrustumArray | 9 | 0 | 0 | 0 | 0 | 0 |
+| FullScreenQuad | 4 | 0 | 0 | 0 | 0 | 0 |
+| GLBufferAttribute | 14 | 0 | 0 | 0 | 1 | 0 |
+| GLTFExporter | 7 | 0 | 0 | 0 | 0 | 0 |
+| GLTFLoader | 11 | 0 | 0 | 0 | 0 | 0 |
+| GLTFParser | 15 | 0 | 1 | 0 | 15 | 0 |
+| GLTFWriter | 2 | 0 | 2 | 0 | 5 | 0 |
+| GridHelper | 2 | 0 | 0 | 0 | 0 | 0 |
+| Group | 1 | 0 | 0 | 0 | 1 | 0 |
+| GTAOPass | 18 | 1 | 0 | 0 | 17 | 0 |
+| HDRLoader | 4 | 0 | 0 | 0 | 0 | 0 |
+| HemisphereLight | 2 | 2 | 0 | 0 | 1 | 0 |
+| HemisphereLightHelper | 6 | 0 | 0 | 0 | 0 | 0 |
+| HTMLTexture | 1 | 0 | 0 | 0 | 1 | 0 |
+| IcosahedronGeometry | 3 | 0 | 0 | 0 | 0 | 0 |
+| ImageBitmapLoader | 4 | 0 | 0 | 0 | 1 | 0 |
+| ImageLoader | 2 | 0 | 0 | 0 | 0 | 0 |
+| ImageUtils | 2 | 0 | 0 | 0 | 0 | 0 |
+| ImprovedNoise | 2 | 0 | 0 | 0 | 0 | 0 |
+| InstancedBufferAttribute | 2 | 0 | 0 | 0 | 1 | 0 |
+| InstancedBufferGeometry | 3 | 1 | 0 | 0 | 1 | 0 |
+| InstancedFlow | 6 | 0 | 0 | 0 | 0 | 0 |
+| InstancedInterleavedBuffer | 2 | 0 | 0 | 0 | 0 | 0 |
+| InstancedMesh | 16 | 2 | 0 | 0 | 1 | 0 |
+| Int16BufferAttribute | 1 | 0 | 0 | 0 | 0 | 0 |
+| Int32BufferAttribute | 1 | 0 | 0 | 0 | 0 | 0 |
+| Int8BufferAttribute | 1 | 0 | 0 | 0 | 0 | 0 |
+| InterleavedBuffer | 18 | 0 | 0 | 0 | 2 | 0 |
+| InterleavedBufferAttribute | 27 | 0 | 0 | 0 | 1 | 0 |
+| Interpolant | 6 | 0 | 0 | 0 | 1 | 0 |
+| KeyframeTrack | 20 | 0 | 0 | 0 | 2 | 0 |
+| KTX2Exporter | 1 | 0 | 0 | 0 | 0 | 0 |
+| KTX2Loader | 8 | 0 | 0 | 0 | 6 | 0 |
+| LatheGeometry | 4 | 0 | 0 | 0 | 0 | 0 |
+| Layers | 10 | 0 | 0 | 0 | 0 | 0 |
+| Light | 4 | 1 | 0 | 0 | 2 | 0 |
+| LightProbe | 3 | 1 | 0 | 0 | 1 | 0 |
+| LightShadow | 21 | 0 | 0 | 0 | 3 | 0 |
+| Line | 7 | 0 | 1 | 0 | 1 | 0 |
+| Line2 | 3 | 0 | 0 | 0 | 1 | 0 |
+| Line3 | 16 | 0 | 0 | 0 | 0 | 0 |
+| LinearInterpolant | 1 | 0 | 0 | 0 | 0 | 0 |
+| LineBasicMaterial | 5 | 1 | 0 | 0 | 3 | 0 |
+| LineCurve | 4 | 0 | 0 | 0 | 1 | 0 |
+| LineCurve3 | 4 | 0 | 0 | 0 | 1 | 0 |
+| LineDashedMaterial | 4 | 1 | 0 | 0 | 1 | 0 |
+| LineGeometry | 2 | 0 | 0 | 0 | 1 | 0 |
+| LineLoop | 2 | 0 | 0 | 0 | 1 | 0 |
+| LineMaterial | 9 | 0 | 0 | 0 | 1 | 0 |
+| LineSegments | 2 | 0 | 0 | 0 | 1 | 0 |
+| Loader | 15 | 0 | 0 | 0 | 1 | 0 |
+| LoaderUtils | 2 | 0 | 0 | 0 | 0 | 0 |
+| LoadingManager | 15 | 0 | 0 | 0 | 0 | 0 |
+| LOD | 9 | 1 | 0 | 0 | 1 | 0 |
+| LoftGeometry | 1 | 0 | 1 | 0 | 0 | 0 |
+| MapControls | 1 | 0 | 0 | 0 | 0 | 0 |
+| Material | 58 | 0 | 0 | 0 | 2 | 0 |
+| MaterialCreator | 14 | 0 | 0 | 0 | 5 | 0 |
+| MaterialLoader | 7 | 0 | 0 | 0 | 0 | 0 |
+| Matrix2 | 6 | 0 | 0 | 0 | 0 | 0 |
+| Matrix3 | 27 | 0 | 0 | 0 | 1 | 0 |
+| Matrix4 | 39 | 0 | 0 | 0 | 0 | 0 |
+| Mesh | 7 | 1 | 1 | 0 | 2 | 0 |
+| MeshBasicMaterial | 17 | 1 | 0 | 0 | 3 | 0 |
+| MeshDepthMaterial | 9 | 1 | 0 | 0 | 1 | 0 |
+| MeshDistanceMaterial | 6 | 1 | 0 | 0 | 1 | 0 |
+| MeshLambertMaterial | 30 | 1 | 0 | 0 | 3 | 0 |
+| MeshMatcapMaterial | 17 | 1 | 0 | 0 | 1 | 0 |
+| MeshNormalMaterial | 12 | 1 | 0 | 0 | 1 | 0 |
+| MeshPhongMaterial | 32 | 1 | 0 | 0 | 3 | 0 |
+| MeshPhysicalMaterial | 33 | 1 | 0 | 0 | 1 | 0 |
+| MeshStandardMaterial | 30 | 1 | 0 | 0 | 3 | 0 |
+| MeshSurfaceSampler | 7 | 0 | 1 | 0 | 2 | 0 |
+| MeshToonMaterial | 23 | 1 | 0 | 0 | 3 | 0 |
+| MTLLoader | 4 | 0 | 0 | 0 | 0 | 0 |
+| NumberKeyframeTrack | 1 | 0 | 0 | 0 | 0 | 0 |
+| NURBSCurve | 8 | 0 | 0 | 0 | 0 | 0 |
+| NURBSSurface | 2 | 0 | 0 | 0 | 0 | 0 |
+| NURBSVolume | 9 | 0 | 0 | 0 | 0 | 0 |
+| OBB | 19 | 0 | 0 | 0 | 0 | 0 |
+| Object3D | 79 | 0 | 0 | 0 | 1 | 0 |
+| ObjectLoader | 4 | 0 | 0 | 0 | 7 | 0 |
+| OBJExporter | 2 | 0 | 0 | 0 | 0 | 0 |
+| OBJLoader | 4 | 0 | 0 | 0 | 0 | 0 |
+| OctahedronGeometry | 3 | 0 | 0 | 0 | 0 | 0 |
+| Octree | 25 | 0 | 0 | 0 | 0 | 0 |
+| OrbitControls | 47 | 0 | 0 | 0 | 0 | 0 |
+| OrthographicCamera | 13 | 1 | 0 | 0 | 1 | 0 |
+| OutlinePass | 14 | 0 | 0 | 0 | 30 | 0 |
+| OutputPass | 1 | 0 | 0 | 0 | 3 | 0 |
+| ParametricGeometry | 3 | 0 | 0 | 0 | 0 | 0 |
+| Pass | 8 | 0 | 0 | 0 | 1 | 0 |
+| Path | 15 | 0 | 0 | 0 | 0 | 0 |
+| PerspectiveCamera | 21 | 1 | 0 | 0 | 1 | 0 |
+| Plane | 22 | 0 | 0 | 0 | 1 | 1 |
+| PlaneGeometry | 4 | 0 | 0 | 0 | 0 | 0 |
+| PlaneHelper | 4 | 0 | 0 | 0 | 0 | 0 |
+| PLYExporter | 2 | 0 | 0 | 0 | 0 | 0 |
+| PLYLoader | 6 | 0 | 0 | 0 | 0 | 0 |
+| PMREMGenerator | 7 | 0 | 0 | 0 | 0 | 0 |
+| PointerLockControls | 10 | 0 | 0 | 0 | 0 | 0 |
+| PointLight | 6 | 1 | 0 | 0 | 1 | 0 |
+| PointLightHelper | 5 | 0 | 0 | 0 | 0 | 0 |
+| Points | 6 | 0 | 1 | 0 | 1 | 0 |
+| PointsMaterial | 7 | 1 | 0 | 0 | 1 | 0 |
+| PolarGridHelper | 2 | 0 | 0 | 0 | 0 | 0 |
+| PolyhedronGeometry | 4 | 0 | 0 | 0 | 0 | 0 |
+| PropertyBinding | 11 | 0 | 0 | 0 | 0 | 0 |
+| PropertyMixer | 13 | 0 | 0 | 0 | 0 | 0 |
+| QuadraticBezierCurve | 5 | 0 | 0 | 0 | 1 | 0 |
+| QuadraticBezierCurve3 | 5 | 0 | 0 | 0 | 1 | 0 |
+| Quaternion | 35 | 0 | 0 | 0 | 1 | 0 |
+| QuaternionKeyframeTrack | 1 | 0 | 0 | 0 | 0 | 0 |
+| QuaternionLinearInterpolant | 1 | 0 | 0 | 0 | 0 | 0 |
+| RawShaderMaterial | 1 | 0 | 0 | 0 | 1 | 0 |
+| Ray | 23 | 0 | 0 | 0 | 0 | 3 |
+| Raycaster | 10 | 0 | 1 | 0 | 1 | 0 |
+| RectAreaLight | 5 | 0 | 0 | 0 | 1 | 0 |
+| RectAreaLightUniformsLib | 1 | 0 | 0 | 0 | 0 | 0 |
+| RenderPass | 8 | 1 | 0 | 0 | 1 | 0 |
+| RenderTarget | 21 | 0 | 0 | 0 | 1 | 0 |
+| RenderTarget3D | 1 | 0 | 0 | 0 | 1 | 0 |
+| Rhino3dmLoader | 5 | 0 | 0 | 0 | 0 | 0 |
+| RingGeometry | 4 | 0 | 0 | 0 | 0 | 0 |
+| RoundedBoxGeometry | 1 | 0 | 0 | 0 | 0 | 0 |
+| Scene | 10 | 2 | 0 | 0 | 1 | 0 |
+| SelectionBox | 8 | 0 | 2 | 0 | 0 | 0 |
+| SelectionHelper | 6 | 0 | 0 | 0 | 6 | 0 |
+| ShaderMaterial | 15 | 4 | 1 | 0 | 1 | 0 |
+| ShaderPass | 4 | 0 | 0 | 0 | 1 | 0 |
+| ShadowMaterial | 3 | 1 | 0 | 0 | 1 | 0 |
+| Shape | 8 | 0 | 0 | 0 | 0 | 0 |
+| ShapeGeometry | 4 | 0 | 0 | 0 | 0 | 0 |
+| ShapePath | 10 | 0 | 0 | 0 | 1 | 0 |
+| ShapeUtils | 3 | 0 | 0 | 0 | 0 | 0 |
+| SimplexNoise | 4 | 0 | 0 | 0 | 3 | 0 |
+| SimplifyModifier | 2 | 0 | 0 | 0 | 0 | 0 |
+| Skeleton | 17 | 0 | 0 | 0 | 0 | 0 |
+| SkeletonHelper | 5 | 0 | 0 | 0 | 1 | 0 |
+| SkinnedMesh | 14 | 1 | 0 | 0 | 1 | 0 |
+| SMAAPass | 1 | 0 | 0 | 0 | 13 | 0 |
+| Source | 8 | 0 | 1 | 0 | 1 | 0 |
+| Sphere | 23 | 0 | 0 | 0 | 1 | 1 |
+| SphereGeometry | 4 | 0 | 0 | 0 | 0 | 0 |
+| Spherical | 10 | 0 | 0 | 0 | 0 | 0 |
+| SphericalHarmonics3 | 16 | 0 | 0 | 0 | 1 | 0 |
+| SplineCurve | 3 | 0 | 0 | 0 | 1 | 0 |
+| SpotLight | 10 | 1 | 0 | 0 | 1 | 0 |
+| SpotLightHelper | 6 | 0 | 0 | 0 | 0 | 0 |
+| Sprite | 6 | 0 | 0 | 0 | 2 | 0 |
+| SpriteMaterial | 7 | 1 | 0 | 0 | 1 | 0 |
+| StereoCamera | 6 | 0 | 0 | 0 | 0 | 0 |
+| STLExporter | 2 | 0 | 0 | 0 | 0 | 0 |
+| STLLoader | 2 | 0 | 0 | 0 | 0 | 0 |
+| StringKeyframeTrack | 1 | 0 | 0 | 0 | 0 | 0 |
+| SVGLoader | 9 | 0 | 0 | 0 | 1 | 0 |
+| TessellateModifier | 4 | 0 | 0 | 0 | 0 | 0 |
+| TetrahedronGeometry | 3 | 0 | 0 | 0 | 0 | 0 |
+| TextGeometry | 2 | 0 | 0 | 0 | 0 | 0 |
+| Texture | 54 | 0 | 0 | 0 | 1 | 0 |
+| TextureLoader | 2 | 0 | 0 | 0 | 0 | 0 |
+| ThreeMFLoader | 2 | 0 | 0 | 0 | 2 | 0 |
+| Timer | 10 | 0 | 0 | 0 | 0 | 0 |
+| TorusGeometry | 4 | 0 | 0 | 0 | 0 | 0 |
+| TorusKnotGeometry | 4 | 0 | 0 | 0 | 0 | 0 |
+| TransformControls | 40 | 0 | 2 | 0 | 0 | 0 |
+| Triangle | 26 | 0 | 0 | 0 | 0 | 0 |
+| TubeGeometry | 7 | 0 | 0 | 0 | 0 | 0 |
+| Uint16BufferAttribute | 1 | 0 | 0 | 0 | 0 | 0 |
+| Uint32BufferAttribute | 1 | 0 | 0 | 0 | 0 | 0 |
+| Uint8BufferAttribute | 1 | 0 | 0 | 0 | 0 | 0 |
+| Uint8ClampedBufferAttribute | 1 | 0 | 0 | 0 | 0 | 0 |
+| Uniform | 3 | 0 | 0 | 0 | 0 | 0 |
+| UniformsGroup | 10 | 0 | 1 | 0 | 1 | 0 |
+| UnrealBloomPass | 7 | 0 | 0 | 0 | 11 | 0 |
+| USDLoader | 2 | 0 | 0 | 0 | 0 | 0 |
+| USDZExporter | 5 | 0 | 0 | 0 | 0 | 0 |
+| Vector2 | 57 | 0 | 0 | 0 | 0 | 0 |
+| Vector3 | 79 | 0 | 0 | 0 | 0 | 0 |
+| Vector4 | 56 | 0 | 0 | 0 | 0 | 0 |
+| VectorKeyframeTrack | 1 | 0 | 0 | 0 | 0 | 0 |
+| VertexNormalsHelper | 5 | 0 | 0 | 0 | 1 | 0 |
+| VertexTangentsHelper | 5 | 0 | 0 | 0 | 0 | 0 |
+| VideoFrameTexture | 2 | 0 | 0 | 0 | 0 | 0 |
+| VideoTexture | 2 | 4 | 0 | 0 | 1 | 0 |
+| WebGL3DRenderTarget | 2 | 1 | 0 | 0 | 1 | 0 |
+| WebGLArrayRenderTarget | 2 | 1 | 0 | 0 | 1 | 0 |
+| WebGLCapabilities | 17 | 0 | 0 | 0 | 2 | 0 |
+| WebGLCubeRenderTarget | 4 | 1 | 0 | 0 | 0 | 0 |
+| WebGLInfo | 2 | 0 | 3 | 0 | 2 | 0 |
+| WebGLRenderer | 64 | 0 | 1 | 0 | 4 | 0 |
+| WebGLRenderTarget | 1 | 0 | 0 | 0 | 1 | 0 |
+| WebGLUtils | 0 | 0 | 0 | 0 | 2 | 0 |
+| WireframeGeometry | 3 | 0 | 0 | 0 | 0 | 0 |
 
 ## Namespace coverage
 
@@ -368,429 +381,111 @@ Remaining: none
 
 ## Remaining class members
 
-### AmbientLight
-
-`isAmbientLight`
-
-### AnimationAction
-
-`constructor`
-
-### AnimationClip
-
-`static parse`, `static toJSON`
-
-### AnimationObjectGroup
-
-`isAnimationObjectGroup`
+Members without a label are missing. Excluded and inherited members are listed in the JSON report, except those excluded for a specific class.
 
 ### AnimationUtils
 
-`static convertArray`, `static isTypedArray`, `static flattenJSON`
-
-### ArcCurve
-
-`isArcCurve`
-
-### ArrowHelper
-
-`copy`
-
-### BatchedMesh
-
-`customSort`, `isBatchedMesh`, `setCustomSort`
+`static convertArray` (excluded: raw-javascript), `static isTypedArray` (excluded: raw-javascript), `static flattenJSON` (excluded: raw-javascript)
 
 ### BokehPass
 
-`renderTargetColor`, `renderTargetDepth`, `materialDepth`, `materialBokeh`, `fsQuad`, `oldClearColor`
-
-### Bone
-
-`isBone`
+`renderTargetColor` (excluded: pass-internal), `renderTargetDepth` (excluded: pass-internal), `materialDepth` (excluded: pass-internal), `materialBokeh` (excluded: pass-internal), `fsQuad` (excluded: pass-internal), `oldClearColor` (excluded: pass-internal)
 
 ### Box2
 
 `empty` (unavailable) (deprecated), `isIntersectionBox` (unavailable) (deprecated)
 
-### Box3
-
-`isBox3`
-
-### BoxGeometry
-
-`static fromJSON`
-
-### BoxHelper
-
-`copy`
-
 ### BufferAttribute
 
-`isBufferAttribute` (partial), `onUploadCallback`
+`isBufferAttribute` (partial)
 
 ### BufferGeometry
 
-`index`, `indirect`, `indirectOffset`, `attributes` (partial), `morphAttributes` (partial), `drawRange` (partial), `isBufferGeometry`, `setIndirect`, `getIndirect`
-
-### Camera
-
-`constructor`, `isCamera`
-
-### CameraHelper
-
-`pointMap`
-
-### CanvasTexture
-
-`isCanvasTexture`
+`indirect` (excluded: webgpu), `indirectOffset` (excluded: webgpu), `attributes` (partial), `morphAttributes` (partial), `drawRange` (partial), `setIndirect` (excluded: webgpu), `getIndirect` (excluded: webgpu)
 
 ### Capsule
 
-`checkAABBAxis`
-
-### CapsuleGeometry
-
-`static fromJSON`
-
-### CatmullRomCurve3
-
-`isCatmullRomCurve3`
-
-### CCDIKHelper
-
-`root`, `iks`, `sphereGeometry`, `targetSphereMaterial`, `effectorSphereMaterial`, `linkSphereMaterial`, `lineMaterial`, `constructor`
-
-### CCDIKSolver
-
-`iks`
-
-### CircleGeometry
-
-`static fromJSON`
+`checkAABBAxis` (excluded: not-at-runtime)
 
 ### Clock
 
-`constructor` (deprecated), `autoStart`, `startTime`, `oldTime`, `elapsedTime`, `running`, `start`, `stop`, `getElapsedTime`, `getDelta`
-
-### Color
-
-`isColor`, `[Symbol.iterator]`, `static NAMES`
-
-### CompressedArrayTexture
-
-`isCompressedArrayTexture`, `wrapR`, `layerUpdates`, `constructor`, `addLayerUpdate`, `clearLayerUpdates`
-
-### CompressedCubeTexture
-
-`isCompressedCubeTexture`, `isCubeTexture`, `constructor`
-
-### CompressedTexture
-
-`constructor`, `isCompressedTexture`, `mipmaps`, `format`, `flipY`, `generateMipmaps`
-
-### CompressedTextureLoader
-
-`constructor`, `load`
-
-### ConeGeometry
-
-`static fromJSON`
+`constructor` (excluded: deprecated) (deprecated), `autoStart` (excluded: deprecated), `startTime` (excluded: deprecated), `oldTime` (excluded: deprecated), `elapsedTime` (excluded: deprecated), `running` (excluded: deprecated), `start` (excluded: deprecated), `stop` (excluded: deprecated), `getElapsedTime` (excluded: deprecated), `getDelta` (excluded: deprecated)
 
 ### Controls
 
-`object`, `domElement`, `enabled`, `constructor`, `connect`, `disconnect`, `dispose`, `update`
+`constructor` (excluded: abstract)
 
 ### ConvexHull
 
-`newFaces`, `assigned`, `unassigned`, `vertices`, `addAdjoiningFace`, `addNewFaces`, `addVertexToFace`, `addVertexToHull`, `cleanup`, `compute`, `computeExtremes`, `computeHorizon`, `computeInitialHull`, `deleteFaceVertices`, `nextVertexToAdd`, `reindexFaces`, `removeAllVerticesFromFace`, `removeVertexFromFace`, `resolveUnassignedPoints`
+`newFaces` (excluded: algorithm-internal), `assigned` (excluded: algorithm-internal), `unassigned` (excluded: algorithm-internal), `vertices` (excluded: algorithm-internal), `addAdjoiningFace` (excluded: algorithm-internal), `addNewFaces` (excluded: algorithm-internal), `addVertexToFace` (excluded: algorithm-internal), `addVertexToHull` (excluded: algorithm-internal), `cleanup` (excluded: algorithm-internal), `compute` (excluded: algorithm-internal), `computeExtremes` (excluded: algorithm-internal), `computeHorizon` (excluded: algorithm-internal), `computeInitialHull` (excluded: algorithm-internal), `deleteFaceVertices` (excluded: algorithm-internal), `nextVertexToAdd` (excluded: algorithm-internal), `reindexFaces` (excluded: algorithm-internal), `removeAllVerticesFromFace` (excluded: algorithm-internal), `removeVertexFromFace` (excluded: algorithm-internal), `resolveUnassignedPoints` (excluded: algorithm-internal)
 
 ### CubeDepthTexture
 
-`isCubeDepthTexture`, `isCubeTexture`, `constructor`, `images`
-
-### CubeTexture
-
-`isCubeTexture`, `images`, `mapping`, `flipY`
-
-### CubeTextureLoader
-
-`load`
-
-### CubicBezierCurve
-
-`isCubicBezierCurve`
-
-### CubicBezierCurve3
-
-`isCubicBezierCurve3`
-
-### CylinderGeometry
-
-`static fromJSON`
-
-### Data3DTexture
-
-`isData3DTexture`, `magFilter`, `minFilter`, `flipY`, `generateMipmaps`, `unpackAlignment`
-
-### DataArrayTexture
-
-`isDataArrayTexture`, `magFilter`, `minFilter`, `generateMipmaps`, `flipY`, `unpackAlignment`
-
-### DataTexture
-
-`isDataTexture`, `magFilter`, `minFilter`, `flipY`, `generateMipmaps`, `unpackAlignment`
-
-### DataTextureLoader
-
-`constructor`, `load`, `parse`, `createDataTexture`
-
-### DepthTexture
-
-`isDepthTexture`, `flipY`, `magFilter`, `minFilter`, `generateMipmaps`
-
-### DirectionalLight
-
-`isDirectionalLight`, `toJSON`
-
-### DirectionalLightHelper
-
-`lightPlane`, `targetLine`
-
-### DodecahedronGeometry
-
-`static fromJSON`
+`images` (excluded: algorithm-internal)
 
 ### DRACOLoader
 
-`setDecoderConfig` (deprecated), `load`, `parse`
-
-### EdgesGeometry
-
-`parameters`
-
-### EllipseCurve
-
-`isEllipseCurve`
-
-### Euler
-
-`isEuler`, `fromArray`, `toArray`, `static DEFAULT_ORDER`, `[Symbol.iterator]`
-
-### EventDispatcher
-
-`constructor`, `addEventListener`, `hasEventListener`, `removeEventListener`, `dispatchEvent`
-
-### EXRLoader
-
-`type`, `parse`
-
-### ExternalTexture
-
-`sourceTexture`, `isExternalTexture`, `constructor`
+`setDecoderConfig` (excluded: deprecated) (deprecated)
 
 ### Face
 
-`constructor`, `outside`, `mark`, `edge`, `static create`, `compute`
-
-### FileLoader
-
-`load`
+`constructor` (excluded: algorithm-internal), `outside` (excluded: algorithm-internal), `mark` (excluded: algorithm-internal), `edge` (excluded: algorithm-internal), `static create` (excluded: algorithm-internal), `compute` (excluded: algorithm-internal)
 
 ### Flow
 
 `curveArray` (partial), `curveLengthArray` (partial)
-
-### Flow
-
-`curveArray` (partial), `curveLengthArray` (partial)
-
-### Fog
-
-`isFog`
-
-### FogExp2
-
-`isFogExp2`
 
 ### Font
 
-`isFont`, `type`, `data` (partial), `constructor`
-
-### FontLoader
-
-`load`
-
-### FramebufferTexture
-
-`isFramebufferTexture`, `magFilter`, `minFilter`, `generateMipmaps`
-
-### GLBufferAttribute
-
-`constructor`, `isGLBufferAttribute`, `name`, `buffer`, `type`, `itemSize`, `elementSize`, `count`, `normalized`, `version`, `needsUpdate`, `setBuffer`, `setType`, `setItemSize`, `setCount`
-
-### GLTFExporter
-
-`textureUtils`, `setTextureUtils`, `parse`
-
-### GLTFLoader
-
-`dracoLoader`, `ktx2Loader`, `meshoptDecoder`
+`data` (partial)
 
 ### GLTFParser
 
-`json` (partial), `options`, `fileLoader`, `textureLoader`, `plugins`, `extensions`, `associations`, `setExtensions`, `setPlugins`, `parse`, `getDependencies`, `loadBuffer`, `loadBufferView`, `loadAccessor`, `loadTexture`, `loadTextureImage`, `loadImageSource`, `assignTexture`, `assignFinalMaterial`, `getMaterialType`, `loadMaterial`, `createUniqueName`, `createNodeMesh`, `loadGeometries`, `loadMesh`, `loadCamera`, `loadSkin`, `loadAnimation`, `loadNode`, `loadScene`
+`json` (partial), `options` (excluded: loader-internal), `fileLoader` (excluded: loader-internal), `textureLoader` (excluded: loader-internal), `plugins` (excluded: loader-internal), `extensions` (excluded: loader-internal), `setExtensions` (excluded: loader-internal), `setPlugins` (excluded: loader-internal), `parse` (excluded: loader-internal), `loadBuffer` (excluded: loader-internal), `loadImageSource` (excluded: loader-internal), `assignTexture` (excluded: loader-internal), `getMaterialType` (excluded: loader-internal), `createNodeMesh` (excluded: loader-internal), `loadGeometries` (excluded: loader-internal), `loadSkin` (excluded: loader-internal)
 
 ### GLTFWriter
 
-`textureUtils`, `extensionsUsed` (partial), `extensionsRequired` (partial), `constructor`, `setPlugins`, `setTextureUtils`, `applyTextureTransform`, `writeAsync`
-
-### Group
-
-`isGroup`
+`textureUtils` (excluded: loader-internal), `extensionsUsed` (partial), `extensionsRequired` (partial), `constructor` (excluded: loader-internal), `setPlugins` (excluded: loader-internal), `setTextureUtils` (excluded: loader-internal), `writeAsync` (excluded: loader-internal)
 
 ### GTAOPass
 
-`width`, `height`, `clear`, `pdRings`, `pdRadiusExponent`, `pdSamples`, `gtaoNoiseTexture`, `pdNoiseTexture`, `gtaoRenderTarget`, `pdRenderTarget`, `gtaoMaterial`, `normalMaterial`, `pdMaterial`, `depthRenderMaterial`, `copyMaterial`, `blendMaterial`, `fsQuad`, `originalClearColor`, `depthTexture`, `normalTexture`, `renderPass`, `renderOverride`, `overrideVisibility`, `restoreVisibility`, `generateNoise`, `static OUTPUT`
-
-### HDRLoader
-
-`type`, `parse`
-
-### HemisphereLight
-
-`isHemisphereLight`, `copy`, `toJSON`
-
-### HemisphereLightHelper
-
-`material` (partial)
-
-### HTMLTexture
-
-`isHTMLTexture`, `constructor`
-
-### IcosahedronGeometry
-
-`static fromJSON`
-
-### ImageBitmapLoader
-
-`isImageBitmapLoader`, `options`, `constructor`, `setOptions`, `load`
-
-### ImageLoader
-
-`constructor`, `load`
-
-### ImageUtils
-
-`static getDataURL`, `static sRGBToLinear`
-
-### InstancedBufferAttribute
-
-`isInstancedBufferAttribute`
-
-### InstancedBufferGeometry
-
-`isInstancedBufferGeometry`, `copy`
-
-### InstancedFlow
-
-`offsets`, `whichCurve` (partial)
-
-### InstancedMesh
-
-`isInstancedMesh`, `updateMorphTargets`, `toJSON`
+`gtaoNoiseTexture` (excluded: pass-internal), `pdNoiseTexture` (excluded: pass-internal), `gtaoRenderTarget` (excluded: pass-internal), `pdRenderTarget` (excluded: pass-internal), `gtaoMaterial` (excluded: pass-internal), `normalMaterial` (excluded: pass-internal), `pdMaterial` (excluded: pass-internal), `depthRenderMaterial` (excluded: pass-internal), `copyMaterial` (excluded: pass-internal), `blendMaterial` (excluded: pass-internal), `fsQuad` (excluded: pass-internal), `originalClearColor` (excluded: pass-internal), `renderPass` (excluded: pass-internal), `renderOverride` (excluded: pass-internal), `overrideVisibility` (excluded: pass-internal), `restoreVisibility` (excluded: pass-internal), `generateNoise` (excluded: pass-internal)
 
 ### InterleavedBuffer
 
-`isInterleavedBuffer`, `onUploadCallback`, `toJSON`
-
-### InterleavedBufferAttribute
-
-`array`, `isInterleavedBufferAttribute`, `toJSON`
+`toJSON` (excluded: loader-internal)
 
 ### Interpolant
 
-`constructor`, `settings`
+`constructor` (excluded: abstract)
 
 ### KeyframeTrack
 
-`constructor`, `InterpolantFactoryMethodDiscrete`, `InterpolantFactoryMethodLinear`, `InterpolantFactoryMethodSmooth`, `InterpolantFactoryMethodBezier`, `TimeBufferType`, `ValueBufferType`
+`TimeBufferType` (excluded: algorithm-internal), `ValueBufferType` (excluded: algorithm-internal)
 
 ### KTX2Loader
 
-`transcoderBinary`, `transcoderPending`, `workerPool`, `workerSourceURL`, `workerConfig`, `detectSupportAsync`, `init`, `parse`
-
-### LatheGeometry
-
-`static fromJSON`
+`transcoderBinary` (excluded: loader-internal), `transcoderPending` (excluded: loader-internal), `workerPool` (excluded: loader-internal), `workerSourceURL` (excluded: loader-internal), `workerConfig` (excluded: loader-internal), `detectSupportAsync` (excluded: webgpu)
 
 ### Light
 
-`constructor`, `isLight`, `toJSON`
-
-### LightProbe
-
-`isLightProbe`, `toJSON`
+`constructor` (excluded: abstract)
 
 ### LightShadow
 
-`constructor`, `biasNode`, `mapPass`
+`constructor` (excluded: abstract), `biasNode` (excluded: webgpu), `mapPass` (excluded: renderer-internal)
 
 ### Line
 
-`isLine`, `morphTargetDictionary` (partial)
-
-### Line2
-
-`geometry`, `material`, `isLine2`
-
-### Line2
-
-`geometry`, `material`, `isLine2`
+`morphTargetDictionary` (partial)
 
 ### LineBasicMaterial
 
-`isLineBasicMaterial`, `setValues`, `linecap`, `linejoin`
-
-### LineCurve
-
-`isLineCurve`
-
-### LineCurve3
-
-`isLineCurve3`
-
-### LineDashedMaterial
-
-`isLineDashedMaterial`, `setValues`
-
-### LineGeometry
-
-`isLineGeometry`, `fromLine`
-
-### LineLoop
-
-`isLineLoop`
-
-### LineMaterial
-
-`isLineMaterial`
-
-### LineSegments
-
-`isLineSegments`
+`linecap` (excluded: no-effect), `linejoin` (excluded: no-effect)
 
 ### Loader
 
-`constructor`, `load`, `loadAsync`, `abort`, `static DEFAULT_MATERIAL_NAME`
-
-### LoadingManager
-
-`abortController`, `removeHandler`
-
-### LOD
-
-`isLOD`, `toJSON`
+`constructor` (excluded: abstract)
 
 ### LoftGeometry
 
@@ -798,167 +493,59 @@ Remaining: none
 
 ### Material
 
-`constructor`, `isMaterial`, `setValues`, `fromJSON`
+`constructor` (excluded: abstract)
 
 ### MaterialCreator
 
-`constructor`, `baseUrl`, `options`, `materialsInfo`, `materials`, `nameLookup`, `side`, `wrap`, `crossOrigin`, `setMaterials`, `convert`, `getIndex`, `getTextureParams`, `loadTexture`
-
-### MaterialLoader
-
-`static createMaterialFromType`, `static registerMaterial`
-
-### Matrix3
-
-`isMatrix3`
+`materialsInfo` (excluded: loader-internal), `nameLookup` (excluded: loader-internal), `setMaterials` (excluded: loader-internal), `convert` (excluded: loader-internal), `getTextureParams` (excluded: loader-internal)
 
 ### Mesh
 
-`isMesh`, `morphTargetDictionary` (partial), `count`, `toJSON`
+`morphTargetDictionary` (partial), `count` (excluded: webgpu)
 
 ### MeshBasicMaterial
 
-`isMeshBasicMaterial`, `setValues`, `wireframeLinecap`, `wireframeLinejoin`
-
-### MeshDepthMaterial
-
-`isMeshDepthMaterial`, `setValues`
-
-### MeshDistanceMaterial
-
-`isMeshDistanceMaterial`, `setValues`
+`wireframeLinecap` (excluded: no-effect), `wireframeLinejoin` (excluded: no-effect)
 
 ### MeshLambertMaterial
 
-`isMeshLambertMaterial`, `setValues`, `wireframeLinecap`, `wireframeLinejoin`
-
-### MeshMatcapMaterial
-
-`isMeshMatcapMaterial`, `setValues`
-
-### MeshNormalMaterial
-
-`isMeshNormalMaterial`, `setValues`
+`wireframeLinecap` (excluded: no-effect), `wireframeLinejoin` (excluded: no-effect)
 
 ### MeshPhongMaterial
 
-`isMeshPhongMaterial`, `setValues`, `wireframeLinecap`, `wireframeLinejoin`
-
-### MeshPhysicalMaterial
-
-`isMeshPhysicalMaterial`, `setValues`
+`wireframeLinecap` (excluded: no-effect), `wireframeLinejoin` (excluded: no-effect)
 
 ### MeshStandardMaterial
 
-`isMeshStandardMaterial`, `setValues`, `wireframeLinecap`, `wireframeLinejoin`
+`wireframeLinecap` (excluded: no-effect), `wireframeLinejoin` (excluded: no-effect)
 
 ### MeshSurfaceSampler
 
-`geometry`, `positionAttribute`, `weightAttribute` (partial), `binarySearch`, `sampleFace`
+`weightAttribute` (partial), `binarySearch` (excluded: not-at-runtime), `sampleFace` (excluded: not-at-runtime)
 
 ### MeshToonMaterial
 
-`isMeshToonMaterial`, `setValues`, `wireframeLinecap`, `wireframeLinejoin`
-
-### MTLLoader
-
-`materialOptions`
-
-### Object3D
-
-`isObject3D`
+`wireframeLinecap` (excluded: no-effect), `wireframeLinejoin` (excluded: no-effect)
 
 ### ObjectLoader
 
-`load`, `parse`, `parseGeometries`, `parseMaterials`, `parseAnimations`, `parseImages`, `parseImagesAsync`, `parseTextures`, `parseObject`
-
-### OBJLoader
-
-`materials`
-
-### OctahedronGeometry
-
-`static fromJSON`
-
-### Octree
-
-`calcBox`, `split`
-
-### OrthographicCamera
-
-`isOrthographicCamera`, `toJSON`
+`parseGeometries` (excluded: loader-internal), `parseMaterials` (excluded: loader-internal), `parseAnimations` (excluded: loader-internal), `parseImages` (excluded: loader-internal), `parseImagesAsync` (excluded: loader-internal), `parseTextures` (excluded: loader-internal), `parseObject` (excluded: loader-internal)
 
 ### OutlinePass
 
-`maskBufferMaterial`, `renderTargetMaskBuffer`, `depthMaterial`, `prepareMaskMaterial`, `renderTargetDepthBuffer`, `renderTargetMaskDownSampleBuffer`, `renderTargetBlurBuffer1`, `renderTargetBlurBuffer2`, `edgeDetectionMaterial`, `renderTargetEdgeBuffer1`, `renderTargetEdgeBuffer2`, `separableBlurMaterial1`, `separableBlurMaterial2`, `overlayMaterial`, `copyUniforms`, `materialCopy`, `oldClearColor`, `oldClearAlpha`, `fsQuad`, `tempPulseColor1`, `tempPulseColor2`, `textureMatrix`, `updateSelectionCache`, `changeVisibilityOfSelectedObjects`, `changeVisibilityOfNonSelectedObjects`, `updateTextureMatrix`, `getPrepareMaskMaterial`, `getEdgeDetectionMaterial`, `getSeparableBlurMaterial`, `getOverlayMaterial`
+`maskBufferMaterial` (excluded: pass-internal), `renderTargetMaskBuffer` (excluded: pass-internal), `depthMaterial` (excluded: pass-internal), `prepareMaskMaterial` (excluded: pass-internal), `renderTargetDepthBuffer` (excluded: pass-internal), `renderTargetMaskDownSampleBuffer` (excluded: pass-internal), `renderTargetBlurBuffer1` (excluded: pass-internal), `renderTargetBlurBuffer2` (excluded: pass-internal), `edgeDetectionMaterial` (excluded: pass-internal), `renderTargetEdgeBuffer1` (excluded: pass-internal), `renderTargetEdgeBuffer2` (excluded: pass-internal), `separableBlurMaterial1` (excluded: pass-internal), `separableBlurMaterial2` (excluded: pass-internal), `overlayMaterial` (excluded: pass-internal), `copyUniforms` (excluded: pass-internal), `materialCopy` (excluded: pass-internal), `oldClearColor` (excluded: pass-internal), `oldClearAlpha` (excluded: pass-internal), `fsQuad` (excluded: pass-internal), `tempPulseColor1` (excluded: pass-internal), `tempPulseColor2` (excluded: pass-internal), `textureMatrix` (excluded: pass-internal), `updateSelectionCache` (excluded: pass-internal), `changeVisibilityOfSelectedObjects` (excluded: pass-internal), `changeVisibilityOfNonSelectedObjects` (excluded: pass-internal), `updateTextureMatrix` (excluded: pass-internal), `getPrepareMaskMaterial` (excluded: pass-internal), `getEdgeDetectionMaterial` (excluded: pass-internal), `getSeparableBlurMaterial` (excluded: pass-internal), `getOverlayMaterial` (excluded: pass-internal)
 
 ### OutputPass
 
-`isOutputPass`, `uniforms`, `material`
-
-### Pass
-
-`constructor`, `isPass`, `render`
-
-### PerspectiveCamera
-
-`isPerspectiveCamera`, `toJSON`
+`uniforms` (excluded: pass-internal), `material` (excluded: pass-internal)
 
 ### Plane
 
-`isPlane`, `isIntersectionLine` (unavailable) (deprecated)
-
-### PlaneGeometry
-
-`static fromJSON`
-
-### PLYLoader
-
-`propertyNameMapping`, `customPropertyMapping`
-
-### PMREMGenerator
-
-`fromSceneAsync` (deprecated), `fromEquirectangularAsync` (deprecated), `fromCubemapAsync` (deprecated)
-
-### PointLight
-
-`isPointLight`, `toJSON`
+`isIntersectionLine` (unavailable) (deprecated)
 
 ### Points
 
-`isPoints`, `morphTargetDictionary` (partial)
-
-### PointsMaterial
-
-`isPointsMaterial`, `setValues`
-
-### PolyhedronGeometry
-
-`parameters`, `static fromJSON`
-
-### PropertyBinding
-
-`static create`, `constructor`, `path`, `parsedPath`, `node`, `rootNode`, `bind`, `unbind`
-
-### PropertyMixer
-
-`constructor`, `binding`, `valueSize`, `buffer`, `cumulativeWeight`, `cumulativeWeightAdditive`, `useCount`, `referenceCount`, `accumulate`, `accumulateAdditive`, `apply`, `saveOriginalState`, `restoreOriginalState`
-
-### QuadraticBezierCurve
-
-`isQuadraticBezierCurve`
-
-### QuadraticBezierCurve3
-
-`isQuadraticBezierCurve3`
-
-### Quaternion
-
-`isQuaternion`, `[Symbol.iterator]`
-
-### RawShaderMaterial
-
-`isRawShaderMaterial`
+`morphTargetDictionary` (partial)
 
 ### Ray
 
@@ -966,31 +553,7 @@ Remaining: none
 
 ### Raycaster
 
-`params` (partial), `setFromXRController`
-
-### RectAreaLight
-
-`isRectAreaLight`
-
-### RenderPass
-
-`needsSwap`, `isRenderPass`
-
-### RenderTarget
-
-`isRenderTarget`, `multiview`, `useArrayDepthTexture`
-
-### RenderTarget3D
-
-`isRenderTarget3D`, `constructor`
-
-### RingGeometry
-
-`static fromJSON`
-
-### Scene
-
-`isScene`, `copy`, `toJSON`
+`params` (partial), `setFromXRController` (excluded: xr)
 
 ### SelectionBox
 
@@ -998,201 +561,69 @@ Remaining: none
 
 ### SelectionHelper
 
-`pointBottomRight`, `pointTopLeft`, `startPoint`, `onSelectStart`, `onSelectMove`, `onSelectOver`
+`pointBottomRight` (excluded: not-at-runtime), `pointTopLeft` (excluded: not-at-runtime), `startPoint` (excluded: not-at-runtime), `onSelectStart` (excluded: not-at-runtime), `onSelectMove` (excluded: not-at-runtime), `onSelectOver` (excluded: not-at-runtime)
 
 ### ShaderMaterial
 
-`isShaderMaterial`, `setValues`, `toJSON`, `fromJSON`, `defines`, `extensions` (partial), `defaultAttributeValues`
+`extensions` (partial)
 
 ### ShaderPass
 
-`fsQuad`
-
-### ShadowMaterial
-
-`isShadowMaterial`, `setValues`
-
-### ShapeGeometry
-
-`static fromJSON`
-
-### ShapePath
-
-`type`
+`fsQuad` (excluded: pass-internal)
 
 ### SimplexNoise
 
-`dot`, `dot3`, `dot4`
-
-### Skeleton
-
-`fromJSON`
-
-### SkeletonHelper
-
-`isSkeletonHelper`
-
-### SkinnedMesh
-
-`isSkinnedMesh`, `toJSON`
+`dot` (excluded: not-at-runtime), `dot3` (excluded: not-at-runtime), `dot4` (excluded: not-at-runtime)
 
 ### SMAAPass
 
-`edgesRT`, `weightsRT`, `areaTexture`, `searchTexture`, `uniformsEdges`, `materialEdges`, `uniformsWeights`, `materialWeights`, `uniformsBlend`, `materialBlend`, `fsQuad`, `getAreaTexture`, `getSearchTexture`
+`edgesRT` (excluded: pass-internal), `weightsRT` (excluded: pass-internal), `areaTexture` (excluded: pass-internal), `searchTexture` (excluded: pass-internal), `uniformsEdges` (excluded: pass-internal), `materialEdges` (excluded: pass-internal), `uniformsWeights` (excluded: pass-internal), `materialWeights` (excluded: pass-internal), `uniformsBlend` (excluded: pass-internal), `materialBlend` (excluded: pass-internal), `fsQuad` (excluded: pass-internal), `getAreaTexture` (excluded: pass-internal), `getSearchTexture` (excluded: pass-internal)
 
 ### Source
 
-`isSource`, `data` (partial), `toJSON`
+`data` (partial)
 
 ### Sphere
 
-`isSphere`, `empty` (unavailable) (deprecated)
-
-### SphereGeometry
-
-`static fromJSON`
-
-### SphericalHarmonics3
-
-`isSphericalHarmonics3`
-
-### SplineCurve
-
-`isSplineCurve`
-
-### SpotLight
-
-`isSpotLight`, `toJSON`
-
-### SpotLightHelper
-
-`cone`
+`empty` (unavailable) (deprecated)
 
 ### Sprite
 
-`isSprite`, `count`
-
-### SpriteMaterial
-
-`isSpriteMaterial`, `setValues`
+`count` (excluded: webgpu)
 
 ### SVGLoader
 
-`static getStrokeStyle`, `static pointsToStrokeWithBuffers`, `static createShapes` (deprecated)
-
-### TetrahedronGeometry
-
-`static fromJSON`
-
-### Texture
-
-`isTexture`, `image`, `static DEFAULT_IMAGE`, `static DEFAULT_MAPPING`, `setValues`
-
-### TextureLoader
-
-`load`
+`static pointsToStrokeWithBuffers` (excluded: loader-internal)
 
 ### ThreeMFLoader
 
-`availableExtensions`, `addExtension`
-
-### TorusGeometry
-
-`static fromJSON`
-
-### TorusKnotGeometry
-
-`static fromJSON`
+`availableExtensions` (excluded: raw-javascript), `addExtension` (excluded: raw-javascript)
 
 ### TransformControls
 
-`mode` (partial), `space` (partial), `minx`, `pointerHover`, `pointerDown`, `pointerMove`, `pointerUp`, `getMode`, `setTranslationSnap`, `setRotationSnap`, `setScaleSnap`, `setSize`
-
-### Triangle
-
-`static getInterpolation`
-
-### TubeGeometry
-
-`static fromJSON`
-
-### Uniform
-
-`type`, `name`, `isUniform`
+`mode` (partial), `space` (partial)
 
 ### UniformsGroup
 
-`isUniformsGroup`, `uniforms` (partial)
+`uniforms` (partial)
 
 ### UnrealBloomPass
 
-`needsUpdate`, `renderTargetsHorizontal`, `renderTargetsVertical`, `nMips`, `renderTargetBright`, `highPassUniforms`, `materialHighPassFilter`, `separableBlurMaterials`, `compositeMaterial`, `bloomTintColors`, `copyUniforms`, `blendMaterial`
-
-### USDZExporter
-
-`textureUtils`, `setTextureUtils`, `parse`
-
-### Vector2
-
-`[Symbol.iterator]`
-
-### Vector3
-
-`[Symbol.iterator]`
-
-### Vector4
-
-`[Symbol.iterator]`
-
-### VertexNormalsHelper
-
-`isVertexNormalsHelper`
-
-### VideoFrameTexture
-
-`constructor`, `setFrame`
-
-### VideoTexture
-
-`isVideoTexture`, `magFilter`, `minFilter`, `generateMipmaps`, `needsUpdate`
-
-### WebGL3DRenderTarget
-
-`textures`, `isWebGL3DRenderTarget`
-
-### WebGLArrayRenderTarget
-
-`textures`, `isWebGLArrayRenderTarget`
+`needsUpdate` (excluded: not-at-runtime), `renderTargetsHorizontal` (excluded: pass-internal), `renderTargetsVertical` (excluded: pass-internal), `nMips` (excluded: pass-internal), `renderTargetBright` (excluded: pass-internal), `highPassUniforms` (excluded: pass-internal), `materialHighPassFilter` (excluded: pass-internal), `separableBlurMaterials` (excluded: pass-internal), `compositeMaterial` (excluded: pass-internal), `copyUniforms` (excluded: pass-internal), `blendMaterial` (excluded: pass-internal)
 
 ### WebGLCapabilities
 
-`constructor`, `isWebGL2`
-
-### WebGLCapabilities
-
-`constructor`, `backend`, `maxAnisotropy`, `maxUniformBlockSize`, `getUniformBufferLimit`
-
-### WebGLCubeRenderTarget
-
-`textures`
+`constructor` (excluded: renderer-internal)
 
 ### WebGLInfo
 
-`constructor`, `memory` (partial), `programs` (partial), `render` (partial), `update`
+`constructor` (excluded: renderer-internal), `memory` (partial), `programs` (partial), `render` (partial), `update` (excluded: renderer-internal)
 
 ### WebGLRenderer
 
-`debug` (partial), `extensions`, `shadowMap` (partial), `properties`, `renderLists`, `state`, `xr`, `getContext`, `getContextAttributes`, `setEffects`, `setNodesHandler`, `renderBufferDirect`
-
-### WebGLRenderTarget
-
-`isWebGLRenderTarget`
+`shadowMap` (partial), `renderLists` (excluded: renderer-internal), `state` (excluded: renderer-internal), `xr` (excluded: xr), `setNodesHandler` (excluded: webgpu)
 
 ### WebGLUtils
 
-`constructor`, `convert`
-
-### WireframeGeometry
-
-`parameters`
+`constructor` (excluded: renderer-internal), `convert` (excluded: renderer-internal)
 

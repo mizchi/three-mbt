@@ -60,3 +60,10 @@ pub extern "js" fn UnrealBloomPass::clear_color(
   self : UnrealBloomPass,
 ) -> Color =
   #| (self) => self.clearColor
+
+///|
+/// Live per-mip tints, from the sharpest blur to the widest.
+pub extern "js" fn UnrealBloomPass::bloom_tint_colors(
+  self : UnrealBloomPass,
+) -> FixedArray[Vector3] =
+  #| (self) => self.bloomTintColors.slice()

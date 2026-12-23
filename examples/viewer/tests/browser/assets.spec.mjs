@@ -88,3 +88,20 @@ test('missing decoders and invalid media reject with typed errors', async ({page
   expect(result).toEqual([1,1,1,1,1]);
   expect(errors).toEqual([]);
 });
+
+test('KTX2 and Draco loaders decode bytes, load files and reject invalid data', async ({page}) => {
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const glb=await readFile('tests/fixtures/draco.glb');
+  const jsonLength=glb.readUInt32LE(12), gltf=JSON.parse(glb.subarray(20,20+jsonLength));
+  const primitive=gltf.meshes[0].primitives[0];
+  const view=gltf.bufferViews[primitive.extensions.KHR_draco_mesh_compression.bufferView];
+  const start=28+jsonLength+(view.byteOffset??0), draco=glb.subarray(start,start+view.byteLength);
+  await serve(page);
+  await page.route('http://assets.test/mesh.drc',route=>route.fulfill({body:draco,contentType:'application/octet-stream'}));
+  const result=await page.evaluate(async ({url,ktx2,bytes})=>Array.from(await (await import(url)).decode_bytes(Uint8Array.from(ktx2),'/mesh.drc',Uint8Array.from(bytes))),
+    {url:moduleUrl,ktx2:[...await readFile('tests/fixtures/2d_uastc.ktx2')],bytes:[...draco]});
+  const {count}=gltf.accessors[primitive.attributes.POSITION];
+  expect(result[0]).toBeGreaterThan(0);
+  expect(result.slice(1)).toEqual([count,count,1]);
+  expect(errors).toEqual([]);
+});

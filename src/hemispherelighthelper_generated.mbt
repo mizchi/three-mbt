@@ -61,6 +61,12 @@ pub fn HemisphereLightHelper::set_color(
 }
 
 ///|
+pub extern "js" fn HemisphereLightHelper::material(
+  self : HemisphereLightHelper,
+) -> MeshBasicMaterial =
+  #| (self) => self.material
+
+///|
 pub extern "js" fn HemisphereLightHelper::cast_shadow(
   self : HemisphereLightHelper,
 ) -> Bool =
