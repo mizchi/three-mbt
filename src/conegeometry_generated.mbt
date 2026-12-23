@@ -202,3 +202,7 @@ pub extern "js" fn ConeGeometry::center(self : ConeGeometry) -> BufferGeometry =
 ///|
 pub extern "js" fn ConeGeometry::dispose(self : ConeGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn ConeGeometry::kind(self : ConeGeometry) -> String =
+  #| (self) => self.type

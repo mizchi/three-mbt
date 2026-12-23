@@ -16,7 +16,8 @@ export const dataBindings = [
     ]),
   ], { factory: null }),
   cls('Layers', '', [
-    expr('mask', '', 'UInt', 'self.mask >>> 0'), m('set', 'channel : Int'), m('enable', 'channel : Int'),
+    // MoonBit's JS backend represents UInt as a signed 32-bit number.
+    expr('mask', '', 'UInt', 'self.mask | 0'), m('set', 'channel : Int'), m('enable', 'channel : Int'),
     m('disable', 'channel : Int'), m('toggle', 'channel : Int'), m('intersects', 'other : Layers', 'Bool', 'test'),
     m('is_enabled', 'channel : Int', 'Bool', 'isEnabled'), m('enable_all', '', 'Unit', 'enableAll'), m('disable_all', '', 'Unit', 'disableAll'),
   ]),

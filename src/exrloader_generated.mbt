@@ -38,3 +38,25 @@ pub extern "js" fn EXRLoader::set_data_type(
 
 ///|
 pub fn EXRLoader::as_loader(self : EXRLoader) -> Loader = "%identity"
+
+///|
+pub extern "js" fn EXRLoader::output_format(self : EXRLoader) -> TextureFormat =
+  #| (self) => self.outputFormat
+
+///|
+pub extern "js" fn EXRLoader::part(self : EXRLoader) -> Int32 =
+  #| (self) => self.part
+
+///|
+pub extern "js" fn EXRLoader::set_output_format(
+  self : EXRLoader,
+  format : TextureFormat,
+) -> EXRLoader =
+  #| (self, format) => self.setOutputFormat(format)
+
+///|
+pub extern "js" fn EXRLoader::set_part(
+  self : EXRLoader,
+  part : Int32,
+) -> EXRLoader =
+  #| (self, part) => self.setPart(part)

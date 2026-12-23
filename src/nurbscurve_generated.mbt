@@ -219,3 +219,7 @@ pub extern "js" fn NURBSCurve::compute_frenet_frames(
   closed : Bool,
 ) -> FrenetFrames =
   #| (self, segments, closed) => self.computeFrenetFrames(segments, closed)
+
+///|
+pub extern "js" fn NURBSCurve::kind(self : NURBSCurve) -> String =
+  #| (self) => self.type

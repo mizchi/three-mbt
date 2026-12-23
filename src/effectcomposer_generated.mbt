@@ -88,3 +88,55 @@ pub extern "js" fn EffectComposer::write_buffer(
 ///|
 pub extern "js" fn EffectComposer::dispose(self : EffectComposer) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn EffectComposer::renderer(
+  self : EffectComposer,
+) -> WebGLRenderer =
+  #| (self) => self.renderer
+
+///|
+pub extern "js" fn EffectComposer::render_target1(
+  self : EffectComposer,
+) -> WebGLRenderTarget =
+  #| (self) => self.renderTarget1
+
+///|
+pub extern "js" fn EffectComposer::render_target2(
+  self : EffectComposer,
+) -> WebGLRenderTarget =
+  #| (self) => self.renderTarget2
+
+///|
+pub extern "js" fn EffectComposer::copy_pass(
+  self : EffectComposer,
+) -> ShaderPass =
+  #| (self) => self.copyPass
+
+///|
+pub extern "js" fn EffectComposer::timer(self : EffectComposer) -> Timer =
+  #| (self) => self.timer
+
+///|
+pub extern "js" fn EffectComposer::swap_buffers(self : EffectComposer) -> Unit =
+  #| (self) => self.swapBuffers()
+
+///|
+pub extern "js" fn EffectComposer::is_last_enabled_pass(
+  self : EffectComposer,
+  index : Int32,
+) -> Bool =
+  #| (self, index) => self.isLastEnabledPass(index)
+
+///|
+/// Recreates both buffers from the renderer's current size and pixel ratio.
+pub extern "js" fn EffectComposer::reset(self : EffectComposer) -> Unit =
+  #| (self) => self.reset()
+
+///|
+/// Takes ownership of target and uses it as the first buffer.
+pub extern "js" fn EffectComposer::reset_with_target(
+  self : EffectComposer,
+  target : WebGLRenderTarget,
+) -> Unit =
+  #| (self, target) => self.reset(target)

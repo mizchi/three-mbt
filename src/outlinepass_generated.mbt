@@ -79,3 +79,78 @@ pub extern "js" fn OutlinePass::set_pulse_period(
   value : Double,
 ) -> Unit =
   #| (self, value) => { self.pulsePeriod = value; }
+
+///|
+pub extern "js" fn OutlinePass::resolution(self : OutlinePass) -> Vector2 =
+  #| (self) => self.resolution
+
+///|
+pub extern "js" fn OutlinePass::render_scene(self : OutlinePass) -> Scene =
+  #| (self) => self.renderScene
+
+///|
+pub extern "js" fn OutlinePass::set_render_scene(
+  self : OutlinePass,
+  value : Scene,
+) -> Unit =
+  #| (self, value) => { self.renderScene = value; }
+
+///|
+pub extern "js" fn OutlinePass::render_camera(self : OutlinePass) -> Camera =
+  #| (self) => self.renderCamera
+
+///|
+pub extern "js" fn OutlinePass::set_render_camera(
+  self : OutlinePass,
+  value : Camera,
+) -> Unit =
+  #| (self, value) => { self.renderCamera = value; }
+
+///|
+pub extern "js" fn OutlinePass::use_pattern_texture(self : OutlinePass) -> Bool =
+  #| (self) => self.usePatternTexture
+
+///|
+pub extern "js" fn OutlinePass::set_use_pattern_texture(
+  self : OutlinePass,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.usePatternTexture = value; }
+
+///|
+extern "js" fn OutlinePass::ffi_pattern_texture(
+  self : OutlinePass,
+) -> Nullable[Texture] =
+  #| (self) => self.patternTexture
+
+///|
+pub fn OutlinePass::pattern_texture(self : OutlinePass) -> Texture? {
+  self.ffi_pattern_texture().to_option()
+}
+
+///|
+extern "js" fn OutlinePass::ffi_set_pattern_texture(
+  self : OutlinePass,
+  value : Nullable[Texture],
+) -> Unit =
+  #| (self, value) => { self.patternTexture = value; }
+
+///|
+pub fn OutlinePass::set_pattern_texture(
+  self : OutlinePass,
+  value : Texture?,
+) -> Unit {
+  self.ffi_set_pattern_texture(Nullable::from_option(value))
+}
+
+///|
+pub extern "js" fn OutlinePass::down_sample_ratio(self : OutlinePass) -> Double =
+  #| (self) => self.downSampleRatio
+
+///|
+/// Takes effect at the next set_size().
+pub extern "js" fn OutlinePass::set_down_sample_ratio(
+  self : OutlinePass,
+  value : Double,
+) -> Unit =
+  #| (self, value) => { self.downSampleRatio = value; }

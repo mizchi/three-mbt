@@ -200,3 +200,7 @@ pub fn Curve2::from_json_string(
     Err(message) => raise SerializationError(message)
   }
 }
+
+///|
+pub extern "js" fn Curve2::kind(self : Curve2) -> String =
+  #| (self) => self.type

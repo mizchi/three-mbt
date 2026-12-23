@@ -174,3 +174,7 @@ pub extern "js" fn EdgesGeometry::center(
 ///|
 pub extern "js" fn EdgesGeometry::dispose(self : EdgesGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn EdgesGeometry::kind(self : EdgesGeometry) -> String =
+  #| (self) => self.type

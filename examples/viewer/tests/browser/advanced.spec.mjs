@@ -69,3 +69,24 @@ test('GLB and glTF exports round-trip animation, metadata and visibility', async
   expect(result.slice(4)).toEqual([1, 1, 1, 1, 1, 1]);
   expect(errors).toEqual([]);
 });
+
+test('renderer sorting, override materials and partial clears change real pixels', async ({ page }) => {
+  const result = await page.evaluate(async url => Array.from((await import(url)).render_order()), moduleUrl);
+  const [red, blue, green] = [0xff0000, 0x0000ff, 0x00ff00];
+  // Creation order gives red the lower material id; the scene graph lists blue first.
+  expect(result).toEqual([blue, red, blue, red, green, green, 0]);
+});
+
+test('renderer settings, capabilities and manual updates follow native state', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if(m.type() === 'error') errors.push(m.text()); });
+  const result = await page.evaluate(async url => {
+    const api = await import(url);
+    return { settings: Array.from(api.renderer_settings()), updates: Array.from(api.renderer_updates()), composer: Array.from(api.composer_state()) };
+  }, moduleUrl);
+  expect(result.settings).toEqual(Array(8).fill(true));
+  expect(result.updates).toEqual([0, 1, 1, 2, 2]);
+  expect(result.composer).toEqual(Array(5).fill(true));
+  expect(errors).toEqual([]);
+});

@@ -34,3 +34,13 @@ pub extern "js" fn WebGLCubeRenderTarget::dispose(
   self : WebGLCubeRenderTarget,
 ) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn WebGLCubeRenderTarget::clear(
+  self : WebGLCubeRenderTarget,
+  renderer : WebGLRenderer,
+  color : Bool,
+  depth : Bool,
+  stencil : Bool,
+) -> Unit =
+  #| (self, renderer, color, depth, stencil) => self.clear(renderer, color, depth, stencil)

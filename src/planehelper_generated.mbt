@@ -20,6 +20,28 @@ pub extern "js" fn PlaneHelper::dispose(self : PlaneHelper) -> Unit =
   #| (self) => self.dispose()
 
 ///|
+pub extern "js" fn PlaneHelper::plane(self : PlaneHelper) -> Plane =
+  #| (self) => self.plane
+
+///|
+pub extern "js" fn PlaneHelper::set_plane(
+  self : PlaneHelper,
+  value : Plane,
+) -> Unit =
+  #| (self, value) => { self.plane = value; }
+
+///|
+pub extern "js" fn PlaneHelper::size(self : PlaneHelper) -> Double =
+  #| (self) => self.size
+
+///|
+pub extern "js" fn PlaneHelper::set_size(
+  self : PlaneHelper,
+  value : Double,
+) -> Unit =
+  #| (self, value) => { self.size = value; }
+
+///|
 pub extern "js" fn PlaneHelper::cast_shadow(self : PlaneHelper) -> Bool =
   #| (self) => self.castShadow
 

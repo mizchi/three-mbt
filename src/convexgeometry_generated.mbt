@@ -173,3 +173,7 @@ pub extern "js" fn ConvexGeometry::center(
 ///|
 pub extern "js" fn ConvexGeometry::dispose(self : ConvexGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn ConvexGeometry::kind(self : ConvexGeometry) -> String =
+  #| (self) => self.type

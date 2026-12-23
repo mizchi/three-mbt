@@ -74,3 +74,22 @@ pub extern "js" fn GTAOPass::set_gbuffer(
 ///|
 pub extern "js" fn GTAOPass::clear_gbuffer(self : GTAOPass) -> Unit =
   #| (self) => self.setGBuffer()
+
+///|
+pub extern "js" fn GTAOPass::scene(self : GTAOPass) -> Scene =
+  #| (self) => self.scene
+
+///|
+pub extern "js" fn GTAOPass::set_scene(self : GTAOPass, value : Scene) -> Unit =
+  #| (self, value) => { self.scene = value; }
+
+///|
+pub extern "js" fn GTAOPass::camera(self : GTAOPass) -> Camera =
+  #| (self) => self.camera
+
+///|
+pub extern "js" fn GTAOPass::set_camera(
+  self : GTAOPass,
+  value : Camera,
+) -> Unit =
+  #| (self, value) => { self.camera = value; }

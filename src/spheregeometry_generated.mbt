@@ -206,3 +206,7 @@ pub extern "js" fn SphereGeometry::center(
 ///|
 pub extern "js" fn SphereGeometry::dispose(self : SphereGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn SphereGeometry::kind(self : SphereGeometry) -> String =
+  #| (self) => self.type

@@ -16,6 +16,15 @@ pub extern "js" fn AxesHelper::dispose(self : AxesHelper) -> Unit =
   #| (self) => self.dispose()
 
 ///|
+pub extern "js" fn AxesHelper::set_colors(
+  self : AxesHelper,
+  x_axis : Color,
+  y_axis : Color,
+  z_axis : Color,
+) -> Unit =
+  #| (self, x_axis, y_axis, z_axis) => self.setColors(x_axis, y_axis, z_axis)
+
+///|
 pub extern "js" fn AxesHelper::cast_shadow(self : AxesHelper) -> Bool =
   #| (self) => self.castShadow
 

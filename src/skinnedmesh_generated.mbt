@@ -107,6 +107,17 @@ pub extern "js" fn SkinnedMesh::apply_bone_transform4(
   #| (self, index, vector) => self.applyBoneTransform(index, vector)
 
 ///|
+pub extern "js" fn SkinnedMesh::bind_mode(self : SkinnedMesh) -> SkinBindMode =
+  #| (self) => ["attached","detached"].indexOf(self.bindMode)
+
+///|
+pub extern "js" fn SkinnedMesh::set_bind_mode(
+  self : SkinnedMesh,
+  value : SkinBindMode,
+) -> Unit =
+  #| (self, value) => { self.bindMode = ["attached","detached"][value]; }
+
+///|
 pub extern "js" fn SkinnedMesh::cast_shadow(self : SkinnedMesh) -> Bool =
   #| (self) => self.castShadow
 

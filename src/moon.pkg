@@ -7,4 +7,5 @@ import {
 
 import {
   "moonbitlang/async",
+  "moonbitlang/core/math",
 } for "test"

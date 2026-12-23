@@ -176,3 +176,7 @@ pub extern "js" fn DecalGeometry::center(
 ///|
 pub extern "js" fn DecalGeometry::dispose(self : DecalGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn DecalGeometry::kind(self : DecalGeometry) -> String =
+  #| (self) => self.type

@@ -175,3 +175,7 @@ pub extern "js" fn WireframeGeometry::center(
 ///|
 pub extern "js" fn WireframeGeometry::dispose(self : WireframeGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn WireframeGeometry::kind(self : WireframeGeometry) -> String =
+  #| (self) => self.type

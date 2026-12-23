@@ -16,6 +16,21 @@ pub extern "js" fn Sprite::center(self : Sprite) -> Vector2 =
   #| (self) => self.center
 
 ///|
+pub extern "js" fn Sprite::geometry(self : Sprite) -> BufferGeometry =
+  #| (self) => self.geometry
+
+///|
+pub extern "js" fn Sprite::material(self : Sprite) -> SpriteMaterial =
+  #| (self) => self.material
+
+///|
+pub extern "js" fn Sprite::set_material(
+  self : Sprite,
+  value : SpriteMaterial,
+) -> Unit =
+  #| (self, value) => { self.material = value; }
+
+///|
 pub extern "js" fn Sprite::cast_shadow(self : Sprite) -> Bool =
   #| (self) => self.castShadow
 

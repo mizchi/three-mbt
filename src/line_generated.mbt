@@ -23,6 +23,68 @@ pub extern "js" fn Line::geometry(self : Line) -> BufferGeometry =
   #| (self) => self.geometry
 
 ///|
+pub extern "js" fn Line::material(self : Line) -> Material =
+  #| (self) => self.material
+
+///|
+pub extern "js" fn Line::set_material(self : Line, value : Material) -> Unit =
+  #| (self, value) => { self.material = value; }
+
+///|
+pub extern "js" fn Line::update_morph_targets(self : Line) -> Unit =
+  #| (self) => self.updateMorphTargets()
+
+///|
+pub extern "js" fn Line::morph_target_names(self : Line) -> FixedArray[String] =
+  #| (self) => Object.keys(self.morphTargetDictionary ?? {})
+
+///|
+pub extern "js" fn Line::morph_target_influences(
+  self : Line,
+) -> FixedArray[Double] =
+  #| (self) => self.morphTargetInfluences?.slice() ?? []
+
+///|
+extern "js" fn Line::ffi_morph_target_index(
+  self : Line,
+  name : String,
+) -> Nullable[Int32] =
+  #| (self, name) => self.morphTargetDictionary && Object.hasOwn(self.morphTargetDictionary, name) ? self.morphTargetDictionary[name] : null
+
+///|
+pub fn Line::morph_target_index(self : Line, name : String) -> Int32? {
+  self.ffi_morph_target_index(name).to_option()
+}
+
+///|
+extern "js" fn Line::ffi_morph_influence(
+  self : Line,
+  index : Int32,
+) -> Nullable[Double] =
+  #| (self, index) => index >= 0 && index < (self.morphTargetInfluences?.length ?? 0) ? self.morphTargetInfluences[index] : null
+
+///|
+pub fn Line::morph_influence(self : Line, index : Int32) -> Double? {
+  self.ffi_morph_influence(index).to_option()
+}
+
+///|
+pub extern "js" fn Line::set_morph_influence(
+  self : Line,
+  index : Int32,
+  weight : Double,
+) -> Bool =
+  #| (self, index, weight) => { if (index < 0 || index >= (self.morphTargetInfluences?.length ?? 0)) return false; self.morphTargetInfluences[index] = weight; return true; }
+
+///|
+pub extern "js" fn Line::set_morph_weight(
+  self : Line,
+  name : String,
+  weight : Double,
+) -> Bool =
+  #| (self, name, weight) => { const dict = self.morphTargetDictionary; if (!dict || !Object.hasOwn(dict, name)) return false; const index = dict[name]; if (index < 0 || index >= (self.morphTargetInfluences?.length ?? 0)) return false; self.morphTargetInfluences[index] = weight; return true; }
+
+///|
 pub extern "js" fn Line::cast_shadow(self : Line) -> Bool =
   #| (self) => self.castShadow
 

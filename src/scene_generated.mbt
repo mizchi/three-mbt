@@ -127,6 +127,27 @@ pub extern "js" fn Scene::environment_rotation(self : Scene) -> Euler =
   #| (self) => self.environmentRotation
 
 ///|
+extern "js" fn Scene::ffi_override_material(self : Scene) -> Nullable[Material] =
+  #| (self) => self.overrideMaterial
+
+///|
+pub fn Scene::override_material(self : Scene) -> Material? {
+  self.ffi_override_material().to_option()
+}
+
+///|
+extern "js" fn Scene::ffi_set_override_material(
+  self : Scene,
+  value : Nullable[Material],
+) -> Unit =
+  #| (self, value) => { self.overrideMaterial = value; }
+
+///|
+pub fn Scene::set_override_material(self : Scene, value : Material?) -> Unit {
+  self.ffi_set_override_material(Nullable::from_option(value))
+}
+
+///|
 pub extern "js" fn Scene::cast_shadow(self : Scene) -> Bool =
   #| (self) => self.castShadow
 

@@ -182,3 +182,9 @@ pub extern "js" fn IcosahedronGeometry::dispose(
   self : IcosahedronGeometry,
 ) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn IcosahedronGeometry::kind(
+  self : IcosahedronGeometry,
+) -> String =
+  #| (self) => self.type

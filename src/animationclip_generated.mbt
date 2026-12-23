@@ -105,3 +105,35 @@ pub fn AnimationClip::to_json_string(
     Err(message) => raise SerializationError(message)
   }
 }
+
+///|
+#module("@mizchi/three-mbt/statics")
+extern "js" fn AnimationClip::ffi_find_by_name(
+  clips : FixedArray[AnimationClip],
+  name : String,
+) -> Nullable[AnimationClip] = "AnimationClip_find_by_name"
+
+///|
+pub fn AnimationClip::find_by_name(
+  clips : FixedArray[AnimationClip],
+  name : String,
+) -> AnimationClip? {
+  AnimationClip::ffi_find_by_name(clips, name).to_option()
+}
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn AnimationClip::from_morph_targets(
+  name : String,
+  targets : FixedArray[String],
+  fps : Double,
+  no_loop : Bool,
+) -> AnimationClip = "AnimationClip_from_morph_targets"
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn AnimationClip::clips_from_morph_targets(
+  targets : FixedArray[String],
+  fps : Double,
+  no_loop : Bool,
+) -> FixedArray[AnimationClip] = "AnimationClip_clips_from_morph_targets"

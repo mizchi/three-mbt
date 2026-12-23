@@ -205,3 +205,7 @@ pub extern "js" fn TorusGeometry::center(
 ///|
 pub extern "js" fn TorusGeometry::dispose(self : TorusGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn TorusGeometry::kind(self : TorusGeometry) -> String =
+  #| (self) => self.type

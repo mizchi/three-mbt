@@ -721,6 +721,38 @@ pub extern "js" fn Object3D::clear_on_after_shadow(self : Object3D) -> Unit =
   #| (self) => { self.onAfterShadow=()=>{}; }
 
 ///|
+/// Tests this object only, ignoring children, layers and hit order.
+pub extern "js" fn Object3D::raycast(
+  self : Object3D,
+  raycaster : Raycaster,
+) -> FixedArray[Intersection] =
+  #| (self, raycaster) => { const hits = []; self.raycast(raycaster, hits); return hits; }
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn Object3D::default_up() -> Vector3 = "Object3D_default_up"
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn Object3D::default_matrix_auto_update() -> Bool = "Object3D_default_matrix_auto_update"
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn Object3D::set_default_matrix_auto_update(
+  value : Bool,
+) -> Unit = "Object3D_set_default_matrix_auto_update"
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn Object3D::default_matrix_world_auto_update() -> Bool = "Object3D_default_matrix_world_auto_update"
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn Object3D::set_default_matrix_world_auto_update(
+  value : Bool,
+) -> Unit = "Object3D_set_default_matrix_world_auto_update"
+
+///|
 /// Copies coordinates into the live position vector; does not retain the input vector.
 pub extern "js" fn Object3D::set_position(
   self : Object3D,

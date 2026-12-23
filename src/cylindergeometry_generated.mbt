@@ -208,3 +208,7 @@ pub extern "js" fn CylinderGeometry::center(
 ///|
 pub extern "js" fn CylinderGeometry::dispose(self : CylinderGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn CylinderGeometry::kind(self : CylinderGeometry) -> String =
+  #| (self) => self.type

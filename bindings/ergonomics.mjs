@@ -57,9 +57,9 @@ export function extendErgonomics(bindings) {
     Object3D: 'id uuid kind name set_name position rotation quaternion scale up matrix matrix_world visible set_visible set_cast_shadow set_receive_shadow cast_shadow receive_shadow children parent add remove remove_from_parent attach look_at rotate_x rotate_y rotate_z translate_x translate_y translate_z apply_matrix4 apply_quaternion update_matrix update_matrix_world update_world_matrix get_world_position get_world_quaternion get_world_scale get_world_direction local_to_world world_to_local traverse traverse_visible get_object_by_name',
     Material: 'id kind name set_name opacity set_opacity transparent set_transparent visible set_visible depth_test set_depth_test depth_write set_depth_write dispose mark_needs_update',
     MeshStandardMaterial: 'color roughness set_roughness metalness set_metalness flat_shading set_flat_shading wireframe set_wireframe',
-    BufferGeometry: 'id name set_name get_attribute has_attribute get_index set_attribute set_indices compute_vertex_normals compute_bounding_box compute_bounding_sphere bounding_box bounding_sphere translate scale rotate_x rotate_y rotate_z apply_matrix4 center dispose',
-    Curve2: 'get_point get_point_at get_tangent get_tangent_at get_points get_spaced_points get_length update_arc_lengths',
-    Curve3: 'get_point get_point_at get_tangent get_tangent_at get_points get_spaced_points get_length update_arc_lengths compute_frenet_frames',
+    BufferGeometry: 'id kind name set_name get_attribute has_attribute get_index set_attribute set_indices compute_vertex_normals compute_bounding_box compute_bounding_sphere bounding_box bounding_sphere translate scale rotate_x rotate_y rotate_z apply_matrix4 center dispose',
+    Curve2: 'kind get_point get_point_at get_tangent get_tangent_at get_points get_spaced_points get_length update_arc_lengths',
+    Curve3: 'kind get_point get_point_at get_tangent get_tangent_at get_points get_spaced_points get_length update_arc_lengths compute_frenet_frames',
   };
   const allowed = new Map(Object.entries(inherited).map(([base, names]) => [base, new Set(names.split(' '))]));
   const complete = new Set();

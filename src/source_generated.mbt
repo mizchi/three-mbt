@@ -52,3 +52,7 @@ extern "js" fn Source::ffi_rgba_bytes(self : Source) -> Nullable[Bytes] =
 pub fn Source::rgba_bytes(self : Source) -> Bytes? {
   self.ffi_rgba_bytes().to_option()
 }
+
+///|
+pub extern "js" fn Source::id(self : Source) -> Int32 =
+  #| (self) => self.id

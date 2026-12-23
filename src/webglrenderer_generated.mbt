@@ -354,3 +354,197 @@ pub extern "js" fn WebGLRenderer::set_array_render_target(
   mip_level : Int32,
 ) -> Unit =
   #| (self, target, layer, mip_level) => self.setRenderTarget(target, layer, mip_level)
+
+///|
+pub extern "js" fn WebGLRenderer::auto_clear_color(
+  self : WebGLRenderer,
+) -> Bool =
+  #| (self) => self.autoClearColor
+
+///|
+pub extern "js" fn WebGLRenderer::set_auto_clear_color(
+  self : WebGLRenderer,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.autoClearColor = value; }
+
+///|
+pub extern "js" fn WebGLRenderer::auto_clear_depth(
+  self : WebGLRenderer,
+) -> Bool =
+  #| (self) => self.autoClearDepth
+
+///|
+pub extern "js" fn WebGLRenderer::set_auto_clear_depth(
+  self : WebGLRenderer,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.autoClearDepth = value; }
+
+///|
+pub extern "js" fn WebGLRenderer::auto_clear_stencil(
+  self : WebGLRenderer,
+) -> Bool =
+  #| (self) => self.autoClearStencil
+
+///|
+pub extern "js" fn WebGLRenderer::set_auto_clear_stencil(
+  self : WebGLRenderer,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.autoClearStencil = value; }
+
+///|
+pub extern "js" fn WebGLRenderer::sort_objects(self : WebGLRenderer) -> Bool =
+  #| (self) => self.sortObjects
+
+///|
+pub extern "js" fn WebGLRenderer::set_sort_objects(
+  self : WebGLRenderer,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.sortObjects = value; }
+
+///|
+pub extern "js" fn WebGLRenderer::coordinate_system(
+  self : WebGLRenderer,
+) -> CoordinateSystem =
+  #| (self) => self.coordinateSystem
+
+///|
+pub extern "js" fn WebGLRenderer::transmission_resolution_scale(
+  self : WebGLRenderer,
+) -> Double =
+  #| (self) => self.transmissionResolutionScale
+
+///|
+pub extern "js" fn WebGLRenderer::set_transmission_resolution_scale(
+  self : WebGLRenderer,
+  value : Double,
+) -> Unit =
+  #| (self, value) => { self.transmissionResolutionScale = value; }
+
+///|
+pub extern "js" fn WebGLRenderer::check_shader_errors(
+  self : WebGLRenderer,
+) -> Bool =
+  #| (self) => self.debug.checkShaderErrors
+
+///|
+pub extern "js" fn WebGLRenderer::set_check_shader_errors(
+  self : WebGLRenderer,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.debug.checkShaderErrors = value; }
+
+///|
+pub extern "js" fn WebGLRenderer::shadows_enabled(self : WebGLRenderer) -> Bool =
+  #| (self) => self.shadowMap.enabled
+
+///|
+pub extern "js" fn WebGLRenderer::shadow_map_type(
+  self : WebGLRenderer,
+) -> ShadowMapType =
+  #| (self) => self.shadowMap.type
+
+///|
+pub extern "js" fn WebGLRenderer::shadow_map_auto_update(
+  self : WebGLRenderer,
+) -> Bool =
+  #| (self) => self.shadowMap.autoUpdate
+
+///|
+pub extern "js" fn WebGLRenderer::set_shadow_map_auto_update(
+  self : WebGLRenderer,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.shadowMap.autoUpdate = value; }
+
+///|
+/// Requests one shadow-map pass when shadow_map_auto_update() is false.
+pub extern "js" fn WebGLRenderer::mark_shadow_map_needs_update(
+  self : WebGLRenderer,
+) -> Unit =
+  #| (self) => { self.shadowMap.needsUpdate = true; }
+
+///|
+pub extern "js" fn WebGLRenderer::get_clear_color(
+  self : WebGLRenderer,
+  target : Color,
+) -> Color =
+  #| (self, target) => self.getClearColor(target)
+
+///|
+pub extern "js" fn WebGLRenderer::get_clear_alpha(
+  self : WebGLRenderer,
+) -> Double =
+  #| (self) => self.getClearAlpha()
+
+///|
+pub extern "js" fn WebGLRenderer::set_clear_alpha(
+  self : WebGLRenderer,
+  alpha : Double,
+) -> Unit =
+  #| (self, alpha) => self.setClearAlpha(alpha)
+
+///|
+pub extern "js" fn WebGLRenderer::clear_color(self : WebGLRenderer) -> Unit =
+  #| (self) => self.clearColor()
+
+///|
+pub extern "js" fn WebGLRenderer::clear_depth(self : WebGLRenderer) -> Unit =
+  #| (self) => self.clearDepth()
+
+///|
+pub extern "js" fn WebGLRenderer::clear_stencil(self : WebGLRenderer) -> Unit =
+  #| (self) => self.clearStencil()
+
+///|
+pub extern "js" fn WebGLRenderer::force_context_restore(
+  self : WebGLRenderer,
+) -> Unit =
+  #| (self) => self.forceContextRestore()
+
+///|
+pub extern "js" fn WebGLRenderer::set_drawing_buffer_size(
+  self : WebGLRenderer,
+  width : Int32,
+  height : Int32,
+  pixel_ratio : Double,
+) -> Unit =
+  #| (self, width, height, pixel_ratio) => self.setDrawingBufferSize(width, height, pixel_ratio)
+
+///|
+pub extern "js" fn WebGLRenderer::get_current_viewport(
+  self : WebGLRenderer,
+  target : Vector4,
+) -> Vector4 =
+  #| (self, target) => self.getCurrentViewport(target)
+
+///|
+/// A negative result draws the first item earlier. Applies only while sort_objects() is true.
+pub extern "js" fn WebGLRenderer::set_opaque_sort(
+  self : WebGLRenderer,
+  compare : (RenderItem, RenderItem) -> Double,
+) -> Unit =
+  #| (self, compare) => self.setOpaqueSort(compare)
+
+///|
+pub extern "js" fn WebGLRenderer::clear_opaque_sort(
+  self : WebGLRenderer,
+) -> Unit =
+  #| (self) => self.setOpaqueSort(null)
+
+///|
+/// A negative result draws the first item earlier. Applies only while sort_objects() is true.
+pub extern "js" fn WebGLRenderer::set_transparent_sort(
+  self : WebGLRenderer,
+  compare : (RenderItem, RenderItem) -> Double,
+) -> Unit =
+  #| (self, compare) => self.setTransparentSort(compare)
+
+///|
+pub extern "js" fn WebGLRenderer::clear_transparent_sort(
+  self : WebGLRenderer,
+) -> Unit =
+  #| (self) => self.setTransparentSort(null)

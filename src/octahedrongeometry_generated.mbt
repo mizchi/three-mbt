@@ -182,3 +182,9 @@ pub extern "js" fn OctahedronGeometry::dispose(
   self : OctahedronGeometry,
 ) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn OctahedronGeometry::kind(
+  self : OctahedronGeometry,
+) -> String =
+  #| (self) => self.type

@@ -126,3 +126,24 @@ pub fn SceneUtils::uv_debug(
     Err(message) => raise ModelingError(message)
   }
 }
+
+///|
+pub extern "js" fn SceneUtils::list_objects(
+  self : SceneUtils,
+  object : Object3D,
+) -> FixedArray[Object3D] =
+  #| (self, object) => self.listObjects(object)
+
+///|
+pub extern "js" fn SceneUtils::list_visible_objects(
+  self : SceneUtils,
+  object : Object3D,
+) -> FixedArray[Object3D] =
+  #| (self, object) => self.listVisibleObjects(object)
+
+///|
+pub extern "js" fn SceneUtils::list_ancestors(
+  self : SceneUtils,
+  object : Object3D,
+) -> FixedArray[Object3D] =
+  #| (self, object) => self.listAncestors(object)

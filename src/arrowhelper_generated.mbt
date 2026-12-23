@@ -44,6 +44,14 @@ pub extern "js" fn ArrowHelper::dispose(self : ArrowHelper) -> Unit =
   #| (self) => self.dispose()
 
 ///|
+pub extern "js" fn ArrowHelper::line(self : ArrowHelper) -> Line =
+  #| (self) => self.line
+
+///|
+pub extern "js" fn ArrowHelper::cone(self : ArrowHelper) -> Mesh =
+  #| (self) => self.cone
+
+///|
 pub extern "js" fn ArrowHelper::cast_shadow(self : ArrowHelper) -> Bool =
   #| (self) => self.castShadow
 

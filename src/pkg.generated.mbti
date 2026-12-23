@@ -197,8 +197,11 @@ pub(all) enum AnimationBlendMode {
 pub type AnimationClip
 pub fn AnimationClip::AnimationClip(String, Double, FixedArray[KeyframeTrack]) -> Self
 pub fn AnimationClip::blend_mode(Self) -> AnimationBlendMode
+pub fn AnimationClip::clips_from_morph_targets(FixedArray[String], Double, Bool) -> FixedArray[Self]
 pub fn AnimationClip::clone(Self) -> Self
 pub fn AnimationClip::duration(Self) -> Double
+pub fn AnimationClip::find_by_name(FixedArray[Self], String) -> Self?
+pub fn AnimationClip::from_morph_targets(String, FixedArray[String], Double, Bool) -> Self
 pub fn AnimationClip::name(Self) -> String
 pub fn AnimationClip::optimize(Self) -> Self
 pub fn AnimationClip::reset_duration(Self) -> Self
@@ -263,7 +266,9 @@ pub fn AnimationObjectGroup::uuid(Self) -> String
 
 #external
 pub type AnimationUtils
+pub fn AnimationUtils::get_keyframe_order(FixedArray[Double]) -> FixedArray[Int32]
 pub fn AnimationUtils::make_clip_additive(AnimationClip, Double, AnimationClip, Double) -> AnimationClip
+pub fn AnimationUtils::sorted_array(FixedArray[Double], Int32, FixedArray[Int32]) -> FixedArray[Double]
 pub fn AnimationUtils::subclip(AnimationClip, String, Double, Double, Double) -> AnimationClip
 
 #external
@@ -278,6 +283,7 @@ pub fn ArcCurve::get_points(Self, Int32) -> FixedArray[Vector2]
 pub fn ArcCurve::get_spaced_points(Self, Int32) -> FixedArray[Vector2]
 pub fn ArcCurve::get_tangent(Self, Double, target? : Vector2) -> Vector2
 pub fn ArcCurve::get_tangent_at(Self, Double, target? : Vector2) -> Vector2
+pub fn ArcCurve::kind(Self) -> String
 pub fn ArcCurve::update_arc_lengths(Self) -> Unit
 
 #external
@@ -359,6 +365,7 @@ pub fn ArrowHelper::as_object3d(Self) -> Object3D
 pub fn ArrowHelper::attach(Self, Object3D) -> Object3D
 pub fn ArrowHelper::cast_shadow(Self) -> Bool
 pub fn ArrowHelper::children(Self) -> FixedArray[Object3D]
+pub fn ArrowHelper::cone(Self) -> Mesh
 pub fn ArrowHelper::dispose(Self) -> Unit
 pub fn ArrowHelper::get_world_direction(Self, Vector3) -> Vector3
 pub fn ArrowHelper::get_world_position(Self, Vector3) -> Vector3
@@ -366,6 +373,7 @@ pub fn ArrowHelper::get_world_quaternion(Self, Quaternion) -> Quaternion
 pub fn ArrowHelper::get_world_scale(Self, Vector3) -> Vector3
 pub fn ArrowHelper::id(Self) -> Int32
 pub fn ArrowHelper::kind(Self) -> String
+pub fn ArrowHelper::line(Self) -> Line
 pub fn ArrowHelper::local_to_world(Self, Vector3) -> Vector3
 pub fn ArrowHelper::look_at(Self, Vector3) -> Unit
 pub fn ArrowHelper::matrix(Self) -> Matrix4
@@ -453,6 +461,7 @@ pub fn AxesHelper::rotate_z(Self, Double) -> Object3D
 pub fn AxesHelper::rotation(Self) -> Euler
 pub fn AxesHelper::scale(Self) -> Vector3
 pub fn AxesHelper::set_cast_shadow(Self, Bool) -> Unit
+pub fn AxesHelper::set_colors(Self, Color, Color, Color) -> Unit
 pub fn AxesHelper::set_name(Self, String) -> Unit
 pub fn AxesHelper::set_position(Self, Vector3) -> Unit
 pub fn AxesHelper::set_position_xyz(Self, Double, Double, Double) -> Unit
@@ -655,11 +664,15 @@ pub type BokehPass
 pub fn BokehPass::BokehPass(Scene, PerspectiveCamera, Double, Double, Double) -> Self
 pub fn BokehPass::aperture(Self) -> Double
 pub fn BokehPass::as_pass(Self) -> Pass
+pub fn BokehPass::camera(Self) -> PerspectiveCamera
 pub fn BokehPass::focus(Self) -> Double
 pub fn BokehPass::max_blur(Self) -> Double
+pub fn BokehPass::scene(Self) -> Scene
 pub fn BokehPass::set_aperture(Self, Double) -> Unit
+pub fn BokehPass::set_camera(Self, PerspectiveCamera) -> Unit
 pub fn BokehPass::set_focus(Self, Double) -> Unit
 pub fn BokehPass::set_max_blur(Self, Double) -> Unit
+pub fn BokehPass::set_scene(Self, Scene) -> Unit
 pub fn BokehPass::uniforms(Self) -> Uniforms
 
 #external
@@ -773,6 +786,8 @@ pub fn Box3::expand_by_object(Self, Object3D, Bool) -> Self
 pub fn Box3::expand_by_point(Self, Vector3) -> Self
 pub fn Box3::expand_by_scalar(Self, Double) -> Self
 pub fn Box3::expand_by_vector(Self, Vector3) -> Self
+pub fn Box3::from_json(Self, @json.Json) -> Self raise SerializationError
+pub fn Box3::from_json_string(Self, String) -> Self raise SerializationError
 pub fn Box3::get_bounding_sphere(Self, Sphere) -> Sphere
 pub fn Box3::get_center(Self, Vector3) -> Vector3
 pub fn Box3::get_parameter(Self, Vector3, Vector3) -> Vector3
@@ -808,6 +823,7 @@ pub fn Box3Helper::apply_matrix4(Self, Matrix4) -> Unit
 pub fn Box3Helper::apply_quaternion(Self, Quaternion) -> Object3D
 pub fn Box3Helper::as_object3d(Self) -> Object3D
 pub fn Box3Helper::attach(Self, Object3D) -> Object3D
+pub fn Box3Helper::box(Self) -> Box3
 pub fn Box3Helper::cast_shadow(Self) -> Bool
 pub fn Box3Helper::children(Self) -> FixedArray[Object3D]
 pub fn Box3Helper::dispose(Self) -> Unit
@@ -833,6 +849,7 @@ pub fn Box3Helper::rotate_y(Self, Double) -> Object3D
 pub fn Box3Helper::rotate_z(Self, Double) -> Object3D
 pub fn Box3Helper::rotation(Self) -> Euler
 pub fn Box3Helper::scale(Self) -> Vector3
+pub fn Box3Helper::set_box(Self, Box3) -> Unit
 pub fn Box3Helper::set_cast_shadow(Self, Bool) -> Unit
 pub fn Box3Helper::set_name(Self, String) -> Unit
 pub fn Box3Helper::set_position(Self, Vector3) -> Unit
@@ -874,6 +891,7 @@ pub fn BoxGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn BoxGeometry::get_index(Self) -> BufferAttribute?
 pub fn BoxGeometry::has_attribute(Self, String) -> Bool
 pub fn BoxGeometry::id(Self) -> Int32
+pub fn BoxGeometry::kind(Self) -> String
 pub fn BoxGeometry::name(Self) -> String
 pub fn BoxGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn BoxGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -911,6 +929,7 @@ pub fn BoxHelper::look_at(Self, Vector3) -> Unit
 pub fn BoxHelper::matrix(Self) -> Matrix4
 pub fn BoxHelper::matrix_world(Self) -> Matrix4
 pub fn BoxHelper::name(Self) -> String
+pub fn BoxHelper::object(Self) -> Object3D
 pub fn BoxHelper::position(Self) -> Vector3
 pub fn BoxHelper::quaternion(Self) -> Quaternion
 pub fn BoxHelper::receive_shadow(Self) -> Bool
@@ -923,6 +942,7 @@ pub fn BoxHelper::rotate_z(Self, Double) -> Object3D
 pub fn BoxHelper::rotation(Self) -> Euler
 pub fn BoxHelper::scale(Self) -> Vector3
 pub fn BoxHelper::set_cast_shadow(Self, Bool) -> Unit
+pub fn BoxHelper::set_from_object(Self, Object3D) -> Self
 pub fn BoxHelper::set_name(Self, String) -> Unit
 pub fn BoxHelper::set_position(Self, Vector3) -> Unit
 pub fn BoxHelper::set_position_xyz(Self, Double, Double, Double) -> Unit
@@ -940,6 +960,7 @@ pub fn BoxHelper::translate_z(Self, Double) -> Object3D
 pub fn BoxHelper::traverse(Self, (Object3D) -> Unit) -> Unit
 pub fn BoxHelper::traverse_visible(Self, (Object3D) -> Unit) -> Unit
 pub fn BoxHelper::up(Self) -> Vector3
+pub fn BoxHelper::update(Self) -> Unit
 pub fn BoxHelper::update_matrix(Self) -> Unit
 pub fn BoxHelper::update_matrix_world(Self, Bool) -> Unit
 pub fn BoxHelper::update_world_matrix(Self, Bool, Bool) -> Unit
@@ -1222,6 +1243,7 @@ pub fn CameraHelper::apply_matrix4(Self, Matrix4) -> Unit
 pub fn CameraHelper::apply_quaternion(Self, Quaternion) -> Object3D
 pub fn CameraHelper::as_object3d(Self) -> Object3D
 pub fn CameraHelper::attach(Self, Object3D) -> Object3D
+pub fn CameraHelper::camera(Self) -> Camera
 pub fn CameraHelper::cast_shadow(Self) -> Bool
 pub fn CameraHelper::children(Self) -> FixedArray[Object3D]
 pub fn CameraHelper::dispose(Self) -> Unit
@@ -1248,6 +1270,7 @@ pub fn CameraHelper::rotate_z(Self, Double) -> Object3D
 pub fn CameraHelper::rotation(Self) -> Euler
 pub fn CameraHelper::scale(Self) -> Vector3
 pub fn CameraHelper::set_cast_shadow(Self, Bool) -> Unit
+pub fn CameraHelper::set_colors(Self, Color, Color, Color, Color, Color) -> Unit
 pub fn CameraHelper::set_name(Self, String) -> Unit
 pub fn CameraHelper::set_position(Self, Vector3) -> Unit
 pub fn CameraHelper::set_position_xyz(Self, Double, Double, Double) -> Unit
@@ -1265,6 +1288,7 @@ pub fn CameraHelper::translate_z(Self, Double) -> Object3D
 pub fn CameraHelper::traverse(Self, (Object3D) -> Unit) -> Unit
 pub fn CameraHelper::traverse_visible(Self, (Object3D) -> Unit) -> Unit
 pub fn CameraHelper::up(Self) -> Vector3
+pub fn CameraHelper::update(Self) -> Unit
 pub fn CameraHelper::update_matrix(Self) -> Unit
 pub fn CameraHelper::update_matrix_world(Self, Bool) -> Unit
 pub fn CameraHelper::update_world_matrix(Self, Bool, Bool) -> Unit
@@ -1326,6 +1350,7 @@ pub fn CapsuleGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn CapsuleGeometry::get_index(Self) -> BufferAttribute?
 pub fn CapsuleGeometry::has_attribute(Self, String) -> Bool
 pub fn CapsuleGeometry::id(Self) -> Int32
+pub fn CapsuleGeometry::kind(Self) -> String
 pub fn CapsuleGeometry::name(Self) -> String
 pub fn CapsuleGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn CapsuleGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -1343,6 +1368,7 @@ pub fn CatmullRomCurve3::CatmullRomCurve3(FixedArray[Vector3], closed? : Bool, c
 pub fn CatmullRomCurve3::as_curve3(Self) -> Curve3
 pub fn CatmullRomCurve3::closed(Self) -> Bool
 pub fn CatmullRomCurve3::compute_frenet_frames(Self, Int32, Bool) -> FrenetFrames
+pub fn CatmullRomCurve3::curve_type(Self) -> CatmullRomType
 pub fn CatmullRomCurve3::get_length(Self) -> Double
 pub fn CatmullRomCurve3::get_point(Self, Double, target? : Vector3) -> Vector3
 pub fn CatmullRomCurve3::get_point_at(Self, Double, target? : Vector3) -> Vector3
@@ -1350,8 +1376,10 @@ pub fn CatmullRomCurve3::get_points(Self, Int32) -> FixedArray[Vector3]
 pub fn CatmullRomCurve3::get_spaced_points(Self, Int32) -> FixedArray[Vector3]
 pub fn CatmullRomCurve3::get_tangent(Self, Double, target? : Vector3) -> Vector3
 pub fn CatmullRomCurve3::get_tangent_at(Self, Double, target? : Vector3) -> Vector3
+pub fn CatmullRomCurve3::kind(Self) -> String
 pub fn CatmullRomCurve3::points(Self) -> FixedArray[Vector3]
 pub fn CatmullRomCurve3::set_closed(Self, Bool) -> Unit
+pub fn CatmullRomCurve3::set_curve_type(Self, CatmullRomType) -> Unit
 pub fn CatmullRomCurve3::set_points(Self, FixedArray[Vector3]) -> Unit
 pub fn CatmullRomCurve3::set_tension(Self, Double) -> Unit
 pub fn CatmullRomCurve3::tension(Self) -> Double
@@ -1381,6 +1409,7 @@ pub fn CircleGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn CircleGeometry::get_index(Self) -> BufferAttribute?
 pub fn CircleGeometry::has_attribute(Self, String) -> Bool
 pub fn CircleGeometry::id(Self) -> Int32
+pub fn CircleGeometry::kind(Self) -> String
 pub fn CircleGeometry::name(Self) -> String
 pub fn CircleGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn CircleGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -1496,6 +1525,7 @@ pub fn ConeGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn ConeGeometry::get_index(Self) -> BufferAttribute?
 pub fn ConeGeometry::has_attribute(Self, String) -> Bool
 pub fn ConeGeometry::id(Self) -> Int32
+pub fn ConeGeometry::kind(Self) -> String
 pub fn ConeGeometry::name(Self) -> String
 pub fn ConeGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn ConeGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -1524,6 +1554,7 @@ pub fn ConvexGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn ConvexGeometry::get_index(Self) -> BufferAttribute?
 pub fn ConvexGeometry::has_attribute(Self, String) -> Bool
 pub fn ConvexGeometry::id(Self) -> Int32
+pub fn ConvexGeometry::kind(Self) -> String
 pub fn ConvexGeometry::name(Self) -> String
 pub fn ConvexGeometry::rotate_x(Self, Double) -> BufferGeometry
 pub fn ConvexGeometry::rotate_y(Self, Double) -> BufferGeometry
@@ -1555,6 +1586,7 @@ pub(all) enum CoordinateSystem {
 #external
 pub type CubeCamera
 pub fn CubeCamera::CubeCamera(Double, Double, WebGLCubeRenderTarget) -> Self
+pub fn CubeCamera::active_mipmap_level(Self) -> Int32
 pub fn CubeCamera::add(Self, Object3D) -> Object3D
 pub fn CubeCamera::add_child(Self, Object3D) -> Unit
 pub fn CubeCamera::add_children(Self, FixedArray[Object3D]) -> Unit
@@ -1565,6 +1597,7 @@ pub fn CubeCamera::as_object3d(Self) -> Object3D
 pub fn CubeCamera::attach(Self, Object3D) -> Object3D
 pub fn CubeCamera::cast_shadow(Self) -> Bool
 pub fn CubeCamera::children(Self) -> FixedArray[Object3D]
+pub fn CubeCamera::coordinate_system(Self) -> CoordinateSystem?
 pub fn CubeCamera::get_world_direction(Self, Vector3) -> Vector3
 pub fn CubeCamera::get_world_position(Self, Vector3) -> Vector3
 pub fn CubeCamera::get_world_quaternion(Self, Quaternion) -> Quaternion
@@ -1582,12 +1615,15 @@ pub fn CubeCamera::receive_shadow(Self) -> Bool
 pub fn CubeCamera::remove(Self, Object3D) -> Object3D
 pub fn CubeCamera::remove_child(Self, Object3D) -> Unit
 pub fn CubeCamera::remove_from_parent(Self) -> Object3D
+pub fn CubeCamera::render_target(Self) -> WebGLCubeRenderTarget
 pub fn CubeCamera::rotate_x(Self, Double) -> Object3D
 pub fn CubeCamera::rotate_y(Self, Double) -> Object3D
 pub fn CubeCamera::rotate_z(Self, Double) -> Object3D
 pub fn CubeCamera::rotation(Self) -> Euler
 pub fn CubeCamera::scale(Self) -> Vector3
+pub fn CubeCamera::set_active_mipmap_level(Self, Int32) -> Unit
 pub fn CubeCamera::set_cast_shadow(Self, Bool) -> Unit
+pub fn CubeCamera::set_coordinate_system(Self, CoordinateSystem?) -> Unit
 pub fn CubeCamera::set_name(Self, String) -> Unit
 pub fn CubeCamera::set_position(Self, Vector3) -> Unit
 pub fn CubeCamera::set_position_xyz(Self, Double, Double, Double) -> Unit
@@ -1606,6 +1642,7 @@ pub fn CubeCamera::traverse(Self, (Object3D) -> Unit) -> Unit
 pub fn CubeCamera::traverse_visible(Self, (Object3D) -> Unit) -> Unit
 pub fn CubeCamera::up(Self) -> Vector3
 pub fn CubeCamera::update(Self, WebGLRenderer, Scene) -> Unit
+pub fn CubeCamera::update_coordinate_system(Self) -> Unit
 pub fn CubeCamera::update_matrix(Self) -> Unit
 pub fn CubeCamera::update_matrix_world(Self, Bool) -> Unit
 pub fn CubeCamera::update_world_matrix(Self, Bool, Bool) -> Unit
@@ -1640,6 +1677,7 @@ pub fn CubicBezierCurve::get_points(Self, Int32) -> FixedArray[Vector2]
 pub fn CubicBezierCurve::get_spaced_points(Self, Int32) -> FixedArray[Vector2]
 pub fn CubicBezierCurve::get_tangent(Self, Double, target? : Vector2) -> Vector2
 pub fn CubicBezierCurve::get_tangent_at(Self, Double, target? : Vector2) -> Vector2
+pub fn CubicBezierCurve::kind(Self) -> String
 pub fn CubicBezierCurve::set_v0(Self, Vector2) -> Unit
 pub fn CubicBezierCurve::set_v1(Self, Vector2) -> Unit
 pub fn CubicBezierCurve::set_v2(Self, Vector2) -> Unit
@@ -1664,6 +1702,7 @@ pub fn CubicBezierCurve3::get_points(Self, Int32) -> FixedArray[Vector3]
 pub fn CubicBezierCurve3::get_spaced_points(Self, Int32) -> FixedArray[Vector3]
 pub fn CubicBezierCurve3::get_tangent(Self, Double, target? : Vector3) -> Vector3
 pub fn CubicBezierCurve3::get_tangent_at(Self, Double, target? : Vector3) -> Vector3
+pub fn CubicBezierCurve3::kind(Self) -> String
 pub fn CubicBezierCurve3::set_v0(Self, Vector3) -> Unit
 pub fn CubicBezierCurve3::set_v1(Self, Vector3) -> Unit
 pub fn CubicBezierCurve3::set_v2(Self, Vector3) -> Unit
@@ -1699,6 +1738,7 @@ pub fn Curve2::get_t_at_distance(Self, Double) -> Double
 pub fn Curve2::get_tangent(Self, Double, target? : Vector2) -> Vector2
 pub fn Curve2::get_tangent_at(Self, Double, target? : Vector2) -> Vector2
 pub fn Curve2::get_u_to_t_mapping(Self, Double) -> Double
+pub fn Curve2::kind(Self) -> String
 pub fn Curve2::set_arc_length_divisions(Self, Int32) -> Unit
 pub fn Curve2::to_json(Self) -> @json.Json raise SerializationError
 pub fn Curve2::to_json_string(Self) -> String raise SerializationError
@@ -1722,6 +1762,7 @@ pub fn Curve3::get_t_at_distance(Self, Double) -> Double
 pub fn Curve3::get_tangent(Self, Double, target? : Vector3) -> Vector3
 pub fn Curve3::get_tangent_at(Self, Double, target? : Vector3) -> Vector3
 pub fn Curve3::get_u_to_t_mapping(Self, Double) -> Double
+pub fn Curve3::kind(Self) -> String
 pub fn Curve3::set_arc_length_divisions(Self, Int32) -> Unit
 pub fn Curve3::to_json(Self) -> @json.Json raise SerializationError
 pub fn Curve3::to_json_string(Self) -> String raise SerializationError
@@ -1747,6 +1788,7 @@ pub fn CurvePath2::get_points(Self, Int32) -> FixedArray[Vector2]
 pub fn CurvePath2::get_spaced_points(Self, Int32) -> FixedArray[Vector2]
 pub fn CurvePath2::get_tangent(Self, Double, target? : Vector2) -> Vector2
 pub fn CurvePath2::get_tangent_at(Self, Double, target? : Vector2) -> Vector2
+pub fn CurvePath2::kind(Self) -> String
 pub fn CurvePath2::set_auto_close(Self, Bool) -> Unit
 pub fn CurvePath2::to_json(Self) -> @json.Json raise SerializationError
 pub fn CurvePath2::to_json_string(Self) -> String raise SerializationError
@@ -1773,6 +1815,7 @@ pub fn CurvePath3::get_points(Self, Int32) -> FixedArray[Vector3]
 pub fn CurvePath3::get_spaced_points(Self, Int32) -> FixedArray[Vector3]
 pub fn CurvePath3::get_tangent(Self, Double, target? : Vector3) -> Vector3
 pub fn CurvePath3::get_tangent_at(Self, Double, target? : Vector3) -> Vector3
+pub fn CurvePath3::kind(Self) -> String
 pub fn CurvePath3::set_auto_close(Self, Bool) -> Unit
 pub fn CurvePath3::to_json(Self) -> @json.Json raise SerializationError
 pub fn CurvePath3::to_json_string(Self) -> String raise SerializationError
@@ -1794,6 +1837,7 @@ pub fn CylinderGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn CylinderGeometry::get_index(Self) -> BufferAttribute?
 pub fn CylinderGeometry::has_attribute(Self, String) -> Bool
 pub fn CylinderGeometry::id(Self) -> Int32
+pub fn CylinderGeometry::kind(Self) -> String
 pub fn CylinderGeometry::name(Self) -> String
 pub fn CylinderGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn CylinderGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -1911,6 +1955,7 @@ pub fn DecalGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn DecalGeometry::get_index(Self) -> BufferAttribute?
 pub fn DecalGeometry::has_attribute(Self, String) -> Bool
 pub fn DecalGeometry::id(Self) -> Int32
+pub fn DecalGeometry::kind(Self) -> String
 pub fn DecalGeometry::name(Self) -> String
 pub fn DecalGeometry::rotate_x(Self, Double) -> BufferGeometry
 pub fn DecalGeometry::rotate_y(Self, Double) -> BufferGeometry
@@ -1956,6 +2001,18 @@ pub(all) enum DepthPacking {
 pub type DepthTexture
 pub fn DepthTexture::DepthTexture(Int32, Int32) -> Self
 pub fn DepthTexture::as_texture(Self) -> Texture
+pub fn DepthTexture::compare_function(Self) -> TextureComparison?
+pub fn DepthTexture::data_type(Self) -> TextureDataType
+pub fn DepthTexture::format(Self) -> DepthTextureFormat
+pub fn DepthTexture::set_compare_function(Self, TextureComparison?) -> Unit
+pub fn DepthTexture::set_data_type(Self, TextureDataType) -> Unit
+pub fn DepthTexture::set_format(Self, DepthTextureFormat) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DepthTextureFormat {
+  Depth
+  DepthStencil
+}
 
 #external
 pub type DirectionalLight
@@ -2034,6 +2091,7 @@ pub fn DirectionalLightHelper::as_object3d(Self) -> Object3D
 pub fn DirectionalLightHelper::attach(Self, Object3D) -> Object3D
 pub fn DirectionalLightHelper::cast_shadow(Self) -> Bool
 pub fn DirectionalLightHelper::children(Self) -> FixedArray[Object3D]
+pub fn DirectionalLightHelper::color(Self) -> Color?
 pub fn DirectionalLightHelper::dispose(Self) -> Unit
 pub fn DirectionalLightHelper::get_world_direction(Self, Vector3) -> Vector3
 pub fn DirectionalLightHelper::get_world_position(Self, Vector3) -> Vector3
@@ -2041,6 +2099,7 @@ pub fn DirectionalLightHelper::get_world_quaternion(Self, Quaternion) -> Quatern
 pub fn DirectionalLightHelper::get_world_scale(Self, Vector3) -> Vector3
 pub fn DirectionalLightHelper::id(Self) -> Int32
 pub fn DirectionalLightHelper::kind(Self) -> String
+pub fn DirectionalLightHelper::light(Self) -> DirectionalLight
 pub fn DirectionalLightHelper::local_to_world(Self, Vector3) -> Vector3
 pub fn DirectionalLightHelper::look_at(Self, Vector3) -> Unit
 pub fn DirectionalLightHelper::matrix(Self) -> Matrix4
@@ -2058,6 +2117,7 @@ pub fn DirectionalLightHelper::rotate_z(Self, Double) -> Object3D
 pub fn DirectionalLightHelper::rotation(Self) -> Euler
 pub fn DirectionalLightHelper::scale(Self) -> Vector3
 pub fn DirectionalLightHelper::set_cast_shadow(Self, Bool) -> Unit
+pub fn DirectionalLightHelper::set_color(Self, Color?) -> Unit
 pub fn DirectionalLightHelper::set_name(Self, String) -> Unit
 pub fn DirectionalLightHelper::set_position(Self, Vector3) -> Unit
 pub fn DirectionalLightHelper::set_position_xyz(Self, Double, Double, Double) -> Unit
@@ -2104,6 +2164,7 @@ pub fn DodecahedronGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn DodecahedronGeometry::get_index(Self) -> BufferAttribute?
 pub fn DodecahedronGeometry::has_attribute(Self, String) -> Bool
 pub fn DodecahedronGeometry::id(Self) -> Int32
+pub fn DodecahedronGeometry::kind(Self) -> String
 pub fn DodecahedronGeometry::name(Self) -> String
 pub fn DodecahedronGeometry::rotate_x(Self, Double) -> BufferGeometry
 pub fn DodecahedronGeometry::rotate_y(Self, Double) -> BufferGeometry
@@ -2138,8 +2199,12 @@ pub fn EXRLoader::EXRLoader() -> Self
 pub fn EXRLoader::as_loader(Self) -> Loader
 pub async fn EXRLoader::load(Self, String) -> DataTexture raise LoadError
 pub fn EXRLoader::load_async(Self, String) -> @js_async.Promise[DataTexture]
+pub fn EXRLoader::output_format(Self) -> TextureFormat
 pub async fn EXRLoader::parse(Self, Bytes) -> DataTexture raise LoadError
+pub fn EXRLoader::part(Self) -> Int32
 pub fn EXRLoader::set_data_type(Self, HDRDataType) -> Self
+pub fn EXRLoader::set_output_format(Self, TextureFormat) -> Self
+pub fn EXRLoader::set_part(Self, Int32) -> Self
 pub fn EXRLoader::set_path(Self, String) -> Self
 pub fn EXRLoader::set_resource_path(Self, String) -> Self
 pub fn EXRLoader::set_with_credentials(Self, Bool) -> Self
@@ -2165,6 +2230,7 @@ pub fn EdgesGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn EdgesGeometry::get_index(Self) -> BufferAttribute?
 pub fn EdgesGeometry::has_attribute(Self, String) -> Bool
 pub fn EdgesGeometry::id(Self) -> Int32
+pub fn EdgesGeometry::kind(Self) -> String
 pub fn EdgesGeometry::name(Self) -> String
 pub fn EdgesGeometry::rotate_x(Self, Double) -> BufferGeometry
 pub fn EdgesGeometry::rotate_y(Self, Double) -> BufferGeometry
@@ -2179,16 +2245,25 @@ pub fn EdgesGeometry::translate(Self, Double, Double, Double) -> BufferGeometry
 pub type EffectComposer
 pub fn EffectComposer::EffectComposer(WebGLRenderer) -> Self
 pub fn EffectComposer::add_pass(Self, Pass) -> Unit
+pub fn EffectComposer::copy_pass(Self) -> ShaderPass
 pub fn EffectComposer::dispose(Self) -> Unit
 pub fn EffectComposer::insert_pass(Self, Pass, Int32) -> Unit
+pub fn EffectComposer::is_last_enabled_pass(Self, Int32) -> Bool
 pub fn EffectComposer::passes(Self) -> FixedArray[Pass]
 pub fn EffectComposer::read_buffer(Self) -> WebGLRenderTarget
 pub fn EffectComposer::remove_pass(Self, Pass) -> Unit
 pub fn EffectComposer::render(Self, Double) -> Unit
+pub fn EffectComposer::render_target1(Self) -> WebGLRenderTarget
+pub fn EffectComposer::render_target2(Self) -> WebGLRenderTarget
 pub fn EffectComposer::render_to_screen(Self) -> Bool
+pub fn EffectComposer::renderer(Self) -> WebGLRenderer
+pub fn EffectComposer::reset(Self) -> Unit
+pub fn EffectComposer::reset_with_target(Self, WebGLRenderTarget) -> Unit
 pub fn EffectComposer::set_pixel_ratio(Self, Double) -> Unit
 pub fn EffectComposer::set_render_to_screen(Self, Bool) -> Unit
 pub fn EffectComposer::set_size(Self, Int32, Int32) -> Unit
+pub fn EffectComposer::swap_buffers(Self) -> Unit
+pub fn EffectComposer::timer(Self) -> Timer
 pub fn EffectComposer::with_render_target(WebGLRenderer, WebGLRenderTarget) -> Self
 pub fn EffectComposer::write_buffer(Self) -> WebGLRenderTarget
 
@@ -2209,6 +2284,7 @@ pub fn EllipseCurve::get_points(Self, Int32) -> FixedArray[Vector2]
 pub fn EllipseCurve::get_spaced_points(Self, Int32) -> FixedArray[Vector2]
 pub fn EllipseCurve::get_tangent(Self, Double, target? : Vector2) -> Vector2
 pub fn EllipseCurve::get_tangent_at(Self, Double, target? : Vector2) -> Vector2
+pub fn EllipseCurve::kind(Self) -> String
 pub fn EllipseCurve::set_a_end_angle(Self, Double) -> Unit
 pub fn EllipseCurve::set_a_rotation(Self, Double) -> Unit
 pub fn EllipseCurve::set_a_start_angle(Self, Double) -> Unit
@@ -2269,6 +2345,7 @@ pub fn ExtrudeGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn ExtrudeGeometry::get_index(Self) -> BufferAttribute?
 pub fn ExtrudeGeometry::has_attribute(Self, String) -> Bool
 pub fn ExtrudeGeometry::id(Self) -> Int32
+pub fn ExtrudeGeometry::kind(Self) -> String
 pub fn ExtrudeGeometry::name(Self) -> String
 pub fn ExtrudeGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn ExtrudeGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -2370,10 +2447,13 @@ pub fn FlowUniforms::spine_offset(Self) -> Double
 #external
 pub type Fog
 pub fn Fog::Fog(Int32, Double, Double) -> Self
+pub fn Fog::clone(Self) -> Self
 pub fn Fog::color(Self) -> Color
 pub fn Fog::far(Self) -> Double
+pub fn Fog::name(Self) -> String
 pub fn Fog::near(Self) -> Double
 pub fn Fog::set_far(Self, Double) -> Unit
+pub fn Fog::set_name(Self, String) -> Unit
 pub fn Fog::set_near(Self, Double) -> Unit
 pub fn Fog::to_json(Self) -> @json.Json raise SerializationError
 pub fn Fog::to_json_string(Self) -> String raise SerializationError
@@ -2381,9 +2461,12 @@ pub fn Fog::to_json_string(Self) -> String raise SerializationError
 #external
 pub type FogExp2
 pub fn FogExp2::FogExp2(Int32, Double) -> Self
+pub fn FogExp2::clone(Self) -> Self
 pub fn FogExp2::color(Self) -> Color
 pub fn FogExp2::density(Self) -> Double
+pub fn FogExp2::name(Self) -> String
 pub fn FogExp2::set_density(Self, Double) -> Unit
+pub fn FogExp2::set_name(Self, String) -> Unit
 pub fn FogExp2::to_json(Self) -> @json.Json raise SerializationError
 pub fn FogExp2::to_json_string(Self) -> String raise SerializationError
 
@@ -2424,6 +2507,20 @@ pub fn Frustum::intersects_sprite(Self, Sprite) -> Bool
 pub fn Frustum::planes(Self) -> FixedArray[Plane]
 pub fn Frustum::set(Self, Plane, Plane, Plane, Plane, Plane, Plane) -> Self
 pub fn Frustum::set_from_projection_matrix(Self, Matrix4) -> Self
+
+#external
+pub type FrustumArray
+pub fn FrustumArray::FrustumArray() -> Self
+pub fn FrustumArray::clone(Self) -> Self
+pub fn FrustumArray::contains_point(Self, Vector3) -> Bool
+pub fn FrustumArray::coordinate_system(Self) -> CoordinateSystem
+pub fn FrustumArray::copy(Self, Self) -> Self
+pub fn FrustumArray::intersects_box(Self, Box3) -> Bool
+pub fn FrustumArray::intersects_object(Self, Object3D) -> Bool
+pub fn FrustumArray::intersects_sphere(Self, Sphere) -> Bool
+pub fn FrustumArray::intersects_sprite(Self, Sprite) -> Bool
+pub fn FrustumArray::set_coordinate_system(Self, CoordinateSystem) -> Unit
+pub fn FrustumArray::set_from_array_camera(Self, ArrayCamera) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) enum GLSLVersion {
@@ -2558,12 +2655,16 @@ pub type GTAOPass
 pub fn GTAOPass::GTAOPass(Scene, Camera, Int32, Int32) -> Self
 pub fn GTAOPass::as_pass(Self) -> Pass
 pub fn GTAOPass::blend_intensity(Self) -> Double
+pub fn GTAOPass::camera(Self) -> Camera
 pub fn GTAOPass::clear_gbuffer(Self) -> Unit
 pub fn GTAOPass::gtao_map(Self) -> Texture
 pub fn GTAOPass::output(Self) -> GTAOOutput
+pub fn GTAOPass::scene(Self) -> Scene
 pub fn GTAOPass::set_blend_intensity(Self, Double) -> Unit
+pub fn GTAOPass::set_camera(Self, Camera) -> Unit
 pub fn GTAOPass::set_gbuffer(Self, DepthTexture, Texture) -> Unit
 pub fn GTAOPass::set_output(Self, GTAOOutput) -> Unit
+pub fn GTAOPass::set_scene(Self, Scene) -> Unit
 pub fn GTAOPass::set_scene_clip_box(Self, Box3) -> Unit
 pub fn GTAOPass::update_denoise(Self, DenoiseSettings) -> Unit
 pub fn GTAOPass::update_gtao(Self, GTAOSettings) -> Unit
@@ -2799,6 +2900,7 @@ pub fn HemisphereLightHelper::as_object3d(Self) -> Object3D
 pub fn HemisphereLightHelper::attach(Self, Object3D) -> Object3D
 pub fn HemisphereLightHelper::cast_shadow(Self) -> Bool
 pub fn HemisphereLightHelper::children(Self) -> FixedArray[Object3D]
+pub fn HemisphereLightHelper::color(Self) -> Color?
 pub fn HemisphereLightHelper::dispose(Self) -> Unit
 pub fn HemisphereLightHelper::get_world_direction(Self, Vector3) -> Vector3
 pub fn HemisphereLightHelper::get_world_position(Self, Vector3) -> Vector3
@@ -2806,6 +2908,7 @@ pub fn HemisphereLightHelper::get_world_quaternion(Self, Quaternion) -> Quaterni
 pub fn HemisphereLightHelper::get_world_scale(Self, Vector3) -> Vector3
 pub fn HemisphereLightHelper::id(Self) -> Int32
 pub fn HemisphereLightHelper::kind(Self) -> String
+pub fn HemisphereLightHelper::light(Self) -> HemisphereLight
 pub fn HemisphereLightHelper::local_to_world(Self, Vector3) -> Vector3
 pub fn HemisphereLightHelper::look_at(Self, Vector3) -> Unit
 pub fn HemisphereLightHelper::matrix(Self) -> Matrix4
@@ -2823,6 +2926,7 @@ pub fn HemisphereLightHelper::rotate_z(Self, Double) -> Object3D
 pub fn HemisphereLightHelper::rotation(Self) -> Euler
 pub fn HemisphereLightHelper::scale(Self) -> Vector3
 pub fn HemisphereLightHelper::set_cast_shadow(Self, Bool) -> Unit
+pub fn HemisphereLightHelper::set_color(Self, Color?) -> Unit
 pub fn HemisphereLightHelper::set_name(Self, String) -> Unit
 pub fn HemisphereLightHelper::set_position(Self, Vector3) -> Unit
 pub fn HemisphereLightHelper::set_position_xyz(Self, Double, Double, Double) -> Unit
@@ -2901,6 +3005,7 @@ pub fn IcosahedronGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn IcosahedronGeometry::get_index(Self) -> BufferAttribute?
 pub fn IcosahedronGeometry::has_attribute(Self, String) -> Bool
 pub fn IcosahedronGeometry::id(Self) -> Int32
+pub fn IcosahedronGeometry::kind(Self) -> String
 pub fn IcosahedronGeometry::name(Self) -> String
 pub fn IcosahedronGeometry::rotate_x(Self, Double) -> BufferGeometry
 pub fn IcosahedronGeometry::rotate_y(Self, Double) -> BufferGeometry
@@ -2941,6 +3046,7 @@ pub fn InstancedBufferGeometry::get_index(Self) -> BufferAttribute?
 pub fn InstancedBufferGeometry::has_attribute(Self, String) -> Bool
 pub fn InstancedBufferGeometry::id(Self) -> Int32
 pub fn InstancedBufferGeometry::instance_count(Self) -> Double
+pub fn InstancedBufferGeometry::kind(Self) -> String
 pub fn InstancedBufferGeometry::name(Self) -> String
 pub fn InstancedBufferGeometry::rotate_x(Self, Double) -> BufferGeometry
 pub fn InstancedBufferGeometry::rotate_y(Self, Double) -> BufferGeometry
@@ -2979,6 +3085,8 @@ pub fn InstancedMesh::apply_quaternion(Self, Quaternion) -> Object3D
 pub fn InstancedMesh::as_mesh(Self) -> Mesh
 pub fn InstancedMesh::as_object3d(Self) -> Object3D
 pub fn InstancedMesh::attach(Self, Object3D) -> Object3D
+pub fn InstancedMesh::bounding_box(Self) -> Box3?
+pub fn InstancedMesh::bounding_sphere(Self) -> Sphere?
 pub fn InstancedMesh::cast_shadow(Self) -> Bool
 pub fn InstancedMesh::children(Self) -> FixedArray[Object3D]
 pub fn InstancedMesh::compute_bounding_box(Self) -> Unit
@@ -2993,12 +3101,15 @@ pub fn InstancedMesh::get_world_position(Self, Vector3) -> Vector3
 pub fn InstancedMesh::get_world_quaternion(Self, Quaternion) -> Quaternion
 pub fn InstancedMesh::get_world_scale(Self, Vector3) -> Vector3
 pub fn InstancedMesh::id(Self) -> Int32
+pub fn InstancedMesh::instance_color(Self) -> InstancedBufferAttribute?
+pub fn InstancedMesh::instance_matrix(Self) -> InstancedBufferAttribute
 pub fn InstancedMesh::kind(Self) -> String
 pub fn InstancedMesh::local_to_world(Self, Vector3) -> Vector3
 pub fn InstancedMesh::look_at(Self, Vector3) -> Unit
 pub fn InstancedMesh::mark_needs_update(Self) -> Unit
 pub fn InstancedMesh::matrix(Self) -> Matrix4
 pub fn InstancedMesh::matrix_world(Self) -> Matrix4
+pub fn InstancedMesh::morph_texture(Self) -> DataTexture?
 pub fn InstancedMesh::name(Self) -> String
 pub fn InstancedMesh::position(Self) -> Vector3
 pub fn InstancedMesh::quaternion(Self) -> Quaternion
@@ -3167,6 +3278,8 @@ pub fn KTX2Loader::set_path(Self, String) -> Self
 pub fn KTX2Loader::set_resource_path(Self, String) -> Self
 pub fn KTX2Loader::set_transcoder_path(Self, String) -> Self
 pub fn KTX2Loader::set_with_credentials(Self, Bool) -> Self
+pub fn KTX2Loader::set_worker_limit(Self, Int32) -> Self
+pub fn KTX2Loader::transcoder_path(Self) -> String
 
 #external
 pub type KeyframeTrack
@@ -3278,6 +3391,7 @@ pub fn LatheGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn LatheGeometry::get_index(Self) -> BufferAttribute?
 pub fn LatheGeometry::has_attribute(Self, String) -> Bool
 pub fn LatheGeometry::id(Self) -> Int32
+pub fn LatheGeometry::kind(Self) -> String
 pub fn LatheGeometry::name(Self) -> String
 pub fn LatheGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn LatheGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -3300,6 +3414,7 @@ pub fn Layers::intersects(Self, Self) -> Bool
 pub fn Layers::is_enabled(Self, Int32) -> Bool
 pub fn Layers::mask(Self) -> UInt32
 pub fn Layers::set(Self, Int32) -> Unit
+pub fn Layers::set_mask(Self, UInt32) -> Unit
 pub fn Layers::toggle(Self, Int32) -> Unit
 
 #external
@@ -3444,7 +3559,9 @@ pub fn LightShadow::get_frustum(Self) -> Frustum
 pub fn LightShadow::get_viewport(Self, Int32) -> Vector4
 pub fn LightShadow::get_viewport_count(Self) -> Int32
 pub fn LightShadow::intensity(Self) -> Double
+pub fn LightShadow::map(Self) -> WebGLRenderTarget?
 pub fn LightShadow::map_size(Self) -> Vector2
+pub fn LightShadow::map_type(Self) -> TextureDataType
 pub fn LightShadow::mark_needs_update(Self) -> Unit
 pub fn LightShadow::matrix(Self) -> Matrix4
 pub fn LightShadow::needs_update(Self) -> Bool
@@ -3454,6 +3571,7 @@ pub fn LightShadow::set_auto_update(Self, Bool) -> Unit
 pub fn LightShadow::set_bias(Self, Double) -> Unit
 pub fn LightShadow::set_blur_samples(Self, Int32) -> Unit
 pub fn LightShadow::set_intensity(Self, Double) -> Unit
+pub fn LightShadow::set_map_type(Self, TextureDataType) -> Unit
 pub fn LightShadow::set_normal_bias(Self, Double) -> Unit
 pub fn LightShadow::set_radius(Self, Double) -> Unit
 pub fn LightShadow::to_json(Self) -> @json.Json raise SerializationError
@@ -3483,8 +3601,13 @@ pub fn Line::id(Self) -> Int32
 pub fn Line::kind(Self) -> String
 pub fn Line::local_to_world(Self, Vector3) -> Vector3
 pub fn Line::look_at(Self, Vector3) -> Unit
+pub fn Line::material(Self) -> Material
 pub fn Line::matrix(Self) -> Matrix4
 pub fn Line::matrix_world(Self) -> Matrix4
+pub fn Line::morph_influence(Self, Int32) -> Double?
+pub fn Line::morph_target_index(Self, String) -> Int32?
+pub fn Line::morph_target_influences(Self) -> FixedArray[Double]
+pub fn Line::morph_target_names(Self) -> FixedArray[String]
 pub fn Line::name(Self) -> String
 pub fn Line::position(Self) -> Vector3
 pub fn Line::quaternion(Self) -> Quaternion
@@ -3498,6 +3621,9 @@ pub fn Line::rotate_z(Self, Double) -> Object3D
 pub fn Line::rotation(Self) -> Euler
 pub fn Line::scale(Self) -> Vector3
 pub fn Line::set_cast_shadow(Self, Bool) -> Unit
+pub fn Line::set_material(Self, Material) -> Unit
+pub fn Line::set_morph_influence(Self, Int32, Double) -> Bool
+pub fn Line::set_morph_weight(Self, String, Double) -> Bool
 pub fn Line::set_name(Self, String) -> Unit
 pub fn Line::set_position(Self, Vector3) -> Unit
 pub fn Line::set_position_xyz(Self, Double, Double, Double) -> Unit
@@ -3517,6 +3643,7 @@ pub fn Line::traverse_visible(Self, (Object3D) -> Unit) -> Unit
 pub fn Line::up(Self) -> Vector3
 pub fn Line::update_matrix(Self) -> Unit
 pub fn Line::update_matrix_world(Self, Bool) -> Unit
+pub fn Line::update_morph_targets(Self) -> Unit
 pub fn Line::update_world_matrix(Self, Bool, Bool) -> Unit
 pub fn Line::uuid(Self) -> String
 pub fn Line::visible(Self) -> Bool
@@ -3645,6 +3772,7 @@ pub fn LineCurve::get_points(Self, Int32) -> FixedArray[Vector2]
 pub fn LineCurve::get_spaced_points(Self, Int32) -> FixedArray[Vector2]
 pub fn LineCurve::get_tangent(Self, Double, target? : Vector2) -> Vector2
 pub fn LineCurve::get_tangent_at(Self, Double, target? : Vector2) -> Vector2
+pub fn LineCurve::kind(Self) -> String
 pub fn LineCurve::set_v1(Self, Vector2) -> Unit
 pub fn LineCurve::set_v2(Self, Vector2) -> Unit
 pub fn LineCurve::update_arc_lengths(Self) -> Unit
@@ -3665,6 +3793,7 @@ pub fn LineCurve3::get_points(Self, Int32) -> FixedArray[Vector3]
 pub fn LineCurve3::get_spaced_points(Self, Int32) -> FixedArray[Vector3]
 pub fn LineCurve3::get_tangent(Self, Double, target? : Vector3) -> Vector3
 pub fn LineCurve3::get_tangent_at(Self, Double, target? : Vector3) -> Vector3
+pub fn LineCurve3::kind(Self) -> String
 pub fn LineCurve3::set_v1(Self, Vector3) -> Unit
 pub fn LineCurve3::set_v2(Self, Vector3) -> Unit
 pub fn LineCurve3::update_arc_lengths(Self) -> Unit
@@ -3715,6 +3844,7 @@ pub fn LineGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn LineGeometry::get_index(Self) -> BufferAttribute?
 pub fn LineGeometry::has_attribute(Self, String) -> Bool
 pub fn LineGeometry::id(Self) -> Int32
+pub fn LineGeometry::kind(Self) -> String
 pub fn LineGeometry::name(Self) -> String
 pub fn LineGeometry::rotate_x(Self, Double) -> BufferGeometry
 pub fn LineGeometry::rotate_y(Self, Double) -> BufferGeometry
@@ -3849,6 +3979,7 @@ pub fn LineSegments::id(Self) -> Int32
 pub fn LineSegments::kind(Self) -> String
 pub fn LineSegments::local_to_world(Self, Vector3) -> Vector3
 pub fn LineSegments::look_at(Self, Vector3) -> Unit
+pub fn LineSegments::material(Self) -> Material
 pub fn LineSegments::matrix(Self) -> Matrix4
 pub fn LineSegments::matrix_world(Self) -> Matrix4
 pub fn LineSegments::name(Self) -> String
@@ -3864,6 +3995,7 @@ pub fn LineSegments::rotate_z(Self, Double) -> Object3D
 pub fn LineSegments::rotation(Self) -> Euler
 pub fn LineSegments::scale(Self) -> Vector3
 pub fn LineSegments::set_cast_shadow(Self, Bool) -> Unit
+pub fn LineSegments::set_material(Self, Material) -> Unit
 pub fn LineSegments::set_name(Self, String) -> Unit
 pub fn LineSegments::set_position(Self, Vector3) -> Unit
 pub fn LineSegments::set_position_xyz(Self, Double, Double, Double) -> Unit
@@ -3910,6 +4042,11 @@ pub fn Loader::set_with_credentials(Self, Bool) -> Self
 pub fn Loader::with_credentials(Self) -> Bool
 
 #external
+pub type LoaderUtils
+pub fn LoaderUtils::extract_url_base(String) -> String
+pub fn LoaderUtils::resolve_url(String, String) -> String
+
+#external
 pub type LoadingHandler
 pub fn LoadingHandler::remove(Self) -> Unit
 
@@ -3946,6 +4083,7 @@ pub fn LoftGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn LoftGeometry::get_index(Self) -> BufferAttribute?
 pub fn LoftGeometry::has_attribute(Self, String) -> Bool
 pub fn LoftGeometry::id(Self) -> Int32
+pub fn LoftGeometry::kind(Self) -> String
 pub fn LoftGeometry::name(Self) -> String
 pub fn LoftGeometry::rotate_x(Self, Double) -> BufferGeometry
 pub fn LoftGeometry::rotate_y(Self, Double) -> BufferGeometry
@@ -4059,6 +4197,7 @@ pub fn Material::opacity(Self) -> Double
 pub fn Material::polygon_offset(Self) -> Bool
 pub fn Material::polygon_offset_factor(Self) -> Double
 pub fn Material::polygon_offset_units(Self) -> Double
+pub fn Material::precision(Self) -> ShaderPrecision?
 pub fn Material::premultiplied_alpha(Self) -> Bool
 pub fn Material::same_reference(Self, Self) -> Bool
 pub fn Material::set_allow_override(Self, Bool) -> Unit
@@ -4090,6 +4229,7 @@ pub fn Material::set_opacity(Self, Double) -> Unit
 pub fn Material::set_polygon_offset(Self, Bool) -> Unit
 pub fn Material::set_polygon_offset_factor(Self, Double) -> Unit
 pub fn Material::set_polygon_offset_units(Self, Double) -> Unit
+pub fn Material::set_precision(Self, ShaderPrecision?) -> Unit
 pub fn Material::set_premultiplied_alpha(Self, Bool) -> Unit
 pub fn Material::set_shadow_side(Self, Side?) -> Unit
 pub fn Material::set_side(Self, Side) -> Unit
@@ -4141,7 +4281,9 @@ pub type MathUtils
 pub fn MathUtils::ceil_power_of_two(Double) -> Double
 pub fn MathUtils::clamp(Double, Double, Double) -> Double
 pub fn MathUtils::damp(Double, Double, Double, Double) -> Double
+pub fn MathUtils::deg2rad() -> Double
 pub fn MathUtils::deg_to_rad(Double) -> Double
+pub fn MathUtils::denormalize(Double, BufferAttribute) -> Double
 pub fn MathUtils::euclidean_modulo(Double, Double) -> Double
 pub fn MathUtils::floor_power_of_two(Double) -> Double
 pub fn MathUtils::generate_uuid() -> String
@@ -4150,12 +4292,15 @@ pub fn MathUtils::is_power_of_two(Int32) -> Bool
 pub fn MathUtils::lerp(Double, Double, Double) -> Double
 pub fn MathUtils::map_linear(Double, Double, Double, Double, Double) -> Double
 pub fn MathUtils::next_seeded_random() -> Double
+pub fn MathUtils::normalize(Double, BufferAttribute) -> Double
 pub fn MathUtils::pingpong(Double, Double) -> Double
+pub fn MathUtils::rad2deg() -> Double
 pub fn MathUtils::rad_to_deg(Double) -> Double
 pub fn MathUtils::rand_float(Double, Double) -> Double
 pub fn MathUtils::rand_float_spread(Double) -> Double
 pub fn MathUtils::rand_int(Int32, Int32) -> Int32
 pub fn MathUtils::seeded_random(Int32) -> Double
+pub fn MathUtils::set_quaternion_from_proper_euler(Quaternion, Double, Double, Double, ProperEulerOrder) -> Unit
 pub fn MathUtils::smootherstep(Double, Double, Double) -> Double
 pub fn MathUtils::smoothstep(Double, Double, Double) -> Double
 
@@ -5018,6 +5163,7 @@ pub fn NURBSCurve::get_points(Self, Int32) -> FixedArray[Vector3]
 pub fn NURBSCurve::get_spaced_points(Self, Int32) -> FixedArray[Vector3]
 pub fn NURBSCurve::get_tangent(Self, Double, target? : Vector3) -> Vector3
 pub fn NURBSCurve::get_tangent_at(Self, Double, target? : Vector3) -> Vector3
+pub fn NURBSCurve::kind(Self) -> String
 pub fn NURBSCurve::knots(Self) -> FixedArray[Double]
 pub fn NURBSCurve::set_end_knot(Self, Int32) -> Unit
 pub fn NURBSCurve::set_start_knot(Self, Int32) -> Unit
@@ -5145,6 +5291,9 @@ pub fn Object3D::clone(Self, recursive? : Bool) -> Self
 pub fn Object3D::copy(Self, Self, Bool) -> Self
 pub fn Object3D::custom_depth_material(Self) -> Material?
 pub fn Object3D::custom_distance_material(Self) -> Material?
+pub fn Object3D::default_matrix_auto_update() -> Bool
+pub fn Object3D::default_matrix_world_auto_update() -> Bool
+pub fn Object3D::default_up() -> Vector3
 pub fn Object3D::frustum_culled(Self) -> Bool
 pub fn Object3D::get_object_by_bool_property(Self, String, Bool) -> Self?
 pub fn Object3D::get_object_by_id(Self, Int32) -> Self?
@@ -5180,6 +5329,7 @@ pub fn Object3D::parent(Self) -> Self?
 pub fn Object3D::pivot(Self) -> Vector3?
 pub fn Object3D::position(Self) -> Vector3
 pub fn Object3D::quaternion(Self) -> Quaternion
+pub fn Object3D::raycast(Self, Raycaster) -> FixedArray[Intersection]
 pub fn Object3D::receive_shadow(Self) -> Bool
 pub fn Object3D::remove(Self, Self) -> Self
 pub fn Object3D::remove_child(Self, Self) -> Unit
@@ -5197,6 +5347,8 @@ pub fn Object3D::set_animations(Self, FixedArray[AnimationClip]) -> Unit
 pub fn Object3D::set_cast_shadow(Self, Bool) -> Unit
 pub fn Object3D::set_custom_depth_material(Self, Material?) -> Unit
 pub fn Object3D::set_custom_distance_material(Self, Material?) -> Unit
+pub fn Object3D::set_default_matrix_auto_update(Bool) -> Unit
+pub fn Object3D::set_default_matrix_world_auto_update(Bool) -> Unit
 pub fn Object3D::set_frustum_culled(Self, Bool) -> Unit
 pub fn Object3D::set_is_static(Self, Bool) -> Unit
 pub fn Object3D::set_matrix_auto_update(Self, Bool) -> Unit
@@ -5265,6 +5417,7 @@ pub fn OctahedronGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn OctahedronGeometry::get_index(Self) -> BufferAttribute?
 pub fn OctahedronGeometry::has_attribute(Self, String) -> Bool
 pub fn OctahedronGeometry::id(Self) -> Int32
+pub fn OctahedronGeometry::kind(Self) -> String
 pub fn OctahedronGeometry::name(Self) -> String
 pub fn OctahedronGeometry::rotate_x(Self, Double) -> BufferGeometry
 pub fn OctahedronGeometry::rotate_y(Self, Double) -> BufferGeometry
@@ -5356,6 +5509,7 @@ pub fn OrbitControls::on_end(Self, () -> Unit) -> EventSubscription
 pub fn OrbitControls::on_start(Self, () -> Unit) -> EventSubscription
 pub fn OrbitControls::pan(Self, Double, Double) -> Unit
 pub fn OrbitControls::pan_speed(Self) -> Double
+pub fn OrbitControls::position0(Self) -> Vector3
 pub fn OrbitControls::reset(Self) -> Unit
 pub fn OrbitControls::rotate_left(Self, Double) -> Unit
 pub fn OrbitControls::rotate_speed(Self) -> Double
@@ -5393,7 +5547,9 @@ pub fn OrbitControls::set_zoom_speed(Self, Double) -> Unit
 pub fn OrbitControls::set_zoom_to_cursor(Self, Bool) -> Unit
 pub fn OrbitControls::stop_listen_to_key_events(Self) -> Unit
 pub fn OrbitControls::target(Self) -> Vector3
+pub fn OrbitControls::target0(Self) -> Vector3
 pub fn OrbitControls::update(Self, Double) -> Bool
+pub fn OrbitControls::zoom0(Self) -> Double
 pub fn OrbitControls::zoom_speed(Self) -> Double
 pub fn OrbitControls::zoom_to_cursor(Self) -> Bool
 
@@ -5487,17 +5643,28 @@ pub fn OrthographicCamera::zoom(Self) -> Double
 pub type OutlinePass
 pub fn OutlinePass::OutlinePass(Vector2, Scene, Camera) -> Self
 pub fn OutlinePass::as_pass(Self) -> Pass
+pub fn OutlinePass::down_sample_ratio(Self) -> Double
 pub fn OutlinePass::edge_glow(Self) -> Double
 pub fn OutlinePass::edge_strength(Self) -> Double
 pub fn OutlinePass::edge_thickness(Self) -> Double
 pub fn OutlinePass::hidden_edge_color(Self) -> Color
+pub fn OutlinePass::pattern_texture(Self) -> Texture?
 pub fn OutlinePass::pulse_period(Self) -> Double
+pub fn OutlinePass::render_camera(Self) -> Camera
+pub fn OutlinePass::render_scene(Self) -> Scene
+pub fn OutlinePass::resolution(Self) -> Vector2
 pub fn OutlinePass::selected_objects(Self) -> FixedArray[Object3D]
+pub fn OutlinePass::set_down_sample_ratio(Self, Double) -> Unit
 pub fn OutlinePass::set_edge_glow(Self, Double) -> Unit
 pub fn OutlinePass::set_edge_strength(Self, Double) -> Unit
 pub fn OutlinePass::set_edge_thickness(Self, Double) -> Unit
+pub fn OutlinePass::set_pattern_texture(Self, Texture?) -> Unit
 pub fn OutlinePass::set_pulse_period(Self, Double) -> Unit
+pub fn OutlinePass::set_render_camera(Self, Camera) -> Unit
+pub fn OutlinePass::set_render_scene(Self, Scene) -> Unit
 pub fn OutlinePass::set_selected_objects(Self, FixedArray[Object3D]) -> Unit
+pub fn OutlinePass::set_use_pattern_texture(Self, Bool) -> Unit
+pub fn OutlinePass::use_pattern_texture(Self) -> Bool
 pub fn OutlinePass::visible_edge_color(Self) -> Color
 
 #derive(Eq, @debug.Debug)
@@ -5590,6 +5757,7 @@ pub fn ParametricGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn ParametricGeometry::get_index(Self) -> BufferAttribute?
 pub fn ParametricGeometry::has_attribute(Self, String) -> Bool
 pub fn ParametricGeometry::id(Self) -> Int32
+pub fn ParametricGeometry::kind(Self) -> String
 pub fn ParametricGeometry::name(Self) -> String
 pub fn ParametricGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn ParametricGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -5638,6 +5806,7 @@ pub fn Path::get_points(Self, Int32) -> FixedArray[Vector2]
 pub fn Path::get_spaced_points(Self, Int32) -> FixedArray[Vector2]
 pub fn Path::get_tangent(Self, Double, target? : Vector2) -> Vector2
 pub fn Path::get_tangent_at(Self, Double, target? : Vector2) -> Vector2
+pub fn Path::kind(Self) -> String
 pub fn Path::line_to(Self, Double, Double) -> Self
 pub fn Path::move_to(Self, Double, Double) -> Self
 pub fn Path::quadratic_curve_to(Self, Double, Double, Double, Double) -> Self
@@ -5778,6 +5947,7 @@ pub fn PlaneGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn PlaneGeometry::get_index(Self) -> BufferAttribute?
 pub fn PlaneGeometry::has_attribute(Self, String) -> Bool
 pub fn PlaneGeometry::id(Self) -> Int32
+pub fn PlaneGeometry::kind(Self) -> String
 pub fn PlaneGeometry::name(Self) -> String
 pub fn PlaneGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn PlaneGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -5815,6 +5985,7 @@ pub fn PlaneHelper::look_at(Self, Vector3) -> Unit
 pub fn PlaneHelper::matrix(Self) -> Matrix4
 pub fn PlaneHelper::matrix_world(Self) -> Matrix4
 pub fn PlaneHelper::name(Self) -> String
+pub fn PlaneHelper::plane(Self) -> Plane
 pub fn PlaneHelper::position(Self) -> Vector3
 pub fn PlaneHelper::quaternion(Self) -> Quaternion
 pub fn PlaneHelper::receive_shadow(Self) -> Bool
@@ -5828,6 +5999,7 @@ pub fn PlaneHelper::rotation(Self) -> Euler
 pub fn PlaneHelper::scale(Self) -> Vector3
 pub fn PlaneHelper::set_cast_shadow(Self, Bool) -> Unit
 pub fn PlaneHelper::set_name(Self, String) -> Unit
+pub fn PlaneHelper::set_plane(Self, Plane) -> Unit
 pub fn PlaneHelper::set_position(Self, Vector3) -> Unit
 pub fn PlaneHelper::set_position_xyz(Self, Double, Double, Double) -> Unit
 pub fn PlaneHelper::set_quaternion(Self, Quaternion) -> Unit
@@ -5836,8 +6008,10 @@ pub fn PlaneHelper::set_rotation(Self, Euler) -> Unit
 pub fn PlaneHelper::set_rotation_xyz(Self, Double, Double, Double) -> Unit
 pub fn PlaneHelper::set_scale(Self, Vector3) -> Unit
 pub fn PlaneHelper::set_scale_xyz(Self, Double, Double, Double) -> Unit
+pub fn PlaneHelper::set_size(Self, Double) -> Unit
 pub fn PlaneHelper::set_uniform_scale(Self, Double) -> Unit
 pub fn PlaneHelper::set_visible(Self, Bool) -> Unit
+pub fn PlaneHelper::size(Self) -> Double
 pub fn PlaneHelper::translate_x(Self, Double) -> Object3D
 pub fn PlaneHelper::translate_y(Self, Double) -> Object3D
 pub fn PlaneHelper::translate_z(Self, Double) -> Object3D
@@ -5933,6 +6107,7 @@ pub fn PointLightHelper::as_object3d(Self) -> Object3D
 pub fn PointLightHelper::attach(Self, Object3D) -> Object3D
 pub fn PointLightHelper::cast_shadow(Self) -> Bool
 pub fn PointLightHelper::children(Self) -> FixedArray[Object3D]
+pub fn PointLightHelper::color(Self) -> Color?
 pub fn PointLightHelper::dispose(Self) -> Unit
 pub fn PointLightHelper::get_world_direction(Self, Vector3) -> Vector3
 pub fn PointLightHelper::get_world_position(Self, Vector3) -> Vector3
@@ -5940,6 +6115,7 @@ pub fn PointLightHelper::get_world_quaternion(Self, Quaternion) -> Quaternion
 pub fn PointLightHelper::get_world_scale(Self, Vector3) -> Vector3
 pub fn PointLightHelper::id(Self) -> Int32
 pub fn PointLightHelper::kind(Self) -> String
+pub fn PointLightHelper::light(Self) -> PointLight
 pub fn PointLightHelper::local_to_world(Self, Vector3) -> Vector3
 pub fn PointLightHelper::look_at(Self, Vector3) -> Unit
 pub fn PointLightHelper::matrix(Self) -> Matrix4
@@ -5957,6 +6133,7 @@ pub fn PointLightHelper::rotate_z(Self, Double) -> Object3D
 pub fn PointLightHelper::rotation(Self) -> Euler
 pub fn PointLightHelper::scale(Self) -> Vector3
 pub fn PointLightHelper::set_cast_shadow(Self, Bool) -> Unit
+pub fn PointLightHelper::set_color(Self, Color?) -> Unit
 pub fn PointLightHelper::set_name(Self, String) -> Unit
 pub fn PointLightHelper::set_position(Self, Vector3) -> Unit
 pub fn PointLightHelper::set_position_xyz(Self, Double, Double, Double) -> Unit
@@ -6029,6 +6206,10 @@ pub fn Points::look_at(Self, Vector3) -> Unit
 pub fn Points::material(Self) -> Material
 pub fn Points::matrix(Self) -> Matrix4
 pub fn Points::matrix_world(Self) -> Matrix4
+pub fn Points::morph_influence(Self, Int32) -> Double?
+pub fn Points::morph_target_index(Self, String) -> Int32?
+pub fn Points::morph_target_influences(Self) -> FixedArray[Double]
+pub fn Points::morph_target_names(Self) -> FixedArray[String]
 pub fn Points::name(Self) -> String
 pub fn Points::position(Self) -> Vector3
 pub fn Points::quaternion(Self) -> Quaternion
@@ -6042,6 +6223,8 @@ pub fn Points::rotate_z(Self, Double) -> Object3D
 pub fn Points::rotation(Self) -> Euler
 pub fn Points::scale(Self) -> Vector3
 pub fn Points::set_cast_shadow(Self, Bool) -> Unit
+pub fn Points::set_morph_influence(Self, Int32, Double) -> Bool
+pub fn Points::set_morph_weight(Self, String, Double) -> Bool
 pub fn Points::set_name(Self, String) -> Unit
 pub fn Points::set_position(Self, Vector3) -> Unit
 pub fn Points::set_position_xyz(Self, Double, Double, Double) -> Unit
@@ -6061,6 +6244,7 @@ pub fn Points::traverse_visible(Self, (Object3D) -> Unit) -> Unit
 pub fn Points::up(Self) -> Vector3
 pub fn Points::update_matrix(Self) -> Unit
 pub fn Points::update_matrix_world(Self, Bool) -> Unit
+pub fn Points::update_morph_targets(Self) -> Unit
 pub fn Points::update_world_matrix(Self, Bool, Bool) -> Unit
 pub fn Points::uuid(Self) -> String
 pub fn Points::visible(Self) -> Bool
@@ -6099,6 +6283,67 @@ pub fn PointsMaterial::transparent(Self) -> Bool
 pub fn PointsMaterial::visible(Self) -> Bool
 
 #external
+pub type PolarGridHelper
+pub fn PolarGridHelper::PolarGridHelper(radius? : Double, sectors? : Int32, rings? : Int32, divisions? : Int32, color1? : Int32, color2? : Int32) -> Self
+pub fn PolarGridHelper::add(Self, Object3D) -> Object3D
+pub fn PolarGridHelper::add_child(Self, Object3D) -> Unit
+pub fn PolarGridHelper::add_children(Self, FixedArray[Object3D]) -> Unit
+pub fn PolarGridHelper::add_to(Self, Object3D) -> Unit
+pub fn PolarGridHelper::apply_matrix4(Self, Matrix4) -> Unit
+pub fn PolarGridHelper::apply_quaternion(Self, Quaternion) -> Object3D
+pub fn PolarGridHelper::as_object3d(Self) -> Object3D
+pub fn PolarGridHelper::attach(Self, Object3D) -> Object3D
+pub fn PolarGridHelper::cast_shadow(Self) -> Bool
+pub fn PolarGridHelper::children(Self) -> FixedArray[Object3D]
+pub fn PolarGridHelper::dispose(Self) -> Unit
+pub fn PolarGridHelper::get_world_direction(Self, Vector3) -> Vector3
+pub fn PolarGridHelper::get_world_position(Self, Vector3) -> Vector3
+pub fn PolarGridHelper::get_world_quaternion(Self, Quaternion) -> Quaternion
+pub fn PolarGridHelper::get_world_scale(Self, Vector3) -> Vector3
+pub fn PolarGridHelper::id(Self) -> Int32
+pub fn PolarGridHelper::kind(Self) -> String
+pub fn PolarGridHelper::local_to_world(Self, Vector3) -> Vector3
+pub fn PolarGridHelper::look_at(Self, Vector3) -> Unit
+pub fn PolarGridHelper::matrix(Self) -> Matrix4
+pub fn PolarGridHelper::matrix_world(Self) -> Matrix4
+pub fn PolarGridHelper::name(Self) -> String
+pub fn PolarGridHelper::position(Self) -> Vector3
+pub fn PolarGridHelper::quaternion(Self) -> Quaternion
+pub fn PolarGridHelper::receive_shadow(Self) -> Bool
+pub fn PolarGridHelper::remove(Self, Object3D) -> Object3D
+pub fn PolarGridHelper::remove_child(Self, Object3D) -> Unit
+pub fn PolarGridHelper::remove_from_parent(Self) -> Object3D
+pub fn PolarGridHelper::rotate_x(Self, Double) -> Object3D
+pub fn PolarGridHelper::rotate_y(Self, Double) -> Object3D
+pub fn PolarGridHelper::rotate_z(Self, Double) -> Object3D
+pub fn PolarGridHelper::rotation(Self) -> Euler
+pub fn PolarGridHelper::scale(Self) -> Vector3
+pub fn PolarGridHelper::set_cast_shadow(Self, Bool) -> Unit
+pub fn PolarGridHelper::set_name(Self, String) -> Unit
+pub fn PolarGridHelper::set_position(Self, Vector3) -> Unit
+pub fn PolarGridHelper::set_position_xyz(Self, Double, Double, Double) -> Unit
+pub fn PolarGridHelper::set_quaternion(Self, Quaternion) -> Unit
+pub fn PolarGridHelper::set_receive_shadow(Self, Bool) -> Unit
+pub fn PolarGridHelper::set_rotation(Self, Euler) -> Unit
+pub fn PolarGridHelper::set_rotation_xyz(Self, Double, Double, Double) -> Unit
+pub fn PolarGridHelper::set_scale(Self, Vector3) -> Unit
+pub fn PolarGridHelper::set_scale_xyz(Self, Double, Double, Double) -> Unit
+pub fn PolarGridHelper::set_uniform_scale(Self, Double) -> Unit
+pub fn PolarGridHelper::set_visible(Self, Bool) -> Unit
+pub fn PolarGridHelper::translate_x(Self, Double) -> Object3D
+pub fn PolarGridHelper::translate_y(Self, Double) -> Object3D
+pub fn PolarGridHelper::translate_z(Self, Double) -> Object3D
+pub fn PolarGridHelper::traverse(Self, (Object3D) -> Unit) -> Unit
+pub fn PolarGridHelper::traverse_visible(Self, (Object3D) -> Unit) -> Unit
+pub fn PolarGridHelper::up(Self) -> Vector3
+pub fn PolarGridHelper::update_matrix(Self) -> Unit
+pub fn PolarGridHelper::update_matrix_world(Self, Bool) -> Unit
+pub fn PolarGridHelper::update_world_matrix(Self, Bool, Bool) -> Unit
+pub fn PolarGridHelper::uuid(Self) -> String
+pub fn PolarGridHelper::visible(Self) -> Bool
+pub fn PolarGridHelper::world_to_local(Self, Vector3) -> Vector3
+
+#external
 pub type PolyhedronGeometry
 pub fn PolyhedronGeometry::PolyhedronGeometry(FixedArray[Double], FixedArray[Int32], Double, Int32) -> Self
 pub fn PolyhedronGeometry::apply_matrix4(Self, Matrix4) -> BufferGeometry
@@ -6114,6 +6359,7 @@ pub fn PolyhedronGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn PolyhedronGeometry::get_index(Self) -> BufferAttribute?
 pub fn PolyhedronGeometry::has_attribute(Self, String) -> Bool
 pub fn PolyhedronGeometry::id(Self) -> Int32
+pub fn PolyhedronGeometry::kind(Self) -> String
 pub fn PolyhedronGeometry::name(Self) -> String
 pub fn PolyhedronGeometry::rotate_x(Self, Double) -> BufferGeometry
 pub fn PolyhedronGeometry::rotate_y(Self, Double) -> BufferGeometry
@@ -6123,6 +6369,22 @@ pub fn PolyhedronGeometry::set_attribute(Self, String, BufferAttribute) -> Buffe
 pub fn PolyhedronGeometry::set_indices(Self, FixedArray[Int32]) -> BufferGeometry
 pub fn PolyhedronGeometry::set_name(Self, String) -> Unit
 pub fn PolyhedronGeometry::translate(Self, Double, Double, Double) -> BufferGeometry
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ProperEulerOrder {
+  XYX
+  YZY
+  ZXZ
+  XZX
+  YXY
+  ZYZ
+}
+
+#external
+pub type PropertyBinding
+pub fn PropertyBinding::find_node(Object3D, String) -> Object3D?
+pub fn PropertyBinding::parse_track_name(String) -> TrackName?
+pub fn PropertyBinding::sanitize_node_name(String) -> String
 
 #external
 pub type QuadraticBezierCurve
@@ -6137,6 +6399,7 @@ pub fn QuadraticBezierCurve::get_points(Self, Int32) -> FixedArray[Vector2]
 pub fn QuadraticBezierCurve::get_spaced_points(Self, Int32) -> FixedArray[Vector2]
 pub fn QuadraticBezierCurve::get_tangent(Self, Double, target? : Vector2) -> Vector2
 pub fn QuadraticBezierCurve::get_tangent_at(Self, Double, target? : Vector2) -> Vector2
+pub fn QuadraticBezierCurve::kind(Self) -> String
 pub fn QuadraticBezierCurve::set_v0(Self, Vector2) -> Unit
 pub fn QuadraticBezierCurve::set_v1(Self, Vector2) -> Unit
 pub fn QuadraticBezierCurve::set_v2(Self, Vector2) -> Unit
@@ -6159,6 +6422,7 @@ pub fn QuadraticBezierCurve3::get_points(Self, Int32) -> FixedArray[Vector3]
 pub fn QuadraticBezierCurve3::get_spaced_points(Self, Int32) -> FixedArray[Vector3]
 pub fn QuadraticBezierCurve3::get_tangent(Self, Double, target? : Vector3) -> Vector3
 pub fn QuadraticBezierCurve3::get_tangent_at(Self, Double, target? : Vector3) -> Vector3
+pub fn QuadraticBezierCurve3::kind(Self) -> String
 pub fn QuadraticBezierCurve3::set_v0(Self, Vector3) -> Unit
 pub fn QuadraticBezierCurve3::set_v1(Self, Vector3) -> Unit
 pub fn QuadraticBezierCurve3::set_v2(Self, Vector3) -> Unit
@@ -6300,6 +6564,7 @@ pub fn RectAreaLight::as_object3d(Self) -> Object3D
 pub fn RectAreaLight::attach(Self, Object3D) -> Object3D
 pub fn RectAreaLight::cast_shadow(Self) -> Bool
 pub fn RectAreaLight::children(Self) -> FixedArray[Object3D]
+pub fn RectAreaLight::copy(Self, Self) -> Self
 pub fn RectAreaLight::get_world_direction(Self, Vector3) -> Vector3
 pub fn RectAreaLight::get_world_position(Self, Vector3) -> Vector3
 pub fn RectAreaLight::get_world_quaternion(Self, Quaternion) -> Quaternion
@@ -6313,6 +6578,7 @@ pub fn RectAreaLight::matrix(Self) -> Matrix4
 pub fn RectAreaLight::matrix_world(Self) -> Matrix4
 pub fn RectAreaLight::name(Self) -> String
 pub fn RectAreaLight::position(Self) -> Vector3
+pub fn RectAreaLight::power(Self) -> Double
 pub fn RectAreaLight::quaternion(Self) -> Quaternion
 pub fn RectAreaLight::receive_shadow(Self) -> Bool
 pub fn RectAreaLight::remove(Self, Object3D) -> Object3D
@@ -6328,6 +6594,7 @@ pub fn RectAreaLight::set_height(Self, Double) -> Unit
 pub fn RectAreaLight::set_name(Self, String) -> Unit
 pub fn RectAreaLight::set_position(Self, Vector3) -> Unit
 pub fn RectAreaLight::set_position_xyz(Self, Double, Double, Double) -> Unit
+pub fn RectAreaLight::set_power(Self, Double) -> Unit
 pub fn RectAreaLight::set_quaternion(Self, Quaternion) -> Unit
 pub fn RectAreaLight::set_receive_shadow(Self, Bool) -> Unit
 pub fn RectAreaLight::set_rotation(Self, Euler) -> Unit
@@ -6362,21 +6629,54 @@ pub fn RenderContext::renderer(Self) -> WebGLRenderer
 pub fn RenderContext::scene(Self) -> Scene
 
 #external
+pub type RenderItem
+pub fn RenderItem::geometry(Self) -> BufferGeometry
+pub fn RenderItem::group(Self) -> GeometryGroup?
+pub fn RenderItem::group_order(Self) -> Double
+pub fn RenderItem::id(Self) -> Int32
+pub fn RenderItem::material(Self) -> Material
+pub fn RenderItem::object(Self) -> Object3D
+pub fn RenderItem::render_order(Self) -> Double
+pub fn RenderItem::z(Self) -> Double
+
+#external
 pub type RenderPass
 pub fn RenderPass::RenderPass(Scene, Camera) -> Self
 pub fn RenderPass::as_pass(Self) -> Pass
+pub fn RenderPass::camera(Self) -> Camera
+pub fn RenderPass::clear(Self) -> Bool
+pub fn RenderPass::clear_alpha(Self) -> Double?
+pub fn RenderPass::clear_color(Self) -> Color?
 pub fn RenderPass::clear_depth(Self) -> Bool
+pub fn RenderPass::override_material(Self) -> Material?
+pub fn RenderPass::scene(Self) -> Scene
+pub fn RenderPass::set_camera(Self, Camera) -> Unit
+pub fn RenderPass::set_clear(Self, Bool) -> Unit
+pub fn RenderPass::set_clear_alpha(Self, Double?) -> Unit
+pub fn RenderPass::set_clear_color(Self, Color?) -> Unit
 pub fn RenderPass::set_clear_depth(Self, Bool) -> Unit
+pub fn RenderPass::set_override_material(Self, Material?) -> Unit
+pub fn RenderPass::set_scene(Self, Scene) -> Unit
 
 #external
 pub type RendererCapabilities
 pub fn RendererCapabilities::get_max_anisotropy(Self) -> Int32
+pub fn RendererCapabilities::get_max_precision(Self, String) -> String
+pub fn RendererCapabilities::logarithmic_depth_buffer(Self) -> Bool
 pub fn RendererCapabilities::max_attributes(Self) -> Int32
 pub fn RendererCapabilities::max_cubemap_size(Self) -> Int32
+pub fn RendererCapabilities::max_fragment_uniforms(Self) -> Int32
 pub fn RendererCapabilities::max_samples(Self) -> Int32
 pub fn RendererCapabilities::max_texture_size(Self) -> Int32
 pub fn RendererCapabilities::max_textures(Self) -> Int32
+pub fn RendererCapabilities::max_varyings(Self) -> Int32
+pub fn RendererCapabilities::max_vertex_textures(Self) -> Int32
+pub fn RendererCapabilities::max_vertex_uniforms(Self) -> Int32
 pub fn RendererCapabilities::precision(Self) -> String
+pub fn RendererCapabilities::reversed_depth_buffer(Self) -> Bool
+pub fn RendererCapabilities::samples(Self) -> Int32
+pub fn RendererCapabilities::texture_format_readable(Self, TextureFormat) -> Bool
+pub fn RendererCapabilities::texture_type_readable(Self, TextureDataType) -> Bool
 
 #external
 pub type RendererInfo
@@ -6451,6 +6751,7 @@ pub fn RingGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn RingGeometry::get_index(Self) -> BufferAttribute?
 pub fn RingGeometry::has_attribute(Self, String) -> Bool
 pub fn RingGeometry::id(Self) -> Int32
+pub fn RingGeometry::kind(Self) -> String
 pub fn RingGeometry::name(Self) -> String
 pub fn RingGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn RingGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -6480,6 +6781,7 @@ pub fn RoundedBoxGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn RoundedBoxGeometry::get_index(Self) -> BufferAttribute?
 pub fn RoundedBoxGeometry::has_attribute(Self, String) -> Bool
 pub fn RoundedBoxGeometry::id(Self) -> Int32
+pub fn RoundedBoxGeometry::kind(Self) -> String
 pub fn RoundedBoxGeometry::name(Self) -> String
 pub fn RoundedBoxGeometry::rotate_x(Self, Double) -> BufferGeometry
 pub fn RoundedBoxGeometry::rotate_y(Self, Double) -> BufferGeometry
@@ -6562,6 +6864,7 @@ pub fn Scene::look_at(Self, Vector3) -> Unit
 pub fn Scene::matrix(Self) -> Matrix4
 pub fn Scene::matrix_world(Self) -> Matrix4
 pub fn Scene::name(Self) -> String
+pub fn Scene::override_material(Self) -> Material?
 pub fn Scene::position(Self) -> Vector3
 pub fn Scene::quaternion(Self) -> Quaternion
 pub fn Scene::receive_shadow(Self) -> Bool
@@ -6583,6 +6886,7 @@ pub fn Scene::set_environment_intensity(Self, Double) -> Unit
 pub fn Scene::set_fog(Self, Fog?) -> Unit
 pub fn Scene::set_fog_exp2(Self, FogExp2?) -> Unit
 pub fn Scene::set_name(Self, String) -> Unit
+pub fn Scene::set_override_material(Self, Material?) -> Unit
 pub fn Scene::set_position(Self, Vector3) -> Unit
 pub fn Scene::set_position_xyz(Self, Double, Double, Double) -> Unit
 pub fn Scene::set_quaternion(Self, Quaternion) -> Unit
@@ -6611,10 +6915,14 @@ pub type SceneUtils
 pub fn SceneUtils::SceneUtils() -> Self
 pub fn SceneUtils::batch_geometry(Self, BatchedMesh, BatchedGeometryId) -> BufferGeometry raise ModelingError
 pub fn SceneUtils::batch_instance_ids(Self, BatchedMesh) -> FixedArray[BatchedInstanceId]
+pub fn SceneUtils::list_ancestors(Self, Object3D) -> FixedArray[Object3D]
+pub fn SceneUtils::list_objects(Self, Object3D) -> FixedArray[Object3D]
+pub fn SceneUtils::list_visible_objects(Self, Object3D) -> FixedArray[Object3D]
 pub fn SceneUtils::meshes_from_batch(Self, BatchedMesh, Bool) -> Group raise ModelingError
 pub fn SceneUtils::meshes_from_instances(Self, InstancedMesh) -> Group raise ModelingError
 pub fn SceneUtils::meshes_from_materials(Self, Mesh) -> Group raise ModelingError
 pub fn SceneUtils::multi_material_object(Self, BufferGeometry, FixedArray[Material]) -> Group
+pub fn[T] SceneUtils::reduce_vertices(Self, Object3D, T, (T, Vector3) -> T) -> T
 pub fn SceneUtils::sort_instances(Self, InstancedMesh, (Int32, Int32) -> Int32) -> Unit
 pub fn SceneUtils::uv_debug(Self, BufferGeometry, Int32) -> Canvas raise ModelingError
 
@@ -6723,6 +7031,13 @@ pub fn ShaderPass::set_texture_id(Self, String) -> Unit
 pub fn ShaderPass::texture_id(Self) -> String
 pub fn ShaderPass::uniforms(Self) -> Uniforms
 
+#derive(Eq, @debug.Debug)
+pub(all) enum ShaderPrecision {
+  HighP
+  MediumP
+  LowP
+}
+
 #external
 pub type ShaderProgram
 pub fn ShaderProgram::fragment_shader(Self) -> String
@@ -6794,6 +7109,7 @@ pub fn Shape::get_spaced_points(Self, Int32) -> FixedArray[Vector2]
 pub fn Shape::get_tangent(Self, Double, target? : Vector2) -> Vector2
 pub fn Shape::get_tangent_at(Self, Double, target? : Vector2) -> Vector2
 pub fn Shape::holes(Self) -> FixedArray[Path]
+pub fn Shape::kind(Self) -> String
 pub fn Shape::set_holes(Self, FixedArray[Path]) -> Unit
 pub fn Shape::to_json(Self) -> @json.Json raise SerializationError
 pub fn Shape::to_json_string(Self) -> String raise SerializationError
@@ -6816,6 +7132,7 @@ pub fn ShapeGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn ShapeGeometry::get_index(Self) -> BufferAttribute?
 pub fn ShapeGeometry::has_attribute(Self, String) -> Bool
 pub fn ShapeGeometry::id(Self) -> Int32
+pub fn ShapeGeometry::kind(Self) -> String
 pub fn ShapeGeometry::name(Self) -> String
 pub fn ShapeGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn ShapeGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -6905,6 +7222,7 @@ pub fn SkeletonHelper::apply_matrix4(Self, Matrix4) -> Unit
 pub fn SkeletonHelper::apply_quaternion(Self, Quaternion) -> Object3D
 pub fn SkeletonHelper::as_object3d(Self) -> Object3D
 pub fn SkeletonHelper::attach(Self, Object3D) -> Object3D
+pub fn SkeletonHelper::bones(Self) -> FixedArray[Bone]
 pub fn SkeletonHelper::cast_shadow(Self) -> Bool
 pub fn SkeletonHelper::children(Self) -> FixedArray[Object3D]
 pub fn SkeletonHelper::dispose(Self) -> Unit
@@ -6926,6 +7244,7 @@ pub fn SkeletonHelper::receive_shadow(Self) -> Bool
 pub fn SkeletonHelper::remove(Self, Object3D) -> Object3D
 pub fn SkeletonHelper::remove_child(Self, Object3D) -> Unit
 pub fn SkeletonHelper::remove_from_parent(Self) -> Object3D
+pub fn SkeletonHelper::root(Self) -> Object3D
 pub fn SkeletonHelper::rotate_x(Self, Double) -> Object3D
 pub fn SkeletonHelper::rotate_y(Self, Double) -> Object3D
 pub fn SkeletonHelper::rotate_z(Self, Double) -> Object3D
@@ -6965,6 +7284,12 @@ pub fn SkeletonUtils::retarget_clip_meshes(Self, SkinnedMesh, SkinnedMesh, Anima
 pub fn SkeletonUtils::retarget_meshes(Self, SkinnedMesh, SkinnedMesh, RetargetOptions) -> Unit raise ModelingError
 pub fn SkeletonUtils::retarget_skeletons(Self, Skeleton, Skeleton, RetargetOptions) -> Unit raise ModelingError
 
+#derive(Eq, @debug.Debug)
+pub(all) enum SkinBindMode {
+  Attached
+  Detached
+}
+
 #external
 pub type SkinnedMesh
 pub fn SkinnedMesh::SkinnedMesh(BufferGeometry, Material) -> Self
@@ -6982,6 +7307,7 @@ pub fn SkinnedMesh::attach(Self, Object3D) -> Object3D
 pub fn SkinnedMesh::bind(Self, Skeleton, Matrix4) -> Unit
 pub fn SkinnedMesh::bind_matrix(Self) -> Matrix4
 pub fn SkinnedMesh::bind_matrix_inverse(Self) -> Matrix4
+pub fn SkinnedMesh::bind_mode(Self) -> SkinBindMode
 pub fn SkinnedMesh::bounding_box(Self) -> Box3?
 pub fn SkinnedMesh::bounding_sphere(Self) -> Sphere?
 pub fn SkinnedMesh::cast_shadow(Self) -> Bool
@@ -7012,6 +7338,7 @@ pub fn SkinnedMesh::rotate_y(Self, Double) -> Object3D
 pub fn SkinnedMesh::rotate_z(Self, Double) -> Object3D
 pub fn SkinnedMesh::rotation(Self) -> Euler
 pub fn SkinnedMesh::scale(Self) -> Vector3
+pub fn SkinnedMesh::set_bind_mode(Self, SkinBindMode) -> Unit
 pub fn SkinnedMesh::set_cast_shadow(Self, Bool) -> Unit
 pub fn SkinnedMesh::set_name(Self, String) -> Unit
 pub fn SkinnedMesh::set_position(Self, Vector3) -> Unit
@@ -7045,6 +7372,7 @@ pub fn Source::data_ready(Self) -> Bool
 pub fn Source::from_canvas(Canvas) -> Self
 pub fn Source::from_rgba(Bytes, Int32, Int32) -> Self
 pub fn Source::get_size(Self, Vector3) -> Vector3
+pub fn Source::id(Self) -> Int32
 pub fn Source::mark_needs_update(Self) -> Unit
 pub fn Source::rgba_bytes(Self) -> Bytes?
 pub fn Source::set_data_ready(Self, Bool) -> Unit
@@ -7063,6 +7391,8 @@ pub fn Sphere::copy(Self, Self) -> Self
 pub fn Sphere::distance_to_point(Self, Vector3) -> Double
 pub fn Sphere::equals(Self, Self) -> Bool
 pub fn Sphere::expand_by_point(Self, Vector3) -> Self
+pub fn Sphere::from_json(Self, @json.Json) -> Self raise SerializationError
+pub fn Sphere::from_json_string(Self, String) -> Self raise SerializationError
 pub fn Sphere::get_bounding_box(Self, Box3) -> Box3
 pub fn Sphere::intersects_box(Self, Box3) -> Bool
 pub fn Sphere::intersects_plane(Self, Plane) -> Bool
@@ -7095,6 +7425,7 @@ pub fn SphereGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn SphereGeometry::get_index(Self) -> BufferAttribute?
 pub fn SphereGeometry::has_attribute(Self, String) -> Bool
 pub fn SphereGeometry::id(Self) -> Int32
+pub fn SphereGeometry::kind(Self) -> String
 pub fn SphereGeometry::name(Self) -> String
 pub fn SphereGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn SphereGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -7154,6 +7485,7 @@ pub fn SplineCurve::get_points(Self, Int32) -> FixedArray[Vector2]
 pub fn SplineCurve::get_spaced_points(Self, Int32) -> FixedArray[Vector2]
 pub fn SplineCurve::get_tangent(Self, Double, target? : Vector2) -> Vector2
 pub fn SplineCurve::get_tangent_at(Self, Double, target? : Vector2) -> Vector2
+pub fn SplineCurve::kind(Self) -> String
 pub fn SplineCurve::points(Self) -> FixedArray[Vector2]
 pub fn SplineCurve::set_points(Self, FixedArray[Vector2]) -> Unit
 pub fn SplineCurve::update_arc_lengths(Self) -> Unit
@@ -7247,6 +7579,7 @@ pub fn SpotLightHelper::as_object3d(Self) -> Object3D
 pub fn SpotLightHelper::attach(Self, Object3D) -> Object3D
 pub fn SpotLightHelper::cast_shadow(Self) -> Bool
 pub fn SpotLightHelper::children(Self) -> FixedArray[Object3D]
+pub fn SpotLightHelper::color(Self) -> Color?
 pub fn SpotLightHelper::dispose(Self) -> Unit
 pub fn SpotLightHelper::get_world_direction(Self, Vector3) -> Vector3
 pub fn SpotLightHelper::get_world_position(Self, Vector3) -> Vector3
@@ -7254,6 +7587,7 @@ pub fn SpotLightHelper::get_world_quaternion(Self, Quaternion) -> Quaternion
 pub fn SpotLightHelper::get_world_scale(Self, Vector3) -> Vector3
 pub fn SpotLightHelper::id(Self) -> Int32
 pub fn SpotLightHelper::kind(Self) -> String
+pub fn SpotLightHelper::light(Self) -> SpotLight
 pub fn SpotLightHelper::local_to_world(Self, Vector3) -> Vector3
 pub fn SpotLightHelper::look_at(Self, Vector3) -> Unit
 pub fn SpotLightHelper::matrix(Self) -> Matrix4
@@ -7271,6 +7605,7 @@ pub fn SpotLightHelper::rotate_z(Self, Double) -> Object3D
 pub fn SpotLightHelper::rotation(Self) -> Euler
 pub fn SpotLightHelper::scale(Self) -> Vector3
 pub fn SpotLightHelper::set_cast_shadow(Self, Bool) -> Unit
+pub fn SpotLightHelper::set_color(Self, Color?) -> Unit
 pub fn SpotLightHelper::set_name(Self, String) -> Unit
 pub fn SpotLightHelper::set_position(Self, Vector3) -> Unit
 pub fn SpotLightHelper::set_position_xyz(Self, Double, Double, Double) -> Unit
@@ -7310,6 +7645,7 @@ pub fn Sprite::attach(Self, Object3D) -> Object3D
 pub fn Sprite::cast_shadow(Self) -> Bool
 pub fn Sprite::center(Self) -> Vector2
 pub fn Sprite::children(Self) -> FixedArray[Object3D]
+pub fn Sprite::geometry(Self) -> BufferGeometry
 pub fn Sprite::get_world_direction(Self, Vector3) -> Vector3
 pub fn Sprite::get_world_position(Self, Vector3) -> Vector3
 pub fn Sprite::get_world_quaternion(Self, Quaternion) -> Quaternion
@@ -7318,6 +7654,7 @@ pub fn Sprite::id(Self) -> Int32
 pub fn Sprite::kind(Self) -> String
 pub fn Sprite::local_to_world(Self, Vector3) -> Vector3
 pub fn Sprite::look_at(Self, Vector3) -> Unit
+pub fn Sprite::material(Self) -> SpriteMaterial
 pub fn Sprite::matrix(Self) -> Matrix4
 pub fn Sprite::matrix_world(Self) -> Matrix4
 pub fn Sprite::name(Self) -> String
@@ -7333,6 +7670,7 @@ pub fn Sprite::rotate_z(Self, Double) -> Object3D
 pub fn Sprite::rotation(Self) -> Euler
 pub fn Sprite::scale(Self) -> Vector3
 pub fn Sprite::set_cast_shadow(Self, Bool) -> Unit
+pub fn Sprite::set_material(Self, SpriteMaterial) -> Unit
 pub fn Sprite::set_name(Self, String) -> Unit
 pub fn Sprite::set_position(Self, Vector3) -> Unit
 pub fn Sprite::set_position_xyz(Self, Double, Double, Double) -> Unit
@@ -7480,6 +7818,7 @@ pub fn TetrahedronGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn TetrahedronGeometry::get_index(Self) -> BufferAttribute?
 pub fn TetrahedronGeometry::has_attribute(Self, String) -> Bool
 pub fn TetrahedronGeometry::id(Self) -> Int32
+pub fn TetrahedronGeometry::kind(Self) -> String
 pub fn TetrahedronGeometry::name(Self) -> String
 pub fn TetrahedronGeometry::rotate_x(Self, Double) -> BufferGeometry
 pub fn TetrahedronGeometry::rotate_y(Self, Double) -> BufferGeometry
@@ -7514,6 +7853,7 @@ pub fn TextGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn TextGeometry::get_index(Self) -> BufferAttribute?
 pub fn TextGeometry::has_attribute(Self, String) -> Bool
 pub fn TextGeometry::id(Self) -> Int32
+pub fn TextGeometry::kind(Self) -> String
 pub fn TextGeometry::name(Self) -> String
 pub fn TextGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn TextGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -7542,23 +7882,37 @@ pub fn Texture::add_update_range(Self, Int32, Int32) -> Unit
 pub fn Texture::anisotropy(Self) -> Int32
 pub fn Texture::center(Self) -> Vector2
 pub fn Texture::channel(Self) -> Int32
+pub fn Texture::clear_on_update(Self) -> Unit
 pub fn Texture::clear_update_ranges(Self) -> Unit
 pub fn Texture::clone(Self) -> Self
 pub fn Texture::color_space(Self) -> ColorSpace
 pub fn Texture::copy(Self, Self) -> Self
+pub fn Texture::data_type(Self) -> TextureDataType
+pub fn Texture::default_anisotropy() -> Int32
+pub fn Texture::depth(Self) -> Int32
 pub fn Texture::dispose(Self) -> Unit
 pub fn Texture::flip_y(Self) -> Bool
 pub fn Texture::format(Self) -> TextureFormat?
 pub fn Texture::generate_mipmaps(Self) -> Bool
+pub fn Texture::height(Self) -> Int32
+pub fn Texture::id(Self) -> Int32
+pub fn Texture::internal_format(Self) -> String?
+pub fn Texture::is_array_texture(Self) -> Bool
+pub fn Texture::is_render_target_texture(Self) -> Bool
 pub fn Texture::mag_filter(Self) -> MagnificationFilter
 pub fn Texture::mapping(Self) -> TextureMapping
+pub fn Texture::mark_needs_pmrem_update(Self) -> Unit
 pub fn Texture::mark_needs_update(Self) -> Unit
 pub fn Texture::matrix(Self) -> Matrix3
 pub fn Texture::matrix_auto_update(Self) -> Bool
 pub fn Texture::min_filter(Self) -> MinificationFilter
 pub fn Texture::name(Self) -> String
+pub fn Texture::normalized(Self) -> Bool
 pub fn Texture::offset(Self) -> Vector2
 pub fn Texture::on_dispose(Self, () -> Unit) -> EventSubscription
+pub fn Texture::pmrem_version(Self) -> Int32
+pub fn Texture::premultiply_alpha(Self) -> Bool
+pub fn Texture::render_target(Self) -> WebGLRenderTarget?
 pub fn Texture::repeat(Self) -> Vector2
 pub fn Texture::rgba_mipmaps(Self) -> FixedArray[TextureMipLevel]
 pub fn Texture::rotation(Self) -> Double
@@ -7566,14 +7920,20 @@ pub fn Texture::same_reference(Self, Self) -> Bool
 pub fn Texture::set_anisotropy(Self, Int32) -> Unit
 pub fn Texture::set_channel(Self, Int32) -> Unit
 pub fn Texture::set_color_space(Self, ColorSpace) -> Unit
+pub fn Texture::set_data_type(Self, TextureDataType) -> Unit
+pub fn Texture::set_default_anisotropy(Int32) -> Unit
 pub fn Texture::set_flip_y(Self, Bool) -> Unit
 pub fn Texture::set_format(Self, TextureFormat) -> Unit
 pub fn Texture::set_generate_mipmaps(Self, Bool) -> Unit
+pub fn Texture::set_internal_format(Self, String?) -> Unit
 pub fn Texture::set_mag_filter(Self, MagnificationFilter) -> Unit
 pub fn Texture::set_mapping(Self, TextureMapping) -> Unit
 pub fn Texture::set_matrix_auto_update(Self, Bool) -> Unit
 pub fn Texture::set_min_filter(Self, MinificationFilter) -> Unit
 pub fn Texture::set_name(Self, String) -> Unit
+pub fn Texture::set_normalized(Self, Bool) -> Unit
+pub fn Texture::set_on_update(Self, (Self) -> Unit) -> Unit
+pub fn Texture::set_premultiply_alpha(Self, Bool) -> Unit
 pub fn Texture::set_rgba_mipmaps(Self, FixedArray[TextureMipLevel]) -> Unit raise ModelingError
 pub fn Texture::set_rotation(Self, Double) -> Unit
 pub fn Texture::set_source(Self, Source) -> Unit
@@ -7589,9 +7949,40 @@ pub fn Texture::update_matrix(Self) -> Unit
 pub fn Texture::update_ranges(Self) -> FixedArray[BufferUpdateRange]
 pub fn Texture::user_data(Self) -> UserData
 pub fn Texture::uuid(Self) -> String
+pub fn Texture::version(Self) -> Int32
+pub fn Texture::width(Self) -> Int32
 pub fn Texture::wrap_s(Self) -> Wrapping
 pub fn Texture::wrap_t(Self) -> Wrapping
 pub fn Texture::write_rgba(Self, Int32, Bytes) -> Unit raise ModelingError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TextureComparison {
+  Never
+  Less
+  Equal
+  LessEqual
+  Greater
+  NotEqual
+  GreaterEqual
+  Always
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TextureDataType {
+  UnsignedByte
+  Byte
+  Short
+  UnsignedShort
+  Int
+  UnsignedInt
+  Float
+  HalfFloat
+  UnsignedShort4444
+  UnsignedShort5551
+  UnsignedInt248
+  UnsignedInt5999
+  UnsignedInt101111
+}
 
 #external
 pub type TextureDictionary
@@ -7650,6 +8041,8 @@ pub fn ThreeMFLoader::parse(Self, Bytes) -> Group raise LoadError
 #external
 pub type Timer
 pub fn Timer::Timer() -> Self
+pub fn Timer::connect(Self) -> Unit
+pub fn Timer::disconnect(Self) -> Unit
 pub fn Timer::dispose(Self) -> Unit
 pub fn Timer::get_delta(Self) -> Double
 pub fn Timer::get_elapsed(Self) -> Double
@@ -7686,6 +8079,7 @@ pub fn TorusGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn TorusGeometry::get_index(Self) -> BufferAttribute?
 pub fn TorusGeometry::has_attribute(Self, String) -> Bool
 pub fn TorusGeometry::id(Self) -> Int32
+pub fn TorusGeometry::kind(Self) -> String
 pub fn TorusGeometry::name(Self) -> String
 pub fn TorusGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn TorusGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -7713,6 +8107,7 @@ pub fn TorusKnotGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn TorusKnotGeometry::get_index(Self) -> BufferAttribute?
 pub fn TorusKnotGeometry::has_attribute(Self, String) -> Bool
 pub fn TorusKnotGeometry::id(Self) -> Int32
+pub fn TorusKnotGeometry::kind(Self) -> String
 pub fn TorusKnotGeometry::name(Self) -> String
 pub fn TorusKnotGeometry::parameters_json(Self) -> @json.Json raise SerializationError
 pub fn TorusKnotGeometry::rotate_x(Self, Double) -> BufferGeometry
@@ -7735,9 +8130,19 @@ pub(all) enum TouchAction {
 }
 
 #external
+pub type TrackName
+pub fn TrackName::node_name(Self) -> String?
+pub fn TrackName::object_index(Self) -> String?
+pub fn TrackName::object_name(Self) -> String?
+pub fn TrackName::property_index(Self) -> String?
+pub fn TrackName::property_name(Self) -> String
+
+#external
 pub type TransformControls
 pub fn TransformControls::TransformControls(Camera, Canvas) -> Self
 pub fn TransformControls::attach(Self, Object3D) -> Self
+pub fn TransformControls::axis(Self) -> String?
+pub fn TransformControls::camera(Self) -> Camera
 pub fn TransformControls::detach(Self) -> Self
 pub fn TransformControls::dispose(Self) -> Unit
 pub fn TransformControls::dragging(Self) -> Bool
@@ -7758,6 +8163,7 @@ pub fn TransformControls::on_object_change(Self, () -> Unit) -> EventSubscriptio
 pub fn TransformControls::reset(Self) -> Unit
 pub fn TransformControls::rotation_snap(Self) -> Double?
 pub fn TransformControls::scale_snap(Self) -> Double?
+pub fn TransformControls::set_camera(Self, Camera) -> Unit
 pub fn TransformControls::set_colors(Self, Color, Color, Color, Color) -> Unit
 pub fn TransformControls::set_enabled(Self, Bool) -> Unit
 pub fn TransformControls::set_max_x(Self, Double) -> Unit
@@ -7869,6 +8275,7 @@ pub fn TubeGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn TubeGeometry::get_index(Self) -> BufferAttribute?
 pub fn TubeGeometry::has_attribute(Self, String) -> Bool
 pub fn TubeGeometry::id(Self) -> Int32
+pub fn TubeGeometry::kind(Self) -> String
 pub fn TubeGeometry::name(Self) -> String
 pub fn TubeGeometry::normals(Self) -> FixedArray[Vector3]
 pub fn TubeGeometry::parameters_json(Self) -> @json.Json raise SerializationError
@@ -7999,6 +8406,7 @@ pub fn UniformsGroup::add(Self, Uniform) -> Self
 pub fn UniformsGroup::clone(Self) -> Self
 pub fn UniformsGroup::copy(Self, Self) -> Self
 pub fn UniformsGroup::dispose(Self) -> Unit
+pub fn UniformsGroup::id(Self) -> Int32
 pub fn UniformsGroup::name(Self) -> String
 pub fn UniformsGroup::remove(Self, Uniform) -> Self
 pub fn UniformsGroup::set_name(Self, String) -> Self
@@ -8010,7 +8418,9 @@ pub fn UniformsGroup::usage(Self) -> BufferUsage
 pub type UnrealBloomPass
 pub fn UnrealBloomPass::UnrealBloomPass(Vector2, Double, Double, Double) -> Self
 pub fn UnrealBloomPass::as_pass(Self) -> Pass
+pub fn UnrealBloomPass::clear_color(Self) -> Color
 pub fn UnrealBloomPass::radius(Self) -> Double
+pub fn UnrealBloomPass::resolution(Self) -> Vector2
 pub fn UnrealBloomPass::set_radius(Self, Double) -> Unit
 pub fn UnrealBloomPass::set_strength(Self, Double) -> Unit
 pub fn UnrealBloomPass::set_threshold(Self, Double) -> Unit
@@ -8448,6 +8858,7 @@ pub fn WebGLArrayRenderTarget::texture(Self) -> DataArrayTexture
 pub type WebGLCubeRenderTarget
 pub fn WebGLCubeRenderTarget::WebGLCubeRenderTarget(Int32) -> Self
 pub fn WebGLCubeRenderTarget::as_render_target(Self) -> WebGLRenderTarget
+pub fn WebGLCubeRenderTarget::clear(Self, WebGLRenderer, Bool, Bool, Bool) -> Unit
 pub fn WebGLCubeRenderTarget::dispose(Self) -> Unit
 pub fn WebGLCubeRenderTarget::from_equirectangular_texture(Self, WebGLRenderer, Texture) -> Self
 pub fn WebGLCubeRenderTarget::texture(Self) -> CubeTexture
@@ -8455,19 +8866,30 @@ pub fn WebGLCubeRenderTarget::texture(Self) -> CubeTexture
 #external
 pub type WebGLRenderTarget
 pub fn WebGLRenderTarget::WebGLRenderTarget(Int32, Int32) -> Self
+pub fn WebGLRenderTarget::clone(Self) -> Self
+pub fn WebGLRenderTarget::copy(Self, Self) -> Self
+pub fn WebGLRenderTarget::depth(Self) -> Int32
 pub fn WebGLRenderTarget::depth_buffer(Self) -> Bool
 pub fn WebGLRenderTarget::depth_texture(Self) -> DepthTexture?
 pub fn WebGLRenderTarget::dispose(Self) -> Unit
 pub fn WebGLRenderTarget::height(Self) -> Int32
+pub fn WebGLRenderTarget::resolve_depth_buffer(Self) -> Bool
+pub fn WebGLRenderTarget::resolve_stencil_buffer(Self) -> Bool
 pub fn WebGLRenderTarget::samples(Self) -> Int32
+pub fn WebGLRenderTarget::scissor(Self) -> Vector4
+pub fn WebGLRenderTarget::scissor_test(Self) -> Bool
 pub fn WebGLRenderTarget::set_depth_buffer(Self, Bool) -> Unit
 pub fn WebGLRenderTarget::set_depth_texture(Self, DepthTexture?) -> Unit
+pub fn WebGLRenderTarget::set_resolve_depth_buffer(Self, Bool) -> Unit
+pub fn WebGLRenderTarget::set_resolve_stencil_buffer(Self, Bool) -> Unit
 pub fn WebGLRenderTarget::set_samples(Self, Int32) -> Unit
+pub fn WebGLRenderTarget::set_scissor_test(Self, Bool) -> Unit
 pub fn WebGLRenderTarget::set_size(Self, Int32, Int32) -> Unit
 pub fn WebGLRenderTarget::set_stencil_buffer(Self, Bool) -> Unit
 pub fn WebGLRenderTarget::stencil_buffer(Self) -> Bool
 pub fn WebGLRenderTarget::texture(Self) -> Texture
 pub fn WebGLRenderTarget::textures(Self) -> FixedArray[Texture]
+pub fn WebGLRenderTarget::viewport(Self) -> Vector4
 pub fn WebGLRenderTarget::width(Self) -> Int32
 pub fn WebGLRenderTarget::with_attachments(Int32, Int32, Int32) -> Self
 
@@ -8477,10 +8899,20 @@ pub fn WebGLRenderer::WebGLRenderer(antialias? : Bool, alpha? : Bool) -> Self
 pub fn WebGLRenderer::active_cube_face(Self) -> Int32
 pub fn WebGLRenderer::active_mipmap_level(Self) -> Int32
 pub fn WebGLRenderer::auto_clear(Self) -> Bool
+pub fn WebGLRenderer::auto_clear_color(Self) -> Bool
+pub fn WebGLRenderer::auto_clear_depth(Self) -> Bool
+pub fn WebGLRenderer::auto_clear_stencil(Self) -> Bool
 pub fn WebGLRenderer::capabilities(Self) -> RendererCapabilities
+pub fn WebGLRenderer::check_shader_errors(Self) -> Bool
 pub fn WebGLRenderer::clear(Self, Bool, Bool, Bool) -> Unit
+pub fn WebGLRenderer::clear_color(Self) -> Unit
+pub fn WebGLRenderer::clear_depth(Self) -> Unit
+pub fn WebGLRenderer::clear_opaque_sort(Self) -> Unit
+pub fn WebGLRenderer::clear_stencil(Self) -> Unit
+pub fn WebGLRenderer::clear_transparent_sort(Self) -> Unit
 pub fn WebGLRenderer::compile(Self, Scene, Camera) -> Unit
 pub async fn WebGLRenderer::compile_async(Self, Scene, Camera) -> Unit raise RenderError
+pub fn WebGLRenderer::coordinate_system(Self) -> CoordinateSystem
 pub fn WebGLRenderer::copy_framebuffer_to_texture(Self, Texture, Vector2, Int32) -> Unit
 pub fn WebGLRenderer::copy_texture(Self, Texture, Texture) -> Unit
 pub fn WebGLRenderer::copy_texture_2d(Self, Texture, Texture, Box2, Vector2, Int32, Int32) -> Unit
@@ -8488,6 +8920,10 @@ pub fn WebGLRenderer::copy_texture_3d(Self, Texture, Texture, Box3, Vector3, Int
 pub fn WebGLRenderer::dispose(Self) -> Unit
 pub fn WebGLRenderer::dom_element(Self) -> Canvas
 pub fn WebGLRenderer::force_context_loss(Self) -> Unit
+pub fn WebGLRenderer::force_context_restore(Self) -> Unit
+pub fn WebGLRenderer::get_clear_alpha(Self) -> Double
+pub fn WebGLRenderer::get_clear_color(Self, Color) -> Color
+pub fn WebGLRenderer::get_current_viewport(Self, Vector4) -> Vector4
 pub fn WebGLRenderer::get_drawing_buffer_size(Self, Vector2) -> Vector2
 pub fn WebGLRenderer::get_pixel_ratio(Self) -> Double
 pub fn WebGLRenderer::get_scissor(Self, Vector4) -> Vector4
@@ -8498,6 +8934,7 @@ pub fn WebGLRenderer::info(Self) -> RendererInfo
 pub fn WebGLRenderer::init_render_target(Self, WebGLRenderTarget) -> Unit
 pub fn WebGLRenderer::init_texture(Self, Texture) -> Unit
 pub fn WebGLRenderer::local_clipping_enabled(Self) -> Bool
+pub fn WebGLRenderer::mark_shadow_map_needs_update(Self) -> Unit
 pub fn WebGLRenderer::read_render_target_pixels(Self, WebGLRenderTarget, Int32, Int32, Int32, Int32, Bytes) -> Unit
 pub async fn WebGLRenderer::read_render_target_pixels_async(Self, WebGLRenderTarget, Int32, Int32, Int32, Int32, Bytes) -> Unit raise RenderError
 pub fn WebGLRenderer::render(Self, Scene, Camera) -> Unit
@@ -8507,24 +8944,40 @@ pub fn WebGLRenderer::set_3d_render_target(Self, WebGL3DRenderTarget, Int32, Int
 pub fn WebGLRenderer::set_animation_loop(Self, (Double) -> Unit) -> Unit
 pub fn WebGLRenderer::set_array_render_target(Self, WebGLArrayRenderTarget, Int32, Int32) -> Unit
 pub fn WebGLRenderer::set_auto_clear(Self, Bool) -> Unit
+pub fn WebGLRenderer::set_auto_clear_color(Self, Bool) -> Unit
+pub fn WebGLRenderer::set_auto_clear_depth(Self, Bool) -> Unit
+pub fn WebGLRenderer::set_auto_clear_stencil(Self, Bool) -> Unit
+pub fn WebGLRenderer::set_check_shader_errors(Self, Bool) -> Unit
+pub fn WebGLRenderer::set_clear_alpha(Self, Double) -> Unit
 pub fn WebGLRenderer::set_clear_color(Self, Color, Double) -> Unit
 pub fn WebGLRenderer::set_clipping_planes(Self, FixedArray[Plane]) -> Unit
 pub fn WebGLRenderer::set_cube_render_target(Self, WebGLCubeRenderTarget, Int32, Int32) -> Unit
+pub fn WebGLRenderer::set_drawing_buffer_size(Self, Int32, Int32, Double) -> Unit
 pub fn WebGLRenderer::set_local_clipping_enabled(Self, Bool) -> Unit
+pub fn WebGLRenderer::set_opaque_sort(Self, (RenderItem, RenderItem) -> Double) -> Unit
 pub fn WebGLRenderer::set_output_color_space(Self, OutputColorSpace) -> Unit
 pub fn WebGLRenderer::set_pixel_ratio(Self, Double) -> Unit
 pub fn WebGLRenderer::set_render_target(Self, WebGLRenderTarget?) -> Unit
 pub fn WebGLRenderer::set_scissor(Self, Int32, Int32, Int32, Int32) -> Unit
 pub fn WebGLRenderer::set_scissor_test(Self, Bool) -> Unit
+pub fn WebGLRenderer::set_shadow_map_auto_update(Self, Bool) -> Unit
 pub fn WebGLRenderer::set_shadow_map_type(Self, ShadowMapType) -> Unit
 pub fn WebGLRenderer::set_shadows_enabled(Self, Bool) -> Unit
 pub fn WebGLRenderer::set_size(Self, Int32, Int32, update_style? : Bool) -> Unit
+pub fn WebGLRenderer::set_sort_objects(Self, Bool) -> Unit
 pub fn WebGLRenderer::set_tone_mapping(Self, ToneMapping) -> Unit
 pub fn WebGLRenderer::set_tone_mapping_exposure(Self, Double) -> Unit
+pub fn WebGLRenderer::set_transmission_resolution_scale(Self, Double) -> Unit
+pub fn WebGLRenderer::set_transparent_sort(Self, (RenderItem, RenderItem) -> Double) -> Unit
 pub fn WebGLRenderer::set_viewport(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn WebGLRenderer::shadow_map_auto_update(Self) -> Bool
+pub fn WebGLRenderer::shadow_map_type(Self) -> ShadowMapType
+pub fn WebGLRenderer::shadows_enabled(Self) -> Bool
+pub fn WebGLRenderer::sort_objects(Self) -> Bool
 pub fn WebGLRenderer::stop_animation_loop(Self) -> Unit
 pub fn WebGLRenderer::tone_mapping(Self) -> ToneMapping
 pub fn WebGLRenderer::tone_mapping_exposure(Self) -> Double
+pub fn WebGLRenderer::transmission_resolution_scale(Self) -> Double
 pub fn WebGLRenderer::with_canvas(Canvas, antialias? : Bool, alpha? : Bool) -> Self
 
 #external
@@ -8548,6 +9001,7 @@ pub fn WireframeGeometry::get_attribute(Self, String) -> BufferAttribute?
 pub fn WireframeGeometry::get_index(Self) -> BufferAttribute?
 pub fn WireframeGeometry::has_attribute(Self, String) -> Bool
 pub fn WireframeGeometry::id(Self) -> Int32
+pub fn WireframeGeometry::kind(Self) -> String
 pub fn WireframeGeometry::name(Self) -> String
 pub fn WireframeGeometry::rotate_x(Self, Double) -> BufferGeometry
 pub fn WireframeGeometry::rotate_y(Self, Double) -> BufferGeometry

@@ -48,3 +48,15 @@ pub fn FogExp2::to_json_string(
     Err(message) => raise SerializationError(message)
   }
 }
+
+///|
+pub extern "js" fn FogExp2::name(self : FogExp2) -> String =
+  #| (self) => self.name
+
+///|
+pub extern "js" fn FogExp2::set_name(self : FogExp2, value : String) -> Unit =
+  #| (self, value) => { self.name = value; }
+
+///|
+pub extern "js" fn FogExp2::clone(self : FogExp2) -> FogExp2 =
+  #| (self) => self.clone()

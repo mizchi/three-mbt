@@ -1,3 +1,4 @@
+import { coreGaps, extendCoreGaps } from './core_gaps.mjs';
 import { modelingIO, extendModelingIO } from './modeling_io.mjs';
 import { materialEdit, extendMaterialEdit } from './material_edit.mjs';
 import { assetFormats } from './asset_formats.mjs';
@@ -251,6 +252,8 @@ extendGLTFPlugins(bindings);
 bindings.push(...parametric);
 bindings.push(...topology);
 bindings.push(...csg);
+bindings.push(...coreGaps);
+extendCoreGaps(bindings);
 
 extendDSL(bindings);
 extendErgonomics(bindings);

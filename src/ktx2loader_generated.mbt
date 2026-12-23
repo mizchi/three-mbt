@@ -49,3 +49,14 @@ pub extern "js" fn KTX2Loader::dispose(self : KTX2Loader) -> Unit =
 
 ///|
 pub fn KTX2Loader::as_loader(self : KTX2Loader) -> Loader = "%identity"
+
+///|
+pub extern "js" fn KTX2Loader::transcoder_path(self : KTX2Loader) -> String =
+  #| (self) => self.transcoderPath
+
+///|
+pub extern "js" fn KTX2Loader::set_worker_limit(
+  self : KTX2Loader,
+  limit : Int32,
+) -> KTX2Loader =
+  #| (self, limit) => self.setWorkerLimit(limit)

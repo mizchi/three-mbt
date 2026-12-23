@@ -181,3 +181,7 @@ pub extern "js" fn LineGeometry::center(self : LineGeometry) -> BufferGeometry =
 ///|
 pub extern "js" fn LineGeometry::dispose(self : LineGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn LineGeometry::kind(self : LineGeometry) -> String =
+  #| (self) => self.type

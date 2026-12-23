@@ -27,6 +27,17 @@ pub extern "js" fn LineSegments::geometry(
   #| (self) => self.geometry
 
 ///|
+pub extern "js" fn LineSegments::material(self : LineSegments) -> Material =
+  #| (self) => self.material
+
+///|
+pub extern "js" fn LineSegments::set_material(
+  self : LineSegments,
+  value : Material,
+) -> Unit =
+  #| (self, value) => { self.material = value; }
+
+///|
 pub extern "js" fn LineSegments::cast_shadow(self : LineSegments) -> Bool =
   #| (self) => self.castShadow
 

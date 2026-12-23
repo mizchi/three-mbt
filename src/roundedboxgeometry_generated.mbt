@@ -190,3 +190,9 @@ pub extern "js" fn RoundedBoxGeometry::dispose(
   self : RoundedBoxGeometry,
 ) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn RoundedBoxGeometry::kind(
+  self : RoundedBoxGeometry,
+) -> String =
+  #| (self) => self.type

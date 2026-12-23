@@ -148,3 +148,7 @@ pub extern "js" fn LineCurve3::compute_frenet_frames(
   closed : Bool,
 ) -> FrenetFrames =
   #| (self, segments, closed) => self.computeFrenetFrames(segments, closed)
+
+///|
+pub extern "js" fn LineCurve3::kind(self : LineCurve3) -> String =
+  #| (self) => self.type

@@ -210,3 +210,7 @@ pub extern "js" fn CurvePath2::get_length(self : CurvePath2) -> Double =
 ///|
 pub extern "js" fn CurvePath2::update_arc_lengths(self : CurvePath2) -> Unit =
   #| (self) => self.updateArcLengths()
+
+///|
+pub extern "js" fn CurvePath2::kind(self : CurvePath2) -> String =
+  #| (self) => self.type

@@ -202,3 +202,7 @@ pub extern "js" fn CircleGeometry::center(
 ///|
 pub extern "js" fn CircleGeometry::dispose(self : CircleGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn CircleGeometry::kind(self : CircleGeometry) -> String =
+  #| (self) => self.type

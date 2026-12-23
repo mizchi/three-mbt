@@ -35,3 +35,12 @@ pub extern "js" fn Timer::dispose(self : Timer) -> Unit =
 ///|
 pub extern "js" fn Timer::get_timescale(self : Timer) -> Double =
   #| (self) => self.getTimescale()
+
+///|
+/// Uses the Page Visibility API to avoid large deltas after the page was hidden. Requires a browser document.
+pub extern "js" fn Timer::connect(self : Timer) -> Unit =
+  #| (self) => self.connect(document)
+
+///|
+pub extern "js" fn Timer::disconnect(self : Timer) -> Unit =
+  #| (self) => self.disconnect()

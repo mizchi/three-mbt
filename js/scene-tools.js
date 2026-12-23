@@ -50,4 +50,8 @@ export const sceneUtils=()=>({
  createMultiMaterialObject:SceneUtils.createMultiMaterialObject,
  sortInstancedMesh:SceneUtils.sortInstancedMesh,
  uvDebug:UVsDebug,
+ reduceVertices:SceneUtils.reduceVertices,
+ listObjects:object=>Array.from(SceneUtils.traverseGenerator(object)),
+ listVisibleObjects:object=>Array.from(SceneUtils.traverseVisibleGenerator(object)),
+ listAncestors:object=>Array.from(SceneUtils.traverseAncestorsGenerator(object)),
 });

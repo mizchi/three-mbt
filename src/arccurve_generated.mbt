@@ -114,3 +114,7 @@ pub extern "js" fn ArcCurve::get_length(self : ArcCurve) -> Double =
 ///|
 pub extern "js" fn ArcCurve::update_arc_lengths(self : ArcCurve) -> Unit =
   #| (self) => self.updateArcLengths()
+
+///|
+pub extern "js" fn ArcCurve::kind(self : ArcCurve) -> String =
+  #| (self) => self.type

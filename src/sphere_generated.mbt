@@ -158,3 +158,39 @@ pub fn Sphere::to_json_string(self : Sphere) -> String raise SerializationError 
     Err(message) => raise SerializationError(message)
   }
 }
+
+///|
+extern "js" fn Sphere::ffi_from_json(
+  self : Sphere,
+  json : String,
+) -> JsResult[Sphere] =
+  #| (self, json) => { try { return { ok: true, value: (() => self.fromJSON(JSON.parse(json)))() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+pub fn Sphere::from_json(
+  self : Sphere,
+  json : Json,
+) -> Sphere raise SerializationError {
+  match self.ffi_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+extern "js" fn Sphere::ffi_from_json_string(
+  self : Sphere,
+  text : String,
+) -> JsResult[Sphere] =
+  #| (self, text) => { try { return { ok: true, value: (() => self.fromJSON(JSON.parse(text)))() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+pub fn Sphere::from_json_string(
+  self : Sphere,
+  text : String,
+) -> Sphere raise SerializationError {
+  match self.ffi_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}

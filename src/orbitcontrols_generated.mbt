@@ -430,3 +430,15 @@ pub extern "js" fn OrbitControls::rotate_up(
   angle : Double,
 ) -> Unit =
   #| (self, angle) => self.rotateUp(angle)
+
+///|
+pub extern "js" fn OrbitControls::target0(self : OrbitControls) -> Vector3 =
+  #| (self) => self.target0
+
+///|
+pub extern "js" fn OrbitControls::position0(self : OrbitControls) -> Vector3 =
+  #| (self) => self.position0
+
+///|
+pub extern "js" fn OrbitControls::zoom0(self : OrbitControls) -> Double =
+  #| (self) => self.zoom0
