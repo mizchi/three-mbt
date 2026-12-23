@@ -1,12 +1,12 @@
 ///|
 /// A mounted Luna tree. The scene, renderer, camera and animation loop belong to the host.
-pub struct Root {
-  priv container : @three.Object3D
-  priv mut children : Array[Mounted]
-  priv mut active : Bool
-  priv mut updating : Int32
-  priv on_change : () -> Unit
-  priv claims : Map[Int32, Bool]
+struct Root {
+  container : @three.Object3D
+  mut children : Array[Mounted]
+  mut active : Bool
+  mut updating : Int32
+  on_change : () -> Unit
+  claims : Map[Int32, Bool]
 }
 
 ///|

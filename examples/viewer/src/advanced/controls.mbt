@@ -12,6 +12,7 @@ let control_session : Ref[
 let control_changes : Ref[Int32] = Ref(0)
 
 ///|
+#export_name("setup_controls")
 pub fn setup_controls() -> Unit {
   let canvas = @three.Canvas()
   canvas.append_to_body()
@@ -34,6 +35,7 @@ pub fn setup_controls() -> Unit {
 }
 
 ///|
+#export_name("controls_state")
 pub fn controls_state() -> FixedArray[Double] {
   let (orbit, transform, pointer, _) = control_session.val.unwrap()
   [
@@ -53,6 +55,7 @@ pub fn controls_state() -> FixedArray[Double] {
 }
 
 ///|
+#export_name("lock_pointer")
 pub fn lock_pointer() -> Unit {
   let (orbit, _, pointer, _) = control_session.val.unwrap()
   orbit.set_enabled(false)
@@ -60,12 +63,14 @@ pub fn lock_pointer() -> Unit {
 }
 
 ///|
+#export_name("unlock_pointer")
 pub fn unlock_pointer() -> Unit {
   let (_, _, pointer, _) = control_session.val.unwrap()
   pointer.unlock()
 }
 
 ///|
+#export_name("dispose_controls")
 pub fn dispose_controls() -> Unit {
   let (orbit, transform, pointer, subscription) = control_session.val.unwrap()
   subscription.unsubscribe()

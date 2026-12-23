@@ -1,4 +1,5 @@
 ///|
+#export_name("render_stencil")
 pub fn render_stencil() -> FixedArray[Int32] {
   let renderer = @three.WebGLRenderer(antialias=false)
   defer {

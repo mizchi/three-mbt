@@ -59,7 +59,7 @@ package:
     node scripts/package.mjs
 
 example:
-    moon run examples/viewer/src/scene_graph --target js
+    moon run examples/viewer/src/scene_graph/run --target js
 
 # Vite watches MoonBit through vite-plugin-moonbit and reloads the viewer.
 mouse port="4173": build

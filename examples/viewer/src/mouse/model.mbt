@@ -181,6 +181,7 @@ fn make_mouse() -> @three.Object3D raise {
 }
 
 ///|
+#export_name("create_mouse")
 pub fn create_mouse() -> @js_async.Promise[@three.Object3D] {
   @js_async.Promise::from_async(() => make_mouse())
 }

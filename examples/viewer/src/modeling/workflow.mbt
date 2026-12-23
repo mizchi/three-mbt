@@ -1,4 +1,5 @@
 ///|
+#export_name("bake_comparison")
 pub fn bake_comparison(instanced : Bool) -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(() => {
     let geometry = @three.BoxGeometry::segmented(1.2, 0.2, 0.2, 12, 1, 1).as_buffer_geometry()
@@ -67,6 +68,7 @@ pub fn bake_comparison(instanced : Bool) -> @js_async.Promise[Bytes] {
 }
 
 ///|
+#export_name("orbit_editing_demo")
 pub fn orbit_editing_demo() -> @three.OrbitControls {
   let canvas = @three.Canvas()
   canvas.append_to_body()
@@ -82,6 +84,7 @@ pub fn orbit_editing_demo() -> @three.OrbitControls {
 }
 
 ///|
+#export_name("orbit_editing_target")
 pub fn orbit_editing_target(
   controls : @three.OrbitControls,
 ) -> FixedArray[Double] {
@@ -90,6 +93,7 @@ pub fn orbit_editing_target(
 }
 
 ///|
+#export_name("stop_editing_keys")
 pub fn stop_editing_keys(controls : @three.OrbitControls) -> Unit {
   controls.stop_listen_to_key_events()
 }

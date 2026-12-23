@@ -1,0 +1,7 @@
+import {
+  "mizchi/three-viewer/scene_graph",
+}
+
+supported_targets = "js"
+
+pkgtype(kind: "executable")

@@ -1,4 +1,5 @@
 ///|
+#export_name("svg_profile")
 pub fn svg_profile(text : String) -> @js_async.Promise[FixedArray[Double]] {
   @js_async.Promise::from_async(() => {
     let loader = @three.SVGLoader()
@@ -36,6 +37,7 @@ pub fn svg_profile(text : String) -> @js_async.Promise[FixedArray[Double]] {
 }
 
 ///|
+#export_name("render_flow")
 pub fn render_flow() -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(() => {
     let geometry = @three.BoxGeometry(0.4, 0.4, 0.4).as_buffer_geometry()
@@ -77,6 +79,7 @@ pub fn render_flow() -> @js_async.Promise[Bytes] {
 }
 
 ///|
+#export_name("selection_demo")
 pub fn selection_demo() -> @three.SelectionHelper {
   let renderer = @three.WebGLRenderer(antialias=false)
   renderer.set_size(200, 200)
@@ -91,6 +94,7 @@ pub fn selection_demo() -> @three.SelectionHelper {
 }
 
 ///|
+#export_name("close_selection")
 pub fn close_selection(helper : @three.SelectionHelper) -> Unit {
   helper.dispose()
   let renderer = helper.renderer()
@@ -100,6 +104,7 @@ pub fn close_selection(helper : @three.SelectionHelper) -> Unit {
 }
 
 ///|
+#export_name("load_modeling_asset")
 pub fn load_modeling_asset(
   kind : Int32,
   url : String,

@@ -1,4 +1,5 @@
 ///|
+#export_name("load_compressed")
 pub fn load_compressed(
   url : String,
   decoder_base : String,
@@ -61,6 +62,7 @@ pub fn load_compressed(
 }
 
 ///|
+#export_name("reject_invalid_assets")
 pub fn reject_invalid_assets(
   base : String,
 ) -> @js_async.Promise[FixedArray[Int32]] {

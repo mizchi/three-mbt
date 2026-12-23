@@ -14,6 +14,7 @@ fn sample_scene(
 }
 
 ///|
+#export_name("sample_textures")
 pub fn sample_textures(base : String) -> @js_async.Promise[FixedArray[Int32]] {
   @js_async.Promise::from_async(async fn() {
     let renderer = @three.WebGLRenderer(antialias=false)

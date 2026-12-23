@@ -4,8 +4,8 @@ import {
 
 supported_targets = "js"
 
-pkgtype(kind: "executable")
+pkgtype(kind: "foreign_library")
 
 options(
-  link: { "js": { "exports": [ "world_position" ], "format": "esm" } },
+  link: { "js": { "format": "esm" } },
 )

@@ -1,4 +1,5 @@
 ///|
+#export_name("render_effects")
 pub fn render_effects() -> FixedArray[Int32] {
   let renderer = @three.WebGLRenderer(antialias=false)
   defer {

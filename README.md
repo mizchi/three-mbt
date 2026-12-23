@@ -67,8 +67,25 @@ export default defineConfig({
 });
 ```
 
-Configure your executable MoonBit package to emit ESM and export the functions
-used by the browser. Import it as `mbt:your/module/package` from JavaScript.
+Declare the browser entry package as a foreign library that emits ESM, and mark
+the functions used by the browser with `#export_name`:
+
+```moonbit
+// moon.pkg
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+```
+
+```moonbit
+#export_name("render")
+pub fn render(canvas : @three.Canvas) -> Unit { ... }
+```
+
+A foreign library has no `main`; `link.js.exports` is deprecated. Import the
+package as `mbt:your/module/package` from JavaScript.
 Run `moon build --target js --release` before starting `pnpm exec vite` or
 `pnpm exec vite build`, so the plugin can resolve the initial build output.
 No Vite alias for `@mizchi/three-mbt` is needed: its local package link resolves
@@ -132,7 +149,7 @@ getters copy array containers; elements such as vectors remain live three.js ref
 
 ## Getting started
 
-Requires MoonBit (tested with `moonc v0.10.21` / `moon 0.1.20261117`), Node.js 24 or later, pnpm, and just.
+Requires MoonBit (tested with `moonc v1.0.0-rc3` / `moon 0.1.20261218`), Node.js 24 or later, pnpm, and just.
 Uses three.js `0.185.1`; the API audit is pinned to `@types/three` `0.185.4`.
 
 The repository is a MoonBit workspace defined by [`moon.work`](moon.work).
@@ -227,7 +244,7 @@ or DOM. The example's [`parts`](examples/viewer/src/parts) package supplies shar
 mesh helpers and resource disposal.
 
 The dev server uses [`vite-plugin-moonbit`](https://github.com/mizchi/vite-plugin-moonbit).
-[`web/models.js`](examples/viewer/web/models.js) imports the executable package as
+[`web/models.js`](examples/viewer/web/models.js) imports the browser entry package as
 `mbt:mizchi/three-viewer/mouse`. The plugin watches the workspace and reloads the
 page when MoonBit output changes; HTML, CSS, and JavaScript use Vite's normal
 development workflow. `just build-mouse` produces a

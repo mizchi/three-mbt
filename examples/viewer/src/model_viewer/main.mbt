@@ -1,6 +1,7 @@
 ///|
 /// Load a model and report scene/animation/camera counts, vertex count, and the
 /// first mesh's world X position after half a second of animation.
+#export_name("load_model")
 pub fn load_model(url : String) -> @js_async.Promise[FixedArray[Double]] {
   @js_async.Promise::from_async(async fn() {
     let gltf = @three.GLTFLoader().load(url)
@@ -44,6 +45,7 @@ pub fn load_model(url : String) -> @js_async.Promise[FixedArray[Double]] {
 
 ///|
 /// Render into a target and return its center pixel. No application globals.
+#export_name("render_triangle")
 pub fn render_triangle() -> Bytes {
   let renderer = @three.WebGLRenderer(antialias=false)
   defer {
@@ -82,6 +84,7 @@ pub fn render_triangle() -> Bytes {
 }
 
 ///|
+#export_name("load_texture")
 pub fn load_texture(url : String) -> @js_async.Promise[Bool] {
   @js_async.Promise::from_async(async fn() {
     let texture = @three.TextureLoader().load(url)
@@ -93,13 +96,9 @@ pub fn load_texture(url : String) -> @js_async.Promise[Bool] {
 }
 
 ///|
-fn main {
-
-}
-
-///|
 /// End-to-end model loading and rendering. A real app retains these resources
 /// for subsequent frames and disposes them when the model is removed.
+#export_name("render_model")
 pub fn render_model(url : String) -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(async fn() {
     let gltf = @three.GLTFLoader().load(url)
