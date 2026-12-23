@@ -31,6 +31,7 @@ fn make_part() -> @three.Mesh {
 }
 
 ///|
+#export_name("render_part")
 pub fn render_part() -> Bytes {
   let mesh = make_part()
   defer mesh.geometry().dispose()
@@ -57,6 +58,7 @@ pub fn render_part() -> Bytes {
 }
 
 ///|
+#export_name("export_part")
 pub fn export_part() -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(() => {
     let mesh = make_part()
@@ -64,9 +66,4 @@ pub fn export_part() -> @js_async.Promise[Bytes] {
     defer mesh.materials()[0].dispose()
     @three.STLExporter().export_binary(mesh.as_object3d())
   })
-}
-
-///|
-fn main {
-
 }

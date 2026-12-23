@@ -1,4 +1,5 @@
 ///|
+#export_name("create_file_loader")
 pub fn create_file_loader() -> @three.FileLoader {
   let loader = @three.FileLoader()
   let headers = @three.RequestHeaders()
@@ -8,6 +9,7 @@ pub fn create_file_loader() -> @three.FileLoader {
 }
 
 ///|
+#export_name("load_file_text")
 pub fn load_file_text(
   loader : @three.FileLoader,
   url : String,
@@ -16,6 +18,7 @@ pub fn load_file_text(
 }
 
 ///|
+#export_name("load_file_bytes")
 pub fn load_file_bytes(
   loader : @three.FileLoader,
   url : String,
@@ -24,6 +27,7 @@ pub fn load_file_bytes(
 }
 
 ///|
+#export_name("load_file_json")
 pub fn load_file_json(
   loader : @three.FileLoader,
   url : String,
@@ -32,11 +36,13 @@ pub fn load_file_json(
 }
 
 ///|
+#export_name("abort_file")
 pub fn abort_file(loader : @three.FileLoader) -> Unit {
   loader.abort() |> ignore
 }
 
 ///|
+#export_name("load_geometry")
 pub fn load_geometry(url : String) -> @js_async.Promise[Int32] {
   @js_async.Promise::from_async(async fn() {
     let geometry = @three.BufferGeometryLoader().load(url)
@@ -46,6 +52,7 @@ pub fn load_geometry(url : String) -> @js_async.Promise[Int32] {
 }
 
 ///|
+#export_name("load_material")
 pub fn load_material(url : String) -> @js_async.Promise[Int32] {
   @js_async.Promise::from_async(async fn() {
     let material = @three.MaterialLoader().load(url)
@@ -55,6 +62,7 @@ pub fn load_material(url : String) -> @js_async.Promise[Int32] {
 }
 
 ///|
+#export_name("load_animation")
 pub fn load_animation(url : String) -> @js_async.Promise[String] {
   @js_async.Promise::from_async(async fn() {
     @three.AnimationLoader().load(url)[0].name()
@@ -62,6 +70,7 @@ pub fn load_animation(url : String) -> @js_async.Promise[String] {
 }
 
 ///|
+#export_name("parse_object")
 pub fn parse_object(text : String) -> @js_async.Promise[String] {
   @js_async.Promise::from_async(async fn() {
     @three.ObjectLoader().parse_json_string(text).name()
@@ -69,6 +78,7 @@ pub fn parse_object(text : String) -> @js_async.Promise[String] {
 }
 
 ///|
+#export_name("render_object")
 pub fn render_object(url : String) -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(async fn() {
     let root = @three.ObjectLoader().load(url)
@@ -101,9 +111,4 @@ pub fn render_object(url : String) -> @js_async.Promise[Bytes] {
     renderer.read_render_target_pixels(target, 16, 16, 1, 1, pixels)
     pixels
   })
-}
-
-///|
-fn main {
-
 }

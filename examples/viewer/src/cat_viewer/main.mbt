@@ -20,6 +20,7 @@ let motion : Ref[Bool] = Ref(true)
 let mounted : Ref[@lt.Root?] = Ref(None)
 
 ///|
+#export_name("mount")
 pub fn mount(scene : @three.Scene) -> Unit {
   unmount()
   head_tilt.set(-5 * @math.PI / 180)
@@ -69,22 +70,26 @@ pub fn mount(scene : @three.Scene) -> Unit {
 }
 
 ///|
+#export_name("set_palette")
 pub fn set_palette(value : Int32) -> Unit {
   palette.set(value.clamp(min=0, max=2))
 }
 
 ///|
+#export_name("set_head_tilt")
 pub fn set_head_tilt(degrees : Double) -> Unit {
   head_tilt.set(degrees.clamp(min=-18, max=18) * @math.PI / 180)
 }
 
 ///|
+#export_name("set_tail_angle")
 pub fn set_tail_angle(degrees : Double) -> Unit {
   base_tail.val = degrees.clamp(min=-35, max=35) * @math.PI / 180
   tail_angle.set(base_tail.val)
 }
 
 ///|
+#export_name("set_motion")
 pub fn set_motion(enabled : Bool) -> Unit {
   motion.val = enabled
   if !enabled {
@@ -93,6 +98,7 @@ pub fn set_motion(enabled : Bool) -> Unit {
 }
 
 ///|
+#export_name("tick")
 pub fn tick(seconds : Double) -> Unit {
   if !motion.val {
     return
@@ -103,6 +109,7 @@ pub fn tick(seconds : Double) -> Unit {
 }
 
 ///|
+#export_name("error")
 pub fn error() -> String {
   match mounted.val {
     Some(root) => root.error().unwrap_or("")
@@ -111,14 +118,10 @@ pub fn error() -> String {
 }
 
 ///|
+#export_name("unmount")
 pub fn unmount() -> Unit {
   if mounted.val is Some(root) {
     root.unmount()
   }
   mounted.val = None
-}
-
-///|
-fn main {
-
 }

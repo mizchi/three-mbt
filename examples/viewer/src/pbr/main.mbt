@@ -1,4 +1,5 @@
 ///|
+#export_name("render_environment")
 pub fn render_environment(url : String) -> @js_async.Promise[FixedArray[Int32]] {
   @js_async.Promise::from_async(async fn() {
     let hdr = @three.HDRLoader().load(url)
@@ -60,11 +61,7 @@ pub fn render_environment(url : String) -> @js_async.Promise[FixedArray[Int32]] 
 }
 
 ///|
-fn main {
-
-}
-
-///|
+#export_name("render_transmission")
 pub fn render_transmission(
   url : String,
 ) -> @js_async.Promise[FixedArray[Int32]] {

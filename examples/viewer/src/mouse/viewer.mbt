@@ -25,6 +25,7 @@ pub struct Viewer {
 }
 
 ///|
+#export_name("create_viewer")
 pub fn create_viewer(canvas : @three.Canvas) -> @js_async.Promise[Viewer] {
   @js_async.Promise::from_async(() => {
     let model = @rabbit.create()
@@ -123,6 +124,7 @@ fn build_character(character : Character) -> @three.Object3D raise {
 }
 
 ///|
+#export_name("select_model")
 pub fn select_model(viewer : Viewer, name : String) -> @js_async.Promise[Unit] {
   @js_async.Promise::from_async(() => {
     if viewer.disposed {
@@ -147,6 +149,7 @@ pub fn select_model(viewer : Viewer, name : String) -> @js_async.Promise[Unit] {
 }
 
 ///|
+#export_name("resize")
 pub fn resize(
   viewer : Viewer,
   width : Int32,
@@ -163,6 +166,7 @@ pub fn resize(
 }
 
 ///|
+#export_name("render")
 pub fn render(viewer : Viewer) -> Unit {
   if viewer.disposed {
     return
@@ -172,6 +176,7 @@ pub fn render(viewer : Viewer) -> Unit {
 }
 
 ///|
+#export_name("reset_view")
 pub fn reset_view(viewer : Viewer) -> Unit {
   if !viewer.disposed {
     viewer.controls.reset()
@@ -180,6 +185,7 @@ pub fn reset_view(viewer : Viewer) -> Unit {
 
 ///|
 /// Keyboard navigation shares the orbit target and distance limits with the mouse.
+#export_name("navigate")
 pub fn navigate(viewer : Viewer, key : String) -> Bool {
   if viewer.disposed {
     return false
@@ -221,6 +227,7 @@ pub fn navigate(viewer : Viewer, key : String) -> Bool {
 }
 
 ///|
+#export_name("set_wireframe")
 pub fn set_wireframe(viewer : Viewer, enabled : Bool) -> Unit {
   if viewer.disposed {
     return
@@ -238,6 +245,7 @@ pub fn set_wireframe(viewer : Viewer, enabled : Bool) -> Unit {
 }
 
 ///|
+#export_name("triangle_count")
 pub fn triangle_count(viewer : Viewer) -> Int32 {
   let mut count = 0
   viewer.model.traverse(fn(object) {
@@ -254,6 +262,7 @@ pub fn triangle_count(viewer : Viewer) -> Int32 {
 }
 
 ///|
+#export_name("export_mouse")
 pub fn export_mouse() -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(async fn() {
     // A fresh model keeps export independent of wireframe and viewer disposal.
@@ -264,6 +273,7 @@ pub fn export_mouse() -> @js_async.Promise[Bytes] {
 }
 
 ///|
+#export_name("export_model")
 pub fn export_model(viewer : Viewer) -> @js_async.Promise[Bytes] {
   let character = viewer.character
   @js_async.Promise::from_async(async fn() {
@@ -274,6 +284,7 @@ pub fn export_model(viewer : Viewer) -> @js_async.Promise[Bytes] {
 }
 
 ///|
+#export_name("dispose")
 pub fn dispose(viewer : Viewer) -> Unit {
   if viewer.disposed {
     return
@@ -284,9 +295,4 @@ pub fn dispose(viewer : Viewer) -> Unit {
   viewer.shadow.dispose()
   viewer.renderer.dispose()
   viewer.renderer.force_context_loss()
-}
-
-///|
-fn main {
-
 }

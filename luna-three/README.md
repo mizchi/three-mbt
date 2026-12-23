@@ -13,7 +13,7 @@ The existing `@mizchi/three-mbt` companion and `three` are required.
 
 ## Installation
 
-Requires MoonBit with the JavaScript target. Tested with `moonc v0.10.21`. In a consuming
+Requires MoonBit with the JavaScript target. Tested with `moonc v1.0.0-rc3`. In a consuming
 MoonBit module, install the packages and register the bundled JS companion:
 
 ```sh

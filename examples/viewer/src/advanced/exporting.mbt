@@ -1,4 +1,5 @@
 ///|
+#export_name("export_roundtrip")
 pub fn export_roundtrip() -> @js_async.Promise[FixedArray[Int32]] {
   @js_async.Promise::from_async(async fn() {
     let scene = @three.Scene()

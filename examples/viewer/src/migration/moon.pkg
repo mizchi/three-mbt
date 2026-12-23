@@ -5,23 +5,8 @@ import {
 
 supported_targets = "js"
 
-pkgtype(kind: "executable")
+pkgtype(kind: "foreign_library")
 
 options(
-  link: {
-    "js": {
-      "exports": [
-        "render_ubo",
-        "render_copies",
-        "render_effect",
-        "plugin_roundtrip",
-        "render_helpers",
-        "load_formats",
-        "texture_exports",
-        "rig_clip",
-        "decompress_texture",
-      ],
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )

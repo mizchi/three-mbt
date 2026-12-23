@@ -2,7 +2,7 @@
 
 [Live demo on GitHub Pages](https://mizchi.github.io/three-mbt/).
 
-This workspace member contains the browser demo and executable integration
+This workspace member contains the browser demo and integration
 examples for `mizchi/three`. Its MoonBit module is `mizchi/three-viewer`;
 [`../../moon.work`](../../moon.work) resolves the library dependency locally.
 
@@ -72,7 +72,7 @@ two successive dependency edits in an isolated MoonBit workspace.
 - [`src/mouse/viewer.mbt`](src/mouse/viewer.mbt): rendering, controls, and export.
 - [`web/`](web): HTML, CSS, and browser lifecycle glue.
 - [`vite.config.mjs`](vite.config.mjs): development and static build configuration.
-- [`src/`](src): other executable examples used by the browser tests.
+- [`src/`](src): other browser entry packages used by the browser tests.
 - [`tests/browser/`](tests/browser): Playwright tests; shared test assets remain
   in the repository's [`tests/fixtures/`](../../tests/fixtures).
 
@@ -113,7 +113,7 @@ owned geometry or material instead of combining it with `parts.dispose`.
 The interactive viewer returns from its creation function before rendering ends,
 so its resources are released by `dispose(viewer)` during browser teardown.
 
-The [`src/react_three_fiber`](src/react_three_fiber) executable exports a native
+The [`src/react_three_fiber`](src/react_three_fiber) package exports a native
 React `app(asset_url)` element: a rotating, clickable box and a Suspense-loaded
 GLB. Mount it using React DOM `createRoot(container).render(app(url))` in a
 container with an explicit height. The browser test builds and mounts this

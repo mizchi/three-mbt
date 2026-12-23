@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/luna_three"
 
 import {
@@ -61,9 +61,7 @@ pub(all) enum Property {
   Object(@three.Object3D)
 }
 
-pub struct Root {
-  // private fields
-}
+type Root
 pub fn Root::error(Self) -> String?
 pub fn Root::unmount(Self) -> Unit
 

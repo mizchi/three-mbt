@@ -62,6 +62,7 @@ fn sculpture() -> @lt.Node {
 }
 
 ///|
+#export_name("mount")
 pub fn mount(scene : @three.Scene) -> Unit {
   unmount()
   rings.set(5)
@@ -84,26 +85,31 @@ pub fn mount(scene : @three.Scene) -> Unit {
 }
 
 ///|
+#export_name("set_ring_count")
 pub fn set_ring_count(count : Int32) -> Unit {
   rings.set(count.clamp(min=2, max=9))
 }
 
 ///|
+#export_name("set_radius")
 pub fn set_radius(value : Double) -> Unit {
   radius.set(value.clamp(min=0.7, max=1.6))
 }
 
 ///|
+#export_name("toggle_palette")
 pub fn toggle_palette() -> Unit {
   warm.set(!warm.get())
 }
 
 ///|
+#export_name("toggle_visible")
 pub fn toggle_visible() -> Unit {
   visible.set(!visible.get())
 }
 
 ///|
+#export_name("error")
 pub fn error() -> String {
   match mounted.val {
     Some(root) => root.error().unwrap_or("")
@@ -112,14 +118,10 @@ pub fn error() -> String {
 }
 
 ///|
+#export_name("unmount")
 pub fn unmount() -> Unit {
   if mounted.val is Some(root) {
     root.unmount()
   }
   mounted.val = None
-}
-
-///|
-fn main {
-
 }

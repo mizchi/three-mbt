@@ -61,6 +61,7 @@ fn loaded_asset(url : String) -> @r3f.Node {
 
 ///|
 /// Called once by the JS host. Component types stay stable across React renders.
+#export_name("app")
 pub fn app(asset_url : String) -> @r3f.Node {
   let box = @r3f.component(spinning_box)
   let asset = @r3f.component(fn() { loaded_asset(asset_url) })
@@ -78,28 +79,27 @@ pub fn app(asset_url : String) -> @r3f.Node {
 }
 
 ///|
+#export_name("state")
 pub fn state() -> @r3f.RootState {
   current_state.val.unwrap()
 }
 
 ///|
+#export_name("frame_count")
 pub fn frame_count() -> Int32 {
   frames.val
 }
 
 ///|
+#export_name("cleanup_count")
 pub fn cleanup_count() -> Int32 {
   cleanups.val
 }
 
 ///|
+#export_name("clear_asset_cache")
 pub fn clear_asset_cache(url : String) -> Unit {
   @r3f.Loader::gltf().clear(url)
-}
-
-///|
-fn main {
-
 }
 
 ///|
@@ -133,6 +133,7 @@ fn manual_box() -> @r3f.Node {
 }
 
 ///|
+#export_name("mount_manual")
 pub fn mount_manual(
   canvas : @three.Canvas,
 ) -> @js_async.Promise[@r3f.FiberRoot] {

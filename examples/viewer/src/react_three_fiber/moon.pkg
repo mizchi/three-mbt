@@ -6,20 +6,8 @@ import {
 
 supported_targets = "js"
 
-pkgtype(kind: "executable")
+pkgtype(kind: "foreign_library")
 
 options(
-  link: {
-    "js": {
-      "exports": [
-        "app",
-        "state",
-        "frame_count",
-        "cleanup_count",
-        "clear_asset_cache",
-        "mount_manual",
-      ],
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )

@@ -11,6 +11,7 @@ fn read_pixel(
 }
 
 ///|
+#export_name("render_ubo")
 pub fn render_ubo() -> Bytes {
   let renderer = @three.WebGLRenderer(antialias=false)
   defer {
@@ -48,6 +49,7 @@ pub fn render_ubo() -> Bytes {
 }
 
 ///|
+#export_name("render_copies")
 pub fn render_copies() -> Bytes {
   let renderer = @three.WebGLRenderer(antialias=false)
   defer {
@@ -106,6 +108,7 @@ extern "js" fn wait_images(pass : @three.SMAAPass) -> @js_async.Promise[Unit] =
   #| pass => Promise.all([pass._areaTexture.image.decode(), pass._searchTexture.image.decode()]).then(() => {})
 
 ///|
+#export_name("render_effect")
 pub fn render_effect(kind : Int32) -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(async fn() {
     let renderer = @three.WebGLRenderer(antialias=false)
@@ -175,6 +178,7 @@ pub fn render_effect(kind : Int32) -> @js_async.Promise[Bytes] {
 }
 
 ///|
+#export_name("plugin_roundtrip")
 pub fn plugin_roundtrip() -> @js_async.Promise[FixedArray[Int32]] {
   @js_async.Promise::from_async(async fn() {
     let root = @three.Object3D()
@@ -253,6 +257,7 @@ pub fn plugin_roundtrip() -> @js_async.Promise[FixedArray[Int32]] {
 }
 
 ///|
+#export_name("render_helpers")
 pub fn render_helpers() -> FixedArray[Int32] {
   let renderer = @three.WebGLRenderer(antialias=false)
   defer {
@@ -286,6 +291,7 @@ pub fn render_helpers() -> FixedArray[Int32] {
 }
 
 ///|
+#export_name("load_formats")
 pub fn load_formats(kind : Int32, url : String) -> @js_async.Promise[Int32] {
   @js_async.Promise::from_async(async fn() {
     let root = match kind {
@@ -322,6 +328,7 @@ pub fn load_formats(kind : Int32, url : String) -> @js_async.Promise[Int32] {
 }
 
 ///|
+#export_name("texture_exports")
 pub fn texture_exports() -> @js_async.Promise[FixedArray[Int32]] {
   @js_async.Promise::from_async(async fn() {
     let texture = @three.DataTexture::from_rgba_float([0.25, 0.5, 1, 1], 1, 1)
@@ -345,6 +352,7 @@ pub fn texture_exports() -> @js_async.Promise[FixedArray[Int32]] {
 }
 
 ///|
+#export_name("rig_clip")
 pub fn rig_clip(text : String) -> @js_async.Promise[Double] {
   @js_async.Promise::from_async(() => {
     let source = @three.BVHLoader().parse(text)
@@ -380,6 +388,7 @@ pub fn rig_clip(text : String) -> @js_async.Promise[Double] {
 }
 
 ///|
+#export_name("decompress_texture")
 pub fn decompress_texture(url : String) -> @js_async.Promise[FixedArray[Int32]] {
   @js_async.Promise::from_async(async fn() {
     let renderer = @three.WebGLRenderer(antialias=false)
@@ -405,9 +414,4 @@ pub fn decompress_texture(url : String) -> @js_async.Promise[FixedArray[Int32]] 
     let pixel = read_pixel(renderer, target, 0, 0)
     [size.x().to_int(), size.y().to_int(), pixel[3].to_int()]
   })
-}
-
-///|
-fn main {
-
 }

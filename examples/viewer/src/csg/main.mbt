@@ -13,6 +13,7 @@ fn cut_block(
 }
 
 ///|
+#export_name("render_cut")
 pub fn render_cut(wasm_url : String) -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(async fn() {
     let csg = @three.CSG()
@@ -57,6 +58,7 @@ pub fn render_cut(wasm_url : String) -> @js_async.Promise[Bytes] {
 }
 
 ///|
+#export_name("export_cut")
 pub fn export_cut(wasm_url : String) -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(async fn() {
     let csg = @three.CSG()
@@ -70,6 +72,7 @@ pub fn export_cut(wasm_url : String) -> @js_async.Promise[Bytes] {
 }
 
 ///|
+#export_name("export_glb")
 pub fn export_glb(wasm_url : String) -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(async fn() {
     let csg = @three.CSG()
@@ -85,6 +88,7 @@ pub fn export_glb(wasm_url : String) -> @js_async.Promise[Bytes] {
 }
 
 ///|
+#export_name("load_failure")
 pub fn load_failure(wasm_url : String) -> @js_async.Promise[Bool] {
   @js_async.Promise::from_async(async fn() {
     let csg = @three.CSG()
@@ -94,9 +98,4 @@ pub fn load_failure(wasm_url : String) -> @js_async.Promise[Bool] {
       _ => false
     }
   })
-}
-
-///|
-fn main {
-  println("Import the CSG example exports and pass the manifold.wasm URL.")
 }

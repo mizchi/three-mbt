@@ -41,6 +41,7 @@ fn pixel(
 }
 
 ///|
+#export_name("render_edit")
 pub fn render_edit() -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(() => {
     let renderer = @three.WebGLRenderer(antialias=false)
@@ -91,6 +92,7 @@ pub fn render_edit() -> @js_async.Promise[Bytes] {
 }
 
 ///|
+#export_name("export_edit")
 pub fn export_edit() -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(() => {
     let geometry = loft()
@@ -132,6 +134,7 @@ fn extrude_and_split(
 }
 
 ///|
+#export_name("render_connectivity")
 pub fn render_connectivity() -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(() => {
     let renderer = @three.WebGLRenderer(antialias=false)
@@ -169,6 +172,7 @@ pub fn render_connectivity() -> @js_async.Promise[Bytes] {
 }
 
 ///|
+#export_name("export_connectivity")
 pub fn export_connectivity() -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(() => {
     let source = @three.BoxGeometry(1, 1, 1).as_buffer_geometry()
@@ -201,6 +205,7 @@ fn bevel_front_edge(
 }
 
 ///|
+#export_name("render_bevel")
 pub fn render_bevel() -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(() => {
     let renderer = @three.WebGLRenderer(antialias=false)
@@ -237,6 +242,7 @@ pub fn render_bevel() -> @js_async.Promise[Bytes] {
 }
 
 ///|
+#export_name("export_bevel")
 pub fn export_bevel() -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(() => {
     let source = @three.BoxGeometry(1, 1, 1).as_buffer_geometry()
@@ -249,9 +255,4 @@ pub fn export_bevel() -> @js_async.Promise[Bytes] {
       @three.Mesh(beveled, material).as_object3d(),
     )
   })
-}
-
-///|
-fn main {
-  println("Import render_edit() or export_edit() from the browser ESM bundle.")
 }

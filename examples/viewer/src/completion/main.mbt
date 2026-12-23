@@ -1,4 +1,5 @@
 ///|
+#export_name("render_patch")
 pub fn render_patch() -> FixedArray[Int32] {
   let geometry = @three.PlaneGeometry(2, 2).as_buffer_geometry()
   defer geometry.dispose()
@@ -58,6 +59,7 @@ pub fn render_patch() -> FixedArray[Int32] {
 }
 
 ///|
+#export_name("render_partial")
 pub fn render_partial() -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(() => {
     let texture = @three.DataTexture::from_rgba(b"\xff\x00\x00\xff", 1, 1).as_texture()
@@ -97,6 +99,7 @@ pub fn render_partial() -> @js_async.Promise[Bytes] {
 ///|
 
 ///|
+#export_name("render_mipmaps")
 pub fn render_mipmaps() -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(() => {
     let base = b"\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff\x00\xff"
@@ -139,6 +142,7 @@ pub fn render_mipmaps() -> @js_async.Promise[Bytes] {
 }
 
 ///|
+#export_name("load_3mf")
 pub fn load_3mf(url : String) -> @js_async.Promise[Int32] {
   @js_async.Promise::from_async(async fn() {
     let group = @three.ThreeMFLoader().load(url)
@@ -159,6 +163,7 @@ pub fn load_3mf(url : String) -> @js_async.Promise[Int32] {
 }
 
 ///|
+#export_name("usdz_roundtrip")
 pub fn usdz_roundtrip() -> @js_async.Promise[FixedArray[Double]] {
   @js_async.Promise::from_async(async fn() {
     let geometry = @three.BoxGeometry(1, 2, 3).as_buffer_geometry()
@@ -198,6 +203,7 @@ pub fn usdz_roundtrip() -> @js_async.Promise[FixedArray[Double]] {
 }
 
 ///|
+#export_name("export_draco")
 pub fn export_draco(encoder_url : String) -> @js_async.Promise[Bytes] {
   @js_async.Promise::from_async(async fn() {
     let exporter = @three.DRACOExporter()
@@ -211,9 +217,4 @@ pub fn export_draco(encoder_url : String) -> @js_async.Promise[Bytes] {
       @three.DRACOExportOptions(),
     )
   })
-}
-
-///|
-fn main {
-
 }

@@ -1,4 +1,5 @@
 ///|
+#export_name("render_objects")
 pub fn render_objects() -> FixedArray[Int32] {
   let renderer = @three.WebGLRenderer(antialias=false)
   defer {

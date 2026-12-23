@@ -9,26 +9,8 @@ import {
 
 supported_targets = "js"
 
-pkgtype(kind: "executable")
+pkgtype(kind: "foreign_library")
 
 options(
-  link: {
-    "js": {
-      "exports": [
-        "create_mouse",
-        "create_viewer",
-        "select_model",
-        "resize",
-        "render",
-        "reset_view",
-        "navigate",
-        "set_wireframe",
-        "triangle_count",
-        "export_mouse",
-        "export_model",
-        "dispose",
-      ],
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )

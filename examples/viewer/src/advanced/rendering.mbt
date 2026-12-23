@@ -1,4 +1,5 @@
 ///|
+#export_name("render_regions")
 pub fn render_regions() -> @js_async.Promise[FixedArray[Int32]] {
   @js_async.Promise::from_async(async fn() {
     let renderer = @three.WebGLRenderer(antialias=false)
@@ -50,6 +51,7 @@ pub fn render_regions() -> @js_async.Promise[FixedArray[Int32]] {
 }
 
 ///|
+#export_name("render_dynamic")
 pub fn render_dynamic() -> FixedArray[Int32] {
   let renderer = @three.WebGLRenderer(antialias=false)
   defer {
