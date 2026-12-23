@@ -17,23 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - name: Install MoonBit
-        env:
-          MOONBIT_INSTALL_VERSION: "1.0.0-rc3%2B59b6157b9"
-        run: |
-          curl -fsSL https://cli.moonbitlang.com/install/unix.sh -o /tmp/install-moonbit.sh
-          bash /tmp/install-moonbit.sh
-          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup
       - name: Check and build the workspace
         run: |
-          moon version --all
-          moon update
           moon check --target js --deny-warn
           moon build --target js --release --deny-warn
           pnpm exec vite build --config examples/viewer/vite.config.mjs

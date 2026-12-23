@@ -2309,6 +2309,9 @@ just fixtures   # Regenerate the repository's GLB / glTF test fixtures
 When adding an API, write a test for the expected behavior first, confirm that it fails, then add the definition.
 `just check` detects manual edits to generated files.
 
+GitHub Actions runs the recipes of `just ci` for every pull request and every push to `main`.
+The MoonBit toolchain version is pinned in [`.github/actions/setup`](.github/actions/setup/action.yml).
+
 ### Publishing
 
 Keep the library version in `moon.mod`, the companion version in
