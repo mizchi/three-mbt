@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
 test('purple mascot loads by URL, orbits, and exports its solid body and smile', async ({ page }, testInfo) => {
+  test.slow(); // Software rendering takes up to 0.3 s per frame, and every action waits for frames.
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('http://127.0.0.1:4175/?model=purple');
