@@ -1,6 +1,6 @@
 name = "mizchi/luna_three"
 
-version = "0.1.0"
+version = "0.1.1"
 
 license = "MIT"
 
@@ -15,7 +15,7 @@ repository = "https://github.com/mizchi/three-mbt"
 description = "Declarative three.js custom renderer for Luna"
 
 import {
-  "mizchi/three@0.1.4",
+  "mizchi/three@0.1.5",
   "mizchi/luna@0.25.2",
   "mizchi/signals@0.6.6",
 }
