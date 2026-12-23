@@ -184,3 +184,9 @@ pub extern "js" fn PolyhedronGeometry::dispose(
   self : PolyhedronGeometry,
 ) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn PolyhedronGeometry::kind(
+  self : PolyhedronGeometry,
+) -> String =
+  #| (self) => self.type

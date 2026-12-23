@@ -184,3 +184,9 @@ pub extern "js" fn DodecahedronGeometry::dispose(
   self : DodecahedronGeometry,
 ) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn DodecahedronGeometry::kind(
+  self : DodecahedronGeometry,
+) -> String =
+  #| (self) => self.type

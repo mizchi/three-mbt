@@ -42,6 +42,24 @@ pub extern "js" fn RectAreaLight::set_height(
   #| (self, value) => { self.height = value; }
 
 ///|
+pub extern "js" fn RectAreaLight::power(self : RectAreaLight) -> Double =
+  #| (self) => self.power
+
+///|
+pub extern "js" fn RectAreaLight::set_power(
+  self : RectAreaLight,
+  value : Double,
+) -> Unit =
+  #| (self, value) => { self.power = value; }
+
+///|
+pub extern "js" fn RectAreaLight::copy(
+  self : RectAreaLight,
+  source : RectAreaLight,
+) -> RectAreaLight =
+  #| (self, source) => self.copy(source)
+
+///|
 pub extern "js" fn RectAreaLight::cast_shadow(self : RectAreaLight) -> Bool =
   #| (self) => self.castShadow
 

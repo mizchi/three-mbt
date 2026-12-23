@@ -194,3 +194,7 @@ pub extern "js" fn TextGeometry::center(self : TextGeometry) -> BufferGeometry =
 ///|
 pub extern "js" fn TextGeometry::dispose(self : TextGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn TextGeometry::kind(self : TextGeometry) -> String =
+  #| (self) => self.type

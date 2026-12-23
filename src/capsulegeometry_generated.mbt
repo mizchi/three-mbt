@@ -195,3 +195,7 @@ pub extern "js" fn CapsuleGeometry::center(
 ///|
 pub extern "js" fn CapsuleGeometry::dispose(self : CapsuleGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn CapsuleGeometry::kind(self : CapsuleGeometry) -> String =
+  #| (self) => self.type

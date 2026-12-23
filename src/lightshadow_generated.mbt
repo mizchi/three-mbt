@@ -165,3 +165,25 @@ pub fn LightShadow::to_json_string(
     Err(message) => raise SerializationError(message)
   }
 }
+
+///|
+pub extern "js" fn LightShadow::map_type(self : LightShadow) -> TextureDataType =
+  #| (self) => self.mapType
+
+///|
+pub extern "js" fn LightShadow::set_map_type(
+  self : LightShadow,
+  value : TextureDataType,
+) -> Unit =
+  #| (self, value) => { self.mapType = value; }
+
+///|
+extern "js" fn LightShadow::ffi_map(
+  self : LightShadow,
+) -> Nullable[WebGLRenderTarget] =
+  #| (self) => self.map
+
+///|
+pub fn LightShadow::map(self : LightShadow) -> WebGLRenderTarget? {
+  self.ffi_map().to_option()
+}

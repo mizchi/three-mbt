@@ -64,3 +64,7 @@ pub extern "js" fn UniformsGroup::copy(
 ///|
 pub extern "js" fn UniformsGroup::dispose(self : UniformsGroup) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn UniformsGroup::id(self : UniformsGroup) -> Int32 =
+  #| (self) => self.id

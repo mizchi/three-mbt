@@ -164,3 +164,9 @@ pub extern "js" fn QuadraticBezierCurve::update_arc_lengths(
   self : QuadraticBezierCurve,
 ) -> Unit =
   #| (self) => self.updateArcLengths()
+
+///|
+pub extern "js" fn QuadraticBezierCurve::kind(
+  self : QuadraticBezierCurve,
+) -> String =
+  #| (self) => self.type

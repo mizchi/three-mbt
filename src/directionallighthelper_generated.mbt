@@ -29,6 +29,38 @@ pub extern "js" fn DirectionalLightHelper::dispose(
   #| (self) => self.dispose()
 
 ///|
+pub extern "js" fn DirectionalLightHelper::light(
+  self : DirectionalLightHelper,
+) -> DirectionalLight =
+  #| (self) => self.light
+
+///|
+extern "js" fn DirectionalLightHelper::ffi_color(
+  self : DirectionalLightHelper,
+) -> Nullable[Color] =
+  #| (self) => self.color
+
+///|
+pub fn DirectionalLightHelper::color(self : DirectionalLightHelper) -> Color? {
+  self.ffi_color().to_option()
+}
+
+///|
+extern "js" fn DirectionalLightHelper::ffi_set_color(
+  self : DirectionalLightHelper,
+  value : Nullable[Color],
+) -> Unit =
+  #| (self, value) => { self.color = value ?? undefined; self.update(); }
+
+///|
+pub fn DirectionalLightHelper::set_color(
+  self : DirectionalLightHelper,
+  value : Color?,
+) -> Unit {
+  self.ffi_set_color(Nullable::from_option(value))
+}
+
+///|
 pub extern "js" fn DirectionalLightHelper::cast_shadow(
   self : DirectionalLightHelper,
 ) -> Bool =

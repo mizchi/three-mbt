@@ -29,6 +29,38 @@ pub extern "js" fn HemisphereLightHelper::dispose(
   #| (self) => self.dispose()
 
 ///|
+pub extern "js" fn HemisphereLightHelper::light(
+  self : HemisphereLightHelper,
+) -> HemisphereLight =
+  #| (self) => self.light
+
+///|
+extern "js" fn HemisphereLightHelper::ffi_color(
+  self : HemisphereLightHelper,
+) -> Nullable[Color] =
+  #| (self) => self.color
+
+///|
+pub fn HemisphereLightHelper::color(self : HemisphereLightHelper) -> Color? {
+  self.ffi_color().to_option()
+}
+
+///|
+extern "js" fn HemisphereLightHelper::ffi_set_color(
+  self : HemisphereLightHelper,
+  value : Nullable[Color],
+) -> Unit =
+  #| (self, value) => { self.color = value ?? undefined; self.material.vertexColors = value == null; self.material.needsUpdate = true; if (value == null) self.material.color.set(0xffffff); self.update(); }
+
+///|
+pub fn HemisphereLightHelper::set_color(
+  self : HemisphereLightHelper,
+  value : Color?,
+) -> Unit {
+  self.ffi_set_color(Nullable::from_option(value))
+}
+
+///|
 pub extern "js" fn HemisphereLightHelper::cast_shadow(
   self : HemisphereLightHelper,
 ) -> Bool =

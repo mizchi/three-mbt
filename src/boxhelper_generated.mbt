@@ -19,6 +19,21 @@ pub extern "js" fn BoxHelper::dispose(self : BoxHelper) -> Unit =
   #| (self) => self.dispose()
 
 ///|
+pub extern "js" fn BoxHelper::object(self : BoxHelper) -> Object3D =
+  #| (self) => self.object
+
+///|
+pub extern "js" fn BoxHelper::update(self : BoxHelper) -> Unit =
+  #| (self) => self.update()
+
+///|
+pub extern "js" fn BoxHelper::set_from_object(
+  self : BoxHelper,
+  object : Object3D,
+) -> BoxHelper =
+  #| (self, object) => self.setFromObject(object)
+
+///|
 pub extern "js" fn BoxHelper::cast_shadow(self : BoxHelper) -> Bool =
   #| (self) => self.castShadow
 

@@ -119,3 +119,7 @@ pub extern "js" fn SplineCurve::get_length(self : SplineCurve) -> Double =
 ///|
 pub extern "js" fn SplineCurve::update_arc_lengths(self : SplineCurve) -> Unit =
   #| (self) => self.updateArcLengths()
+
+///|
+pub extern "js" fn SplineCurve::kind(self : SplineCurve) -> String =
+  #| (self) => self.type

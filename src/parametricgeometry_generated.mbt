@@ -202,3 +202,9 @@ pub extern "js" fn ParametricGeometry::dispose(
   self : ParametricGeometry,
 ) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn ParametricGeometry::kind(
+  self : ParametricGeometry,
+) -> String =
+  #| (self) => self.type

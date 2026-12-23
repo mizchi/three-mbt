@@ -7,10 +7,10 @@
   "caveat": "Mapped means at least one typed facade/overload exists, not full signature compatibility or both getter and setter coverage. Partial means an indirect reference was detected. Unavailable means a math method declared in the types is absent from the pinned runtime. Namespace counts are separate. Other functions, constants, interfaces and structural option objects are inventoried in otherExports, outside class-member counts.",
   "counts": {
     "classes": 290,
-    "boundClasses": 265,
-    "mapped": 2172,
+    "boundClasses": 271,
+    "mapped": 2395,
     "partial": 32,
-    "missing": 877,
+    "missing": 654,
     "unavailable": 7
   },
   "classes": [
@@ -734,8 +734,10 @@
           ],
           "line": 54,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "from_morph_targets"
+          ]
         },
         {
           "key": "static findByName",
@@ -749,8 +751,10 @@
           ],
           "line": 70,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "find_by_name"
+          ]
         },
         {
           "key": "static CreateClipsFromMorphTargetSequences",
@@ -764,8 +768,10 @@
           ],
           "line": 84,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "clips_from_morph_targets"
+          ]
         },
         {
           "key": "constructor",
@@ -1436,8 +1442,10 @@
           ],
           "line": 105,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "get_keyframe_order"
+          ]
         },
         {
           "key": "static sortedArray",
@@ -1451,8 +1459,10 @@
           ],
           "line": 115,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "sorted_array"
+          ]
         },
         {
           "key": "static flattenJSON",
@@ -1558,8 +1568,10 @@
           ],
           "line": 40,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         }
       ],
       "bound": true
@@ -1681,8 +1693,10 @@
           ],
           "line": 46,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "line"
+          ]
         },
         {
           "key": "cone",
@@ -1696,8 +1710,10 @@
           ],
           "line": 50,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "cone"
+          ]
         },
         {
           "key": "setDirection",
@@ -1822,8 +1838,10 @@
           ],
           "line": 28,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "set_colors"
+          ]
         },
         {
           "key": "dispose",
@@ -2502,8 +2520,11 @@
           ],
           "line": 14,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "scene",
+            "set_scene"
+          ]
         },
         {
           "key": "camera",
@@ -2517,8 +2538,11 @@
           ],
           "line": 15,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "camera",
+            "set_camera"
+          ]
         },
         {
           "key": "renderTargetColor",
@@ -3819,8 +3843,11 @@
           ],
           "line": 304,
           "runtimePresent": true,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "from_json",
+            "from_json_string"
+          ]
         }
       ],
       "bound": true
@@ -3862,8 +3889,11 @@
           ],
           "line": 27,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "box",
+            "set_box"
+          ]
         },
         {
           "key": "dispose",
@@ -3923,8 +3953,10 @@
           ],
           "line": 42,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -3998,8 +4030,10 @@
           ],
           "line": 34,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "object"
+          ]
         },
         {
           "key": "update",
@@ -4013,8 +4047,10 @@
           ],
           "line": 39,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "update"
+          ]
         },
         {
           "key": "setFromObject",
@@ -4028,8 +4064,10 @@
           ],
           "line": 46,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "set_from_object"
+          ]
         },
         {
           "key": "copy",
@@ -5957,8 +5995,10 @@
           ],
           "line": 32,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "camera"
+          ]
         },
         {
           "key": "pointMap",
@@ -5987,8 +6027,10 @@
           ],
           "line": 49,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "set_colors"
+          ]
         },
         {
           "key": "update",
@@ -6002,8 +6044,10 @@
           ],
           "line": 53,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "update"
+          ]
         },
         {
           "key": "dispose",
@@ -6300,8 +6344,10 @@
           ],
           "line": 40,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -6390,8 +6436,10 @@
           ],
           "line": 51,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "closed",
@@ -6441,8 +6489,11 @@
           ],
           "line": 70,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "curve_type",
+            "set_curve_type"
+          ]
         },
         {
           "key": "tension",
@@ -6760,8 +6811,10 @@
           ],
           "line": 36,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -8089,8 +8142,10 @@
           ],
           "line": 43,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -8770,8 +8825,10 @@
           ],
           "line": 64,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "render_target"
+          ]
         },
         {
           "key": "coordinateSystem",
@@ -8785,8 +8842,11 @@
           ],
           "line": 70,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "coordinate_system",
+            "set_coordinate_system"
+          ]
         },
         {
           "key": "activeMipmapLevel",
@@ -8800,8 +8860,11 @@
           ],
           "line": 76,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "active_mipmap_level",
+            "set_active_mipmap_level"
+          ]
         },
         {
           "key": "updateCoordinateSystem",
@@ -8815,8 +8878,10 @@
           ],
           "line": 80,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "update_coordinate_system"
+          ]
         },
         {
           "key": "update",
@@ -9094,8 +9159,10 @@
           ],
           "line": 47,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "v0",
@@ -9224,8 +9291,10 @@
           ],
           "line": 47,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "v0",
@@ -9349,8 +9418,10 @@
           ],
           "line": 42,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "arcLengthDivisions",
@@ -9668,8 +9739,10 @@
           ],
           "line": 28,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "curves",
@@ -9885,8 +9958,10 @@
           ],
           "line": 45,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -10783,8 +10858,11 @@
           ],
           "line": 83,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "format",
+            "set_format"
+          ]
         },
         {
           "key": "type",
@@ -10798,8 +10876,11 @@
           ],
           "line": 90,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "data_type",
+            "set_data_type"
+          ]
         },
         {
           "key": "compareFunction",
@@ -10813,8 +10894,11 @@
           ],
           "line": 98,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "compare_function",
+            "set_compare_function"
+          ]
         }
       ],
       "bound": true
@@ -10965,8 +11049,10 @@
           ],
           "line": 36,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "light"
+          ]
         },
         {
           "key": "color",
@@ -10980,8 +11066,11 @@
           ],
           "line": 41,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "color",
+            "set_color"
+          ]
         },
         {
           "key": "lightPlane",
@@ -11044,7 +11133,8 @@
           "runtimePresent": null,
           "status": "mapped",
           "bindings": [
-            "update"
+            "update",
+            "set_color"
           ]
         }
       ],
@@ -11116,8 +11206,10 @@
           ],
           "line": 21,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "static fromJSON",
@@ -11359,8 +11451,10 @@
           ],
           "line": 31,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -11441,8 +11535,10 @@
           ],
           "line": 6,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "renderer"
+          ]
         },
         {
           "key": "renderTarget1",
@@ -11456,8 +11552,10 @@
           ],
           "line": 7,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "render_target1"
+          ]
         },
         {
           "key": "renderTarget2",
@@ -11471,8 +11569,10 @@
           ],
           "line": 8,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "render_target2"
+          ]
         },
         {
           "key": "writeBuffer",
@@ -11555,8 +11655,10 @@
           ],
           "line": 13,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "copy_pass"
+          ]
         },
         {
           "key": "timer",
@@ -11570,8 +11672,10 @@
           ],
           "line": 14,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "timer"
+          ]
         },
         {
           "key": "constructor",
@@ -11602,8 +11706,10 @@
           ],
           "line": 18,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "swap_buffers"
+          ]
         },
         {
           "key": "addPass",
@@ -11668,8 +11774,10 @@
           ],
           "line": 22,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "is_last_enabled_pass"
+          ]
         },
         {
           "key": "render",
@@ -11700,8 +11808,11 @@
           ],
           "line": 24,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "reset",
+            "reset_with_target"
+          ]
         },
         {
           "key": "setSize",
@@ -11809,8 +11920,10 @@
           ],
           "line": 61,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "aX",
@@ -12411,8 +12524,10 @@
           ],
           "line": 15,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "output_format"
+          ]
         },
         {
           "key": "part",
@@ -12426,8 +12541,10 @@
           ],
           "line": 16,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "part"
+          ]
         },
         {
           "key": "constructor",
@@ -12490,8 +12607,10 @@
           ],
           "line": 22,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "set_output_format"
+          ]
         },
         {
           "key": "setPart",
@@ -12505,8 +12624,10 @@
           ],
           "line": 23,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "set_part"
+          ]
         }
       ],
       "bound": true
@@ -12604,8 +12725,10 @@
           ],
           "line": 121,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -13384,8 +13507,11 @@
           ],
           "line": 38,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "name",
+            "set_name"
+          ]
         },
         {
           "key": "color",
@@ -13452,8 +13578,10 @@
           ],
           "line": 63,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "clone"
+          ]
         },
         {
           "key": "toJSON",
@@ -13526,8 +13654,11 @@
           ],
           "line": 37,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "name",
+            "set_name"
+          ]
         },
         {
           "key": "color",
@@ -13576,8 +13707,10 @@
           ],
           "line": 53,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "clone"
+          ]
         },
         {
           "key": "toJSON",
@@ -14051,8 +14184,11 @@
           ],
           "line": 20,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "coordinate_system",
+            "set_coordinate_system"
+          ]
         },
         {
           "key": "setFromArrayCamera",
@@ -14066,8 +14202,10 @@
           ],
           "line": 27,
           "runtimePresent": true,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "set_from_array_camera"
+          ]
         },
         {
           "key": "intersectsObject",
@@ -14081,8 +14219,10 @@
           ],
           "line": 36,
           "runtimePresent": true,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "intersects_object"
+          ]
         },
         {
           "key": "intersectsSprite",
@@ -14096,8 +14236,10 @@
           ],
           "line": 45,
           "runtimePresent": true,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "intersects_sprite"
+          ]
         },
         {
           "key": "intersectsSphere",
@@ -14111,8 +14253,10 @@
           ],
           "line": 54,
           "runtimePresent": true,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "intersects_sphere"
+          ]
         },
         {
           "key": "intersectsBox",
@@ -14126,8 +14270,10 @@
           ],
           "line": 63,
           "runtimePresent": true,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "intersects_box"
+          ]
         },
         {
           "key": "containsPoint",
@@ -14141,8 +14287,10 @@
           ],
           "line": 72,
           "runtimePresent": true,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "contains_point"
+          ]
         },
         {
           "key": "copy",
@@ -14156,8 +14304,10 @@
           ],
           "line": 79,
           "runtimePresent": true,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "copy"
+          ]
         },
         {
           "key": "clone",
@@ -14171,11 +14321,13 @@
           ],
           "line": 85,
           "runtimePresent": true,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "clone"
+          ]
         }
       ],
-      "bound": false
+      "bound": true
     },
     {
       "name": "GLBufferAttribute",
@@ -15518,8 +15670,11 @@
           ],
           "line": 22,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "camera",
+            "set_camera"
+          ]
         },
         {
           "key": "scene",
@@ -15533,8 +15688,11 @@
           ],
           "line": 23,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "scene",
+            "set_scene"
+          ]
         },
         {
           "key": "output",
@@ -16225,8 +16383,10 @@
           ],
           "line": 32,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "light"
+          ]
         },
         {
           "key": "color",
@@ -16240,8 +16400,11 @@
           ],
           "line": 37,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "color",
+            "set_color"
+          ]
         },
         {
           "key": "material",
@@ -16255,8 +16418,10 @@
           ],
           "line": 38,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "partial",
+          "bindings": [
+            "set_color"
+          ]
         },
         {
           "key": "dispose",
@@ -16289,7 +16454,8 @@
           "runtimePresent": null,
           "status": "mapped",
           "bindings": [
-            "update"
+            "update",
+            "set_color"
           ]
         }
       ],
@@ -16373,8 +16539,10 @@
           ],
           "line": 22,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "static fromJSON",
@@ -16702,8 +16870,10 @@
           ],
           "line": 17,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "isInstancedBufferGeometry",
@@ -16950,9 +17120,10 @@
           ],
           "line": 55,
           "runtimePresent": null,
-          "status": "partial",
+          "status": "mapped",
           "bindings": [
-            "mark_needs_update"
+            "mark_needs_update",
+            "instance_matrix"
           ]
         },
         {
@@ -16967,9 +17138,10 @@
           ],
           "line": 62,
           "runtimePresent": null,
-          "status": "partial",
+          "status": "mapped",
           "bindings": [
-            "mark_needs_update"
+            "mark_needs_update",
+            "instance_color"
           ]
         },
         {
@@ -16984,8 +17156,10 @@
           ],
           "line": 68,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "morph_texture"
+          ]
         },
         {
           "key": "count",
@@ -17017,8 +17191,10 @@
           ],
           "line": 85,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "bounding_box"
+          ]
         },
         {
           "key": "boundingSphere",
@@ -17032,8 +17208,10 @@
           ],
           "line": 92,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "bounding_sphere"
+          ]
         },
         {
           "key": "constructor",
@@ -18689,8 +18867,10 @@
           ],
           "line": 16,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "transcoder_path"
+          ]
         },
         {
           "key": "transcoderBinary",
@@ -18813,8 +18993,10 @@
           ],
           "line": 36,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "set_worker_limit"
+          ]
         },
         {
           "key": "detectSupportAsync",
@@ -18935,8 +19117,10 @@
           ],
           "line": 40,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -19008,9 +19192,10 @@
           ],
           "line": 25,
           "runtimePresent": null,
-          "status": "partial",
+          "status": "mapped",
           "bindings": [
-            "mask"
+            "mask",
+            "set_mask"
           ]
         },
         {
@@ -19542,8 +19727,11 @@
           ],
           "line": 100,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "map_type",
+            "set_map_type"
+          ]
         },
         {
           "key": "map",
@@ -19557,8 +19745,10 @@
           ],
           "line": 107,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "map"
+          ]
         },
         {
           "key": "mapPass",
@@ -19871,8 +20061,11 @@
           ],
           "line": 60,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "material",
+            "set_material"
+          ]
         },
         {
           "key": "morphTargetInfluences",
@@ -19886,8 +20079,13 @@
           ],
           "line": 66,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "morph_target_influences",
+            "morph_influence",
+            "set_morph_influence",
+            "set_morph_weight"
+          ]
         },
         {
           "key": "morphTargetDictionary",
@@ -19901,8 +20099,12 @@
           ],
           "line": 72,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "partial",
+          "bindings": [
+            "morph_target_names",
+            "morph_target_index",
+            "set_morph_weight"
+          ]
         },
         {
           "key": "computeLineDistances",
@@ -19933,8 +20135,10 @@
           ],
           "line": 86,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "update_morph_targets"
+          ]
         }
       ],
       "bound": true
@@ -20608,8 +20812,10 @@
           ],
           "line": 29,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "v1",
@@ -20702,8 +20908,10 @@
           ],
           "line": 29,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "v1",
@@ -21517,8 +21725,10 @@
           ],
           "line": 2,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "extract_url_base"
+          ]
         },
         {
           "key": "static resolveURL",
@@ -21532,11 +21742,13 @@
           ],
           "line": 4,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "resolve_url"
+          ]
         }
       ],
-      "bound": false
+      "bound": true
     },
     {
       "name": "LoadingManager",
@@ -22918,8 +23130,11 @@
           ],
           "line": 263,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "precision",
+            "set_precision"
+          ]
         },
         {
           "key": "polygonOffset",
@@ -30965,8 +31180,10 @@
           ],
           "line": 391,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "default_up"
+          ]
         },
         {
           "key": "static DEFAULT_MATRIX_AUTO_UPDATE",
@@ -30980,8 +31197,11 @@
           ],
           "line": 397,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "default_matrix_auto_update",
+            "set_default_matrix_auto_update"
+          ]
         },
         {
           "key": "static DEFAULT_MATRIX_WORLD_AUTO_UPDATE",
@@ -30995,8 +31215,11 @@
           ],
           "line": 403,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "default_matrix_world_auto_update",
+            "set_default_matrix_world_auto_update"
+          ]
         },
         {
           "key": "applyMatrix4",
@@ -31545,8 +31768,10 @@
           ],
           "line": 634,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "raycast"
+          ]
         },
         {
           "key": "traverse",
@@ -32043,8 +32268,10 @@
           ],
           "line": 21,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "static fromJSON",
@@ -33033,8 +33260,10 @@
           ],
           "line": 192,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "target0"
+          ]
         },
         {
           "key": "position0",
@@ -33048,8 +33277,10 @@
           ],
           "line": 197,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "position0"
+          ]
         },
         {
           "key": "zoom0",
@@ -33063,8 +33294,10 @@
           ],
           "line": 202,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "zoom0"
+          ]
         },
         {
           "key": "constructor",
@@ -33631,8 +33864,11 @@
           ],
           "line": 19,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "render_scene",
+            "set_render_scene"
+          ]
         },
         {
           "key": "renderCamera",
@@ -33646,8 +33882,11 @@
           ],
           "line": 20,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "render_camera",
+            "set_render_camera"
+          ]
         },
         {
           "key": "selectedObjects",
@@ -33731,8 +33970,11 @@
           ],
           "line": 25,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "use_pattern_texture",
+            "set_use_pattern_texture"
+          ]
         },
         {
           "key": "edgeThickness",
@@ -33782,8 +34024,11 @@
           ],
           "line": 28,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "down_sample_ratio",
+            "set_down_sample_ratio"
+          ]
         },
         {
           "key": "pulsePeriod",
@@ -33815,8 +34060,10 @@
           ],
           "line": 30,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "resolution"
+          ]
         },
         {
           "key": "patternTexture",
@@ -33830,8 +34077,11 @@
           ],
           "line": 31,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "pattern_texture",
+            "set_pattern_texture"
+          ]
         },
         {
           "key": "maskBufferMaterial",
@@ -34396,8 +34646,10 @@
           ],
           "line": 9,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -34617,8 +34869,10 @@
           ],
           "line": 44,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "currentPoint",
@@ -35704,8 +35958,10 @@
           ],
           "line": 33,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -35779,8 +36035,11 @@
           ],
           "line": 26,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "plane",
+            "set_plane"
+          ]
         },
         {
           "key": "size",
@@ -35794,8 +36053,11 @@
           ],
           "line": 32,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "size",
+            "set_size"
+          ]
         },
         {
           "key": "dispose",
@@ -36642,8 +36904,10 @@
           ],
           "line": 32,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "light"
+          ]
         },
         {
           "key": "color",
@@ -36657,8 +36921,11 @@
           ],
           "line": 37,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "color",
+            "set_color"
+          ]
         },
         {
           "key": "dispose",
@@ -36691,7 +36958,8 @@
           "runtimePresent": null,
           "status": "mapped",
           "bindings": [
-            "update"
+            "update",
+            "set_color"
           ]
         }
       ],
@@ -36766,8 +37034,13 @@
           ],
           "line": 41,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "morph_target_influences",
+            "morph_influence",
+            "set_morph_influence",
+            "set_morph_weight"
+          ]
         },
         {
           "key": "morphTargetDictionary",
@@ -36781,8 +37054,12 @@
           ],
           "line": 47,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "partial",
+          "bindings": [
+            "morph_target_names",
+            "morph_target_index",
+            "set_morph_weight"
+          ]
         },
         {
           "key": "geometry",
@@ -36830,8 +37107,10 @@
           ],
           "line": 65,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "update_morph_targets"
+          ]
         }
       ],
       "bound": true
@@ -37021,8 +37300,10 @@
           ],
           "line": 29,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "PolarGridHelper"
+          ]
         },
         {
           "key": "dispose",
@@ -37036,11 +37317,13 @@
           ],
           "line": 41,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "dispose"
+          ]
         }
       ],
-      "bound": false
+      "bound": true
     },
     {
       "name": "PolyhedronGeometry",
@@ -37079,8 +37362,10 @@
           ],
           "line": 39,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -37148,8 +37433,10 @@
           ],
           "line": 33,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "sanitize_node_name"
+          ]
         },
         {
           "key": "static parseTrackName",
@@ -37163,8 +37450,10 @@
           ],
           "line": 52,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "parse_track_name"
+          ]
         },
         {
           "key": "static findNode",
@@ -37178,8 +37467,10 @@
           ],
           "line": 62,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "find_node"
+          ]
         },
         {
           "key": "constructor",
@@ -37287,7 +37578,7 @@
           "bindings": []
         }
       ],
-      "bound": false
+      "bound": true
     },
     {
       "name": "PropertyMixer",
@@ -37545,8 +37836,10 @@
           ],
           "line": 45,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "v0",
@@ -37657,8 +37950,10 @@
           ],
           "line": 45,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "v0",
@@ -39191,8 +39486,11 @@
           ],
           "line": 55,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "power",
+            "set_power"
+          ]
         },
         {
           "key": "copy",
@@ -39206,8 +39504,10 @@
           ],
           "line": 61,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "copy"
+          ]
         }
       ],
       "bound": true
@@ -39230,11 +39530,13 @@
           ],
           "line": 2,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "init_area_lights"
+          ]
         }
       ],
-      "bound": false
+      "bound": true
     },
     {
       "name": "RenderPass",
@@ -39256,8 +39558,11 @@
           ],
           "line": 6,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "scene",
+            "set_scene"
+          ]
         },
         {
           "key": "camera",
@@ -39271,8 +39576,11 @@
           ],
           "line": 7,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "camera",
+            "set_camera"
+          ]
         },
         {
           "key": "overrideMaterial",
@@ -39286,8 +39594,11 @@
           ],
           "line": 9,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "override_material",
+            "set_override_material"
+          ]
         },
         {
           "key": "clearColor",
@@ -39301,8 +39612,11 @@
           ],
           "line": 11,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "clear_color",
+            "set_clear_color"
+          ]
         },
         {
           "key": "clearAlpha",
@@ -39316,8 +39630,11 @@
           ],
           "line": 12,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "clear_alpha",
+            "set_clear_alpha"
+          ]
         },
         {
           "key": "clear",
@@ -39331,8 +39648,11 @@
           ],
           "line": 13,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "clear",
+            "set_clear"
+          ]
         },
         {
           "key": "clearDepth",
@@ -39437,8 +39757,10 @@
           ],
           "line": 33,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "width"
+          ]
         },
         {
           "key": "height",
@@ -39452,8 +39774,10 @@
           ],
           "line": 34,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "height"
+          ]
         },
         {
           "key": "depth",
@@ -39467,8 +39791,10 @@
           ],
           "line": 35,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "depth"
+          ]
         },
         {
           "key": "scissor",
@@ -39482,8 +39808,10 @@
           ],
           "line": 37,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "scissor"
+          ]
         },
         {
           "key": "scissorTest",
@@ -39497,8 +39825,11 @@
           ],
           "line": 41,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "scissor_test",
+            "set_scissor_test"
+          ]
         },
         {
           "key": "viewport",
@@ -39512,8 +39843,10 @@
           ],
           "line": 42,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "viewport"
+          ]
         },
         {
           "key": "textures",
@@ -39527,8 +39860,10 @@
           ],
           "line": 43,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "textures"
+          ]
         },
         {
           "key": "depthBuffer",
@@ -39542,8 +39877,11 @@
           ],
           "line": 48,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "depth_buffer",
+            "set_depth_buffer"
+          ]
         },
         {
           "key": "stencilBuffer",
@@ -39557,8 +39895,11 @@
           ],
           "line": 53,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "stencil_buffer",
+            "set_stencil_buffer"
+          ]
         },
         {
           "key": "resolveDepthBuffer",
@@ -39572,8 +39913,11 @@
           ],
           "line": 59,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "resolve_depth_buffer",
+            "set_resolve_depth_buffer"
+          ]
         },
         {
           "key": "resolveStencilBuffer",
@@ -39587,8 +39931,11 @@
           ],
           "line": 66,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "resolve_stencil_buffer",
+            "set_resolve_stencil_buffer"
+          ]
         },
         {
           "key": "samples",
@@ -39602,8 +39949,11 @@
           ],
           "line": 72,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "samples",
+            "set_samples"
+          ]
         },
         {
           "key": "multiview",
@@ -39647,8 +39997,10 @@
           ],
           "line": 91,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "WebGLRenderTarget"
+          ]
         },
         {
           "key": "texture",
@@ -39663,8 +40015,10 @@
           ],
           "line": 93,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "texture"
+          ]
         },
         {
           "key": "depthTexture",
@@ -39679,8 +40033,11 @@
           ],
           "line": 96,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "depth_texture",
+            "set_depth_texture"
+          ]
         },
         {
           "key": "setSize",
@@ -39694,8 +40051,10 @@
           ],
           "line": 99,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "set_size"
+          ]
         },
         {
           "key": "clone",
@@ -39709,8 +40068,10 @@
           ],
           "line": 100,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "clone"
+          ]
         },
         {
           "key": "copy",
@@ -39724,8 +40085,10 @@
           ],
           "line": 101,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "copy"
+          ]
         },
         {
           "key": "dispose",
@@ -39739,11 +40102,13 @@
           ],
           "line": 102,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "dispose"
+          ]
         }
       ],
-      "bound": false
+      "bound": true
     },
     {
       "name": "RenderTarget3D",
@@ -39920,8 +40285,10 @@
           ],
           "line": 42,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -40184,8 +40551,11 @@
           ],
           "line": 101,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "override_material",
+            "set_override_material"
+          ]
         },
         {
           "key": "copy",
@@ -41202,8 +41572,10 @@
           ],
           "line": 55,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "uuid",
@@ -41350,8 +41722,10 @@
           ],
           "line": 40,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -42159,8 +42533,10 @@
           ],
           "line": 31,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "root"
+          ]
         },
         {
           "key": "bones",
@@ -42174,8 +42550,10 @@
           ],
           "line": 35,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "bones"
+          ]
         },
         {
           "key": "setColors",
@@ -42283,8 +42661,11 @@
           ],
           "line": 91,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "bind_mode",
+            "set_bind_mode"
+          ]
         },
         {
           "key": "bindMatrix",
@@ -42750,8 +43131,10 @@
           ],
           "line": 30,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "id"
+          ]
         },
         {
           "key": "uuid",
@@ -43318,8 +43701,11 @@
           ],
           "line": 49,
           "runtimePresent": true,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "from_json",
+            "from_json_string"
+          ]
         }
       ],
       "bound": true
@@ -43362,8 +43748,10 @@
           ],
           "line": 49,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -43932,8 +44320,10 @@
           ],
           "line": 45,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "points",
@@ -44211,8 +44601,10 @@
           ],
           "line": 33,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "light"
+          ]
         },
         {
           "key": "color",
@@ -44226,8 +44618,11 @@
           ],
           "line": 38,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "color",
+            "set_color"
+          ]
         },
         {
           "key": "cone",
@@ -44275,7 +44670,8 @@
           "runtimePresent": null,
           "status": "mapped",
           "bindings": [
-            "update"
+            "update",
+            "set_color"
           ]
         }
       ],
@@ -44368,8 +44764,10 @@
           ],
           "line": 50,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "geometry"
+          ]
         },
         {
           "key": "material",
@@ -44383,8 +44781,11 @@
           ],
           "line": 56,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "material",
+            "set_material"
+          ]
         },
         {
           "key": "center",
@@ -45112,8 +45513,10 @@
           ],
           "line": 21,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "static fromJSON",
@@ -45231,8 +45634,10 @@
           ],
           "line": 165,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "id"
+          ]
         },
         {
           "key": "uuid",
@@ -45300,8 +45705,10 @@
           ],
           "line": 190,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "width"
+          ]
         },
         {
           "key": "height",
@@ -45315,8 +45722,10 @@
           ],
           "line": 195,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "height"
+          ]
         },
         {
           "key": "depth",
@@ -45330,8 +45739,10 @@
           ],
           "line": 200,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "depth"
+          ]
         },
         {
           "key": "image",
@@ -45525,10 +45936,12 @@
           ],
           "line": 304,
           "runtimePresent": null,
-          "status": "partial",
+          "status": "mapped",
           "bindings": [
             "write_rgba",
-            "set_rgba_mipmaps"
+            "set_rgba_mipmaps",
+            "data_type",
+            "set_data_type"
           ]
         },
         {
@@ -45543,8 +45956,11 @@
           ],
           "line": 312,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "internal_format",
+            "set_internal_format"
+          ]
         },
         {
           "key": "matrix",
@@ -45681,8 +46097,11 @@
           ],
           "line": 386,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "premultiply_alpha",
+            "set_premultiply_alpha"
+          ]
         },
         {
           "key": "flipY",
@@ -45750,8 +46169,10 @@
           ],
           "line": 426,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "is_render_target_texture"
+          ]
         },
         {
           "key": "isArrayTexture",
@@ -45765,8 +46186,10 @@
           ],
           "line": 433,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "is_array_texture"
+          ]
         },
         {
           "key": "userData",
@@ -45814,8 +46237,10 @@
           ],
           "line": 453,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "version"
+          ]
         },
         {
           "key": "pmremVersion",
@@ -45829,8 +46254,10 @@
           ],
           "line": 459,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "pmrem_version"
+          ]
         },
         {
           "key": "normalized",
@@ -45844,8 +46271,11 @@
           ],
           "line": 468,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "normalized",
+            "set_normalized"
+          ]
         },
         {
           "key": "needsUpdate",
@@ -45879,8 +46309,10 @@
           ],
           "line": 480,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "mark_needs_pmrem_update"
+          ]
         },
         {
           "key": "static DEFAULT_ANISOTROPY",
@@ -45894,8 +46326,11 @@
           ],
           "line": 486,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "default_anisotropy",
+            "set_default_anisotropy"
+          ]
         },
         {
           "key": "static DEFAULT_IMAGE",
@@ -45939,8 +46374,10 @@
           ],
           "line": 500,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "render_target"
+          ]
         },
         {
           "key": "onUpdate",
@@ -45954,8 +46391,11 @@
           ],
           "line": 505,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "set_on_update",
+            "clear_on_update"
+          ]
         },
         {
           "key": "transformUv",
@@ -46266,8 +46706,10 @@
           ],
           "line": 31,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "connect"
+          ]
         },
         {
           "key": "disconnect",
@@ -46281,8 +46723,10 @@
           ],
           "line": 36,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "disconnect"
+          ]
         },
         {
           "key": "getDelta",
@@ -46444,8 +46888,10 @@
           ],
           "line": 50,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -46520,8 +46966,10 @@
           ],
           "line": 42,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -46578,8 +47026,11 @@
           ],
           "line": 75,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "camera",
+            "set_camera"
+          ]
         },
         {
           "key": "axis",
@@ -46593,8 +47044,10 @@
           ],
           "line": 80,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "axis"
+          ]
         },
         {
           "key": "mode",
@@ -47779,8 +48232,10 @@
           ],
           "line": 55,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -48188,8 +48643,10 @@
           ],
           "line": 20,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "id"
+          ]
         },
         {
           "key": "usage",
@@ -48421,8 +48878,10 @@
           ],
           "line": 9,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "resolution"
+          ]
         },
         {
           "key": "clearColor",
@@ -48436,8 +48895,10 @@
           ],
           "line": 10,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "clear_color"
+          ]
         },
         {
           "key": "needsUpdate",
@@ -52698,8 +53159,10 @@
           ],
           "line": 26,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "get_max_precision"
+          ]
         },
         {
           "key": "textureFormatReadable",
@@ -52713,8 +53176,10 @@
           ],
           "line": 28,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "texture_format_readable"
+          ]
         },
         {
           "key": "textureTypeReadable",
@@ -52728,8 +53193,10 @@
           ],
           "line": 29,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "texture_type_readable"
+          ]
         },
         {
           "key": "precision",
@@ -52760,8 +53227,10 @@
           ],
           "line": 32,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "logarithmic_depth_buffer"
+          ]
         },
         {
           "key": "reversedDepthBuffer",
@@ -52775,8 +53244,10 @@
           ],
           "line": 33,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "reversed_depth_buffer"
+          ]
         },
         {
           "key": "maxTextures",
@@ -52807,8 +53278,10 @@
           ],
           "line": 36,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "max_vertex_textures"
+          ]
         },
         {
           "key": "maxTextureSize",
@@ -52873,8 +53346,10 @@
           ],
           "line": 41,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "max_vertex_uniforms"
+          ]
         },
         {
           "key": "maxVaryings",
@@ -52888,8 +53363,10 @@
           ],
           "line": 42,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "max_varyings"
+          ]
         },
         {
           "key": "maxFragmentUniforms",
@@ -52903,8 +53380,10 @@
           ],
           "line": 43,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "max_fragment_uniforms"
+          ]
         },
         {
           "key": "maxSamples",
@@ -52935,8 +53414,10 @@
           ],
           "line": 47,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "samples"
+          ]
         }
       ],
       "bound": true
@@ -53129,8 +53610,10 @@
           ],
           "line": 17,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "clear"
+          ]
         }
       ],
       "bound": true
@@ -53336,8 +53819,11 @@
           ],
           "line": 158,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "auto_clear_color",
+            "set_auto_clear_color"
+          ]
         },
         {
           "key": "autoClearDepth",
@@ -53351,8 +53837,11 @@
           ],
           "line": 164,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "auto_clear_depth",
+            "set_auto_clear_depth"
+          ]
         },
         {
           "key": "autoClearStencil",
@@ -53366,8 +53855,11 @@
           ],
           "line": 170,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "auto_clear_stencil",
+            "set_auto_clear_stencil"
+          ]
         },
         {
           "key": "debug",
@@ -53381,8 +53873,11 @@
           ],
           "line": 176,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "partial",
+          "bindings": [
+            "check_shader_errors",
+            "set_check_shader_errors"
+          ]
         },
         {
           "key": "sortObjects",
@@ -53396,8 +53891,11 @@
           ],
           "line": 182,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "sort_objects",
+            "set_sort_objects"
+          ]
         },
         {
           "key": "clippingPlanes",
@@ -53479,8 +53977,10 @@
           ],
           "line": 204,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "coordinate_system"
+          ]
         },
         {
           "key": "toneMapping",
@@ -53530,8 +54030,11 @@
           ],
           "line": 221,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "transmission_resolution_scale",
+            "set_transmission_resolution_scale"
+          ]
         },
         {
           "key": "info",
@@ -53565,7 +54068,12 @@
           "status": "partial",
           "bindings": [
             "set_shadows_enabled",
-            "set_shadow_map_type"
+            "set_shadow_map_type",
+            "shadows_enabled",
+            "shadow_map_type",
+            "shadow_map_auto_update",
+            "set_shadow_map_auto_update",
+            "mark_shadow_map_needs_update"
           ]
         },
         {
@@ -53704,8 +54212,10 @@
           ],
           "line": 240,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "force_context_restore"
+          ]
         },
         {
           "key": "getPixelRatio",
@@ -53804,8 +54314,10 @@
           ],
           "line": 253,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "set_drawing_buffer_size"
+          ]
         },
         {
           "key": "setEffects",
@@ -53834,8 +54346,10 @@
           ],
           "line": 257,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "get_current_viewport"
+          ]
         },
         {
           "key": "getViewport",
@@ -53951,8 +54465,11 @@
           ],
           "line": 293,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "set_opaque_sort",
+            "clear_opaque_sort"
+          ]
         },
         {
           "key": "setTransparentSort",
@@ -53966,8 +54483,11 @@
           ],
           "line": 298,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "set_transparent_sort",
+            "clear_transparent_sort"
+          ]
         },
         {
           "key": "getClearColor",
@@ -53981,8 +54501,10 @@
           ],
           "line": 303,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "get_clear_color"
+          ]
         },
         {
           "key": "setClearColor",
@@ -54013,8 +54535,10 @@
           ],
           "line": 313,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "get_clear_alpha"
+          ]
         },
         {
           "key": "setClearAlpha",
@@ -54028,8 +54552,10 @@
           ],
           "line": 315,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "set_clear_alpha"
+          ]
         },
         {
           "key": "clear",
@@ -54060,8 +54586,10 @@
           ],
           "line": 323,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "clear_color"
+          ]
         },
         {
           "key": "clearDepth",
@@ -54075,8 +54603,10 @@
           ],
           "line": 324,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "clear_depth"
+          ]
         },
         {
           "key": "clearStencil",
@@ -54090,8 +54620,10 @@
           ],
           "line": 325,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "clear_stencil"
+          ]
         },
         {
           "key": "setNodesHandler",
@@ -54523,8 +55055,10 @@
           ],
           "line": 31,
           "runtimePresent": null,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "kind"
+          ]
         },
         {
           "key": "parameters",
@@ -54554,16 +55088,20 @@
           "kind": "value",
           "file": "src/math/MathUtils.d.ts",
           "line": 7,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "deg2rad"
+          ]
         },
         {
           "name": "RAD2DEG",
           "kind": "value",
           "file": "src/math/MathUtils.d.ts",
           "line": 9,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "rad2deg"
+          ]
         },
         {
           "name": "generateUUID",
@@ -54761,24 +55299,30 @@
           "kind": "function",
           "file": "src/math/MathUtils.d.ts",
           "line": 100,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "set_quaternion_from_proper_euler"
+          ]
         },
         {
           "name": "denormalize",
           "kind": "function",
           "file": "src/math/MathUtils.d.ts",
           "line": 102,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "denormalize"
+          ]
         },
         {
           "name": "normalize",
           "kind": "function",
           "file": "src/math/MathUtils.d.ts",
           "line": 107,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "normalize"
+          ]
         }
       ]
     },
@@ -54981,32 +55525,40 @@
           "kind": "function",
           "file": "examples/jsm/utils/SceneUtils.d.ts",
           "line": 29,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "reduce_vertices"
+          ]
         },
         {
           "name": "traverseGenerator",
           "kind": "function",
           "file": "examples/jsm/utils/SceneUtils.d.ts",
           "line": 41,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "list_objects"
+          ]
         },
         {
           "name": "traverseVisibleGenerator",
           "kind": "function",
           "file": "examples/jsm/utils/SceneUtils.d.ts",
           "line": 49,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "list_visible_objects"
+          ]
         },
         {
           "name": "traverseAncestorsGenerator",
           "kind": "function",
           "file": "examples/jsm/utils/SceneUtils.d.ts",
           "line": 57,
-          "status": "missing",
-          "bindings": []
+          "status": "mapped",
+          "bindings": [
+            "list_ancestors"
+          ]
         }
       ]
     },
@@ -71541,6 +72093,12 @@
       "declared": "Group",
       "runtime": "returns the input Mesh for a single material; mutates geometry while merging groups",
       "binding": "always returns a new Group and preserves input geometry"
+    },
+    {
+      "member": "SceneUtils.detach / attach",
+      "declared": "exported functions",
+      "runtime": "removed; Object3D.attach and removeFromParent replace them",
+      "binding": "not exposed; use Object3D::attach / remove_from_parent"
     },
     {
       "member": "Ray.distanceToPlane",

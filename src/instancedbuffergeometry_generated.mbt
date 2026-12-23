@@ -196,3 +196,9 @@ pub extern "js" fn InstancedBufferGeometry::dispose(
   self : InstancedBufferGeometry,
 ) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn InstancedBufferGeometry::kind(
+  self : InstancedBufferGeometry,
+) -> String =
+  #| (self) => self.type

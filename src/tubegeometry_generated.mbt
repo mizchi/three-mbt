@@ -210,3 +210,7 @@ pub extern "js" fn TubeGeometry::center(self : TubeGeometry) -> BufferGeometry =
 ///|
 pub extern "js" fn TubeGeometry::dispose(self : TubeGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn TubeGeometry::kind(self : TubeGeometry) -> String =
+  #| (self) => self.type

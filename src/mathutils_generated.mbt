@@ -117,3 +117,35 @@ pub extern "js" fn MathUtils::ceil_power_of_two(value : Double) -> Double = "Mat
 ///|
 #module("@mizchi/three-mbt/statics")
 pub extern "js" fn MathUtils::floor_power_of_two(value : Double) -> Double = "MathUtils_floor_power_of_two"
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn MathUtils::deg2rad() -> Double = "MathUtils_deg2rad"
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn MathUtils::rad2deg() -> Double = "MathUtils_rad2deg"
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn MathUtils::set_quaternion_from_proper_euler(
+  target : Quaternion,
+  a : Double,
+  b : Double,
+  c : Double,
+  order : ProperEulerOrder,
+) -> Unit = "MathUtils_set_quaternion_from_proper_euler"
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn MathUtils::normalize(
+  value : Double,
+  attribute : BufferAttribute,
+) -> Double = "MathUtils_normalize"
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn MathUtils::denormalize(
+  value : Double,
+  attribute : BufferAttribute,
+) -> Double = "MathUtils_denormalize"

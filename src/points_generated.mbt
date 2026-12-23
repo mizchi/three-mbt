@@ -23,6 +23,62 @@ pub extern "js" fn Points::material(self : Points) -> Material =
   #| (self) => self.material
 
 ///|
+pub extern "js" fn Points::update_morph_targets(self : Points) -> Unit =
+  #| (self) => self.updateMorphTargets()
+
+///|
+pub extern "js" fn Points::morph_target_names(
+  self : Points,
+) -> FixedArray[String] =
+  #| (self) => Object.keys(self.morphTargetDictionary ?? {})
+
+///|
+pub extern "js" fn Points::morph_target_influences(
+  self : Points,
+) -> FixedArray[Double] =
+  #| (self) => self.morphTargetInfluences?.slice() ?? []
+
+///|
+extern "js" fn Points::ffi_morph_target_index(
+  self : Points,
+  name : String,
+) -> Nullable[Int32] =
+  #| (self, name) => self.morphTargetDictionary && Object.hasOwn(self.morphTargetDictionary, name) ? self.morphTargetDictionary[name] : null
+
+///|
+pub fn Points::morph_target_index(self : Points, name : String) -> Int32? {
+  self.ffi_morph_target_index(name).to_option()
+}
+
+///|
+extern "js" fn Points::ffi_morph_influence(
+  self : Points,
+  index : Int32,
+) -> Nullable[Double] =
+  #| (self, index) => index >= 0 && index < (self.morphTargetInfluences?.length ?? 0) ? self.morphTargetInfluences[index] : null
+
+///|
+pub fn Points::morph_influence(self : Points, index : Int32) -> Double? {
+  self.ffi_morph_influence(index).to_option()
+}
+
+///|
+pub extern "js" fn Points::set_morph_influence(
+  self : Points,
+  index : Int32,
+  weight : Double,
+) -> Bool =
+  #| (self, index, weight) => { if (index < 0 || index >= (self.morphTargetInfluences?.length ?? 0)) return false; self.morphTargetInfluences[index] = weight; return true; }
+
+///|
+pub extern "js" fn Points::set_morph_weight(
+  self : Points,
+  name : String,
+  weight : Double,
+) -> Bool =
+  #| (self, name, weight) => { const dict = self.morphTargetDictionary; if (!dict || !Object.hasOwn(dict, name)) return false; const index = dict[name]; if (index < 0 || index >= (self.morphTargetInfluences?.length ?? 0)) return false; self.morphTargetInfluences[index] = weight; return true; }
+
+///|
 pub extern "js" fn Points::cast_shadow(self : Points) -> Bool =
   #| (self) => self.castShadow
 

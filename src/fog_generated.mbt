@@ -54,3 +54,15 @@ pub fn Fog::to_json_string(self : Fog) -> String raise SerializationError {
     Err(message) => raise SerializationError(message)
   }
 }
+
+///|
+pub extern "js" fn Fog::name(self : Fog) -> String =
+  #| (self) => self.name
+
+///|
+pub extern "js" fn Fog::set_name(self : Fog, value : String) -> Unit =
+  #| (self, value) => { self.name = value; }
+
+///|
+pub extern "js" fn Fog::clone(self : Fog) -> Fog =
+  #| (self) => self.clone()

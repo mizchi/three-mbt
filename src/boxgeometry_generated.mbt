@@ -201,3 +201,7 @@ pub extern "js" fn BoxGeometry::center(self : BoxGeometry) -> BufferGeometry =
 ///|
 pub extern "js" fn BoxGeometry::dispose(self : BoxGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn BoxGeometry::kind(self : BoxGeometry) -> String =
+  #| (self) => self.type

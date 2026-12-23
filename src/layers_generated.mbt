@@ -10,7 +10,7 @@ pub extern "js" fn Layers::Layers() -> Layers = "layers"
 
 ///|
 pub extern "js" fn Layers::mask(self : Layers) -> UInt32 =
-  #| (self) => self.mask >>> 0
+  #| (self) => self.mask | 0
 
 ///|
 pub extern "js" fn Layers::set(self : Layers, channel : Int32) -> Unit =
@@ -43,3 +43,7 @@ pub extern "js" fn Layers::enable_all(self : Layers) -> Unit =
 ///|
 pub extern "js" fn Layers::disable_all(self : Layers) -> Unit =
   #| (self) => self.disableAll()
+
+///|
+pub extern "js" fn Layers::set_mask(self : Layers, mask : UInt32) -> Unit =
+  #| (self, mask) => { self.mask = mask | 0; }

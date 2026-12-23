@@ -286,3 +286,7 @@ pub extern "js" fn Path::get_length(self : Path) -> Double =
 ///|
 pub extern "js" fn Path::update_arc_lengths(self : Path) -> Unit =
   #| (self) => self.updateArcLengths()
+
+///|
+pub extern "js" fn Path::kind(self : Path) -> String =
+  #| (self) => self.type

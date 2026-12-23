@@ -178,3 +178,7 @@ pub extern "js" fn CubicBezierCurve3::compute_frenet_frames(
   closed : Bool,
 ) -> FrenetFrames =
   #| (self, segments, closed) => self.computeFrenetFrames(segments, closed)
+
+///|
+pub extern "js" fn CubicBezierCurve3::kind(self : CubicBezierCurve3) -> String =
+  #| (self) => self.type

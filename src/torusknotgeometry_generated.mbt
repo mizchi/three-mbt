@@ -208,3 +208,7 @@ pub extern "js" fn TorusKnotGeometry::center(
 ///|
 pub extern "js" fn TorusKnotGeometry::dispose(self : TorusKnotGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn TorusKnotGeometry::kind(self : TorusKnotGeometry) -> String =
+  #| (self) => self.type

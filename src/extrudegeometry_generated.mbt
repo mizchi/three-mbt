@@ -200,3 +200,7 @@ pub extern "js" fn ExtrudeGeometry::center(
 ///|
 pub extern "js" fn ExtrudeGeometry::dispose(self : ExtrudeGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn ExtrudeGeometry::kind(self : ExtrudeGeometry) -> String =
+  #| (self) => self.type

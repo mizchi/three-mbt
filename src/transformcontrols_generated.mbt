@@ -378,3 +378,27 @@ pub extern "js" fn TransformControls::get_raycaster(
   self : TransformControls,
 ) -> Raycaster =
   #| (self) => self.getRaycaster()
+
+///|
+pub extern "js" fn TransformControls::camera(
+  self : TransformControls,
+) -> Camera =
+  #| (self) => self.camera
+
+///|
+pub extern "js" fn TransformControls::set_camera(
+  self : TransformControls,
+  value : Camera,
+) -> Unit =
+  #| (self, value) => { self.camera = value; }
+
+///|
+extern "js" fn TransformControls::ffi_axis(
+  self : TransformControls,
+) -> Nullable[String] =
+  #| (self) => self.axis
+
+///|
+pub fn TransformControls::axis(self : TransformControls) -> String? {
+  self.ffi_axis().to_option()
+}

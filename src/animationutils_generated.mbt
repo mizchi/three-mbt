@@ -22,3 +22,17 @@ pub extern "js" fn AnimationUtils::make_clip_additive(
   reference_clip : AnimationClip,
   fps : Double,
 ) -> AnimationClip = "AnimationUtils_make_clip_additive"
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn AnimationUtils::get_keyframe_order(
+  times : FixedArray[Double],
+) -> FixedArray[Int32] = "AnimationUtils_get_keyframe_order"
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn AnimationUtils::sorted_array(
+  values : FixedArray[Double],
+  stride : Int32,
+  order : FixedArray[Int32],
+) -> FixedArray[Double] = "AnimationUtils_sorted_array"

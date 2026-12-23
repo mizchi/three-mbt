@@ -32,6 +32,16 @@ pub extern "js" fn SkeletonHelper::dispose(self : SkeletonHelper) -> Unit =
   #| (self) => self.dispose()
 
 ///|
+pub extern "js" fn SkeletonHelper::root(self : SkeletonHelper) -> Object3D =
+  #| (self) => self.root
+
+///|
+pub extern "js" fn SkeletonHelper::bones(
+  self : SkeletonHelper,
+) -> FixedArray[Bone] =
+  #| (self) => self.bones.slice()
+
+///|
 pub extern "js" fn SkeletonHelper::cast_shadow(self : SkeletonHelper) -> Bool =
   #| (self) => self.castShadow
 

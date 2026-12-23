@@ -64,6 +64,19 @@ pub extern "js" fn CatmullRomCurve3::set_points(
   #| (self, points) => { self.points = points.slice(); self.updateArcLengths(); }
 
 ///|
+pub extern "js" fn CatmullRomCurve3::curve_type(
+  self : CatmullRomCurve3,
+) -> CatmullRomType =
+  #| (self) => ["centripetal","chordal","catmullrom"].indexOf(self.curveType)
+
+///|
+pub extern "js" fn CatmullRomCurve3::set_curve_type(
+  self : CatmullRomCurve3,
+  value : CatmullRomType,
+) -> Unit =
+  #| (self, value) => { self.curveType = ["centripetal","chordal","catmullrom"][value]; }
+
+///|
 extern "js" fn CatmullRomCurve3::ffi_get_point(
   self : CatmullRomCurve3,
   t : Double,
@@ -168,3 +181,7 @@ pub extern "js" fn CatmullRomCurve3::compute_frenet_frames(
   closed : Bool,
 ) -> FrenetFrames =
   #| (self, segments, closed) => self.computeFrenetFrames(segments, closed)
+
+///|
+pub extern "js" fn CatmullRomCurve3::kind(self : CatmullRomCurve3) -> String =
+  #| (self) => self.type

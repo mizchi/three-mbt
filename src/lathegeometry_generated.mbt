@@ -195,3 +195,7 @@ pub extern "js" fn LatheGeometry::center(
 ///|
 pub extern "js" fn LatheGeometry::dispose(self : LatheGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn LatheGeometry::kind(self : LatheGeometry) -> String =
+  #| (self) => self.type

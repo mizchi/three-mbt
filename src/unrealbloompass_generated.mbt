@@ -48,3 +48,15 @@ pub extern "js" fn UnrealBloomPass::set_threshold(
   value : Double,
 ) -> Unit =
   #| (self, value) => { self.threshold = value; }
+
+///|
+pub extern "js" fn UnrealBloomPass::resolution(
+  self : UnrealBloomPass,
+) -> Vector2 =
+  #| (self) => self.resolution
+
+///|
+pub extern "js" fn UnrealBloomPass::clear_color(
+  self : UnrealBloomPass,
+) -> Color =
+  #| (self) => self.clearColor

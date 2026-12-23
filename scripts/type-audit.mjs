@@ -13,6 +13,8 @@ const coverage = bindingCoverage(bindings);
 // Handwritten typed wrappers; generated forwarding is discovered automatically.
 const wrappers={
  SkeletonUtils:{clone:['clone_skinned']},
+ RectAreaLightUniformsLib:{'static init':['init_area_lights']},
+ SceneUtils:{reduceVertices:['reduce_vertices']},
  Object3D:{parent:['parent'],getObjectByName:['get_object_by_name'],clone:['clone']},
  Euler:{constructor:['Euler'],order:['order'],set:['set'],reorder:['reorder'],setFromVector3:['set_from_vector3']},
  Quaternion:{constructor:['Quaternion','from_xyzw']},
@@ -28,7 +30,7 @@ const wrappers={
 };
 for(const [name,items] of Object.entries(wrappers)) { const entry=coverage.get(name)??new Map();coverage.set(name,entry);for(const [key,bindings] of Object.entries(items))entry.set(key,{kind:'mapped',bindings}); }
 
-for (const [upstream, facade] of [['Curve', 'Curve3'], ['CurvePath', 'CurvePath3'], ['WebGLInfo', 'RendererInfo'], ['WebGLCapabilities', 'RendererCapabilities']]) {
+for (const [upstream, facade] of [['Curve', 'Curve3'], ['CurvePath', 'CurvePath3'], ['WebGLInfo', 'RendererInfo'], ['WebGLCapabilities', 'RendererCapabilities'], ['RenderTarget', 'WebGLRenderTarget']]) {
   if (coverage.has(facade)) coverage.set(upstream, coverage.get(facade));
 }
 const addonNames = new Set();
@@ -107,6 +109,7 @@ const report = {
     {member: 'SkeletonUtils.retargetClip target', declared: 'Object3D | Skeleton', runtime: 'requires target.skeleton', binding: 'SkinnedMesh target; source can be SkinnedMesh or Skeleton'},
     {member: 'RetargetOptions', declared: 'preserveHipPosition', runtime: 'preserveBonePositions', binding: 'preserve_bone_positions controls the actual runtime flag'},
     {member: 'SceneUtils.createMeshesFromMultiMaterialMesh', declared: 'Group', runtime: 'returns the input Mesh for a single material; mutates geometry while merging groups', binding: 'always returns a new Group and preserves input geometry'},
+    {member: 'SceneUtils.detach / attach', declared: 'exported functions', runtime: 'removed; Object3D.attach and removeFromParent replace them', binding: 'not exposed; use Object3D::attach / remove_from_parent'},
     {member: 'Ray.distanceToPlane', declared: 'number', runtime: 'number | null', binding: 'Double?'},
     {member: 'KeyframeTrack.values', declared: 'Float32Array', runtime: 'String and Boolean tracks also inherit KeyframeTrack', binding: 'number_values returns an Option; concrete string/boolean tracks expose typed values'},
     {member: 'BufferGeometryUtils.interleaveAttributes', declared: 'InterleavedBufferAttribute', runtime: 'InterleavedBufferAttribute[] | null', binding: 'FixedArray[InterleavedBufferAttribute]?'},

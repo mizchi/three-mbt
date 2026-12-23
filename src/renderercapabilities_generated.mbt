@@ -45,3 +45,66 @@ pub extern "js" fn RendererCapabilities::precision(
   self : RendererCapabilities,
 ) -> String =
   #| (self) => self.precision
+
+///|
+pub extern "js" fn RendererCapabilities::logarithmic_depth_buffer(
+  self : RendererCapabilities,
+) -> Bool =
+  #| (self) => self.logarithmicDepthBuffer
+
+///|
+pub extern "js" fn RendererCapabilities::reversed_depth_buffer(
+  self : RendererCapabilities,
+) -> Bool =
+  #| (self) => self.reversedDepthBuffer
+
+///|
+pub extern "js" fn RendererCapabilities::max_vertex_textures(
+  self : RendererCapabilities,
+) -> Int32 =
+  #| (self) => self.maxVertexTextures
+
+///|
+pub extern "js" fn RendererCapabilities::max_vertex_uniforms(
+  self : RendererCapabilities,
+) -> Int32 =
+  #| (self) => self.maxVertexUniforms
+
+///|
+pub extern "js" fn RendererCapabilities::max_varyings(
+  self : RendererCapabilities,
+) -> Int32 =
+  #| (self) => self.maxVaryings
+
+///|
+pub extern "js" fn RendererCapabilities::max_fragment_uniforms(
+  self : RendererCapabilities,
+) -> Int32 =
+  #| (self) => self.maxFragmentUniforms
+
+///|
+pub extern "js" fn RendererCapabilities::samples(
+  self : RendererCapabilities,
+) -> Int32 =
+  #| (self) => self.samples
+
+///|
+pub extern "js" fn RendererCapabilities::get_max_precision(
+  self : RendererCapabilities,
+  precision : String,
+) -> String =
+  #| (self, precision) => self.getMaxPrecision(precision)
+
+///|
+pub extern "js" fn RendererCapabilities::texture_format_readable(
+  self : RendererCapabilities,
+  format : TextureFormat,
+) -> Bool =
+  #| (self, format) => self.textureFormatReadable(format)
+
+///|
+pub extern "js" fn RendererCapabilities::texture_type_readable(
+  self : RendererCapabilities,
+  data_type : TextureDataType,
+) -> Bool =
+  #| (self, data_type) => self.textureTypeReadable(data_type)

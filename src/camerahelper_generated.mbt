@@ -16,6 +16,25 @@ pub extern "js" fn CameraHelper::dispose(self : CameraHelper) -> Unit =
   #| (self) => self.dispose()
 
 ///|
+pub extern "js" fn CameraHelper::camera(self : CameraHelper) -> Camera =
+  #| (self) => self.camera
+
+///|
+pub extern "js" fn CameraHelper::update(self : CameraHelper) -> Unit =
+  #| (self) => self.update()
+
+///|
+pub extern "js" fn CameraHelper::set_colors(
+  self : CameraHelper,
+  frustum : Color,
+  cone : Color,
+  up : Color,
+  target : Color,
+  cross : Color,
+) -> Unit =
+  #| (self, frustum, cone, up, target, cross) => self.setColors(frustum, cone, up, target, cross)
+
+///|
 pub extern "js" fn CameraHelper::cast_shadow(self : CameraHelper) -> Bool =
   #| (self) => self.castShadow
 

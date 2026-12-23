@@ -182,3 +182,9 @@ pub extern "js" fn TetrahedronGeometry::dispose(
   self : TetrahedronGeometry,
 ) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn TetrahedronGeometry::kind(
+  self : TetrahedronGeometry,
+) -> String =
+  #| (self) => self.type

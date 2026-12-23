@@ -314,3 +314,124 @@ pub extern "js" fn Texture::rgba_mipmaps(
   self : Texture,
 ) -> FixedArray[TextureMipLevel] =
   #| (self) => self.mipmaps.filter(m=>m.data instanceof Uint8Array).map(m=>({data:m.data.slice(),width:m.width,height:m.height}))
+
+///|
+pub extern "js" fn Texture::id(self : Texture) -> Int32 =
+  #| (self) => self.id
+
+///|
+pub extern "js" fn Texture::version(self : Texture) -> Int32 =
+  #| (self) => self.version
+
+///|
+pub extern "js" fn Texture::pmrem_version(self : Texture) -> Int32 =
+  #| (self) => self.pmremVersion
+
+///|
+pub extern "js" fn Texture::width(self : Texture) -> Int32 =
+  #| (self) => self.width
+
+///|
+pub extern "js" fn Texture::height(self : Texture) -> Int32 =
+  #| (self) => self.height
+
+///|
+pub extern "js" fn Texture::depth(self : Texture) -> Int32 =
+  #| (self) => self.depth
+
+///|
+pub extern "js" fn Texture::data_type(self : Texture) -> TextureDataType =
+  #| (self) => self.type
+
+///|
+pub extern "js" fn Texture::set_data_type(
+  self : Texture,
+  value : TextureDataType,
+) -> Unit =
+  #| (self, value) => { self.type = value; }
+
+///|
+pub extern "js" fn Texture::premultiply_alpha(self : Texture) -> Bool =
+  #| (self) => self.premultiplyAlpha
+
+///|
+pub extern "js" fn Texture::set_premultiply_alpha(
+  self : Texture,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.premultiplyAlpha = value; }
+
+///|
+pub extern "js" fn Texture::normalized(self : Texture) -> Bool =
+  #| (self) => self.normalized
+
+///|
+pub extern "js" fn Texture::set_normalized(
+  self : Texture,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.normalized = value; }
+
+///|
+extern "js" fn Texture::ffi_internal_format(self : Texture) -> Nullable[String] =
+  #| (self) => self.internalFormat
+
+///|
+pub fn Texture::internal_format(self : Texture) -> String? {
+  self.ffi_internal_format().to_option()
+}
+
+///|
+extern "js" fn Texture::ffi_set_internal_format(
+  self : Texture,
+  value : Nullable[String],
+) -> Unit =
+  #| (self, value) => { self.internalFormat = value; }
+
+///|
+pub fn Texture::set_internal_format(self : Texture, value : String?) -> Unit {
+  self.ffi_set_internal_format(Nullable::from_option(value))
+}
+
+///|
+pub extern "js" fn Texture::is_render_target_texture(self : Texture) -> Bool =
+  #| (self) => self.isRenderTargetTexture
+
+///|
+pub extern "js" fn Texture::is_array_texture(self : Texture) -> Bool =
+  #| (self) => self.isArrayTexture
+
+///|
+extern "js" fn Texture::ffi_render_target(
+  self : Texture,
+) -> Nullable[WebGLRenderTarget] =
+  #| (self) => self.renderTarget
+
+///|
+pub fn Texture::render_target(self : Texture) -> WebGLRenderTarget? {
+  self.ffi_render_target().to_option()
+}
+
+///|
+pub extern "js" fn Texture::mark_needs_pmrem_update(self : Texture) -> Unit =
+  #| (self) => { self.needsPMREMUpdate = true; }
+
+///|
+/// Runs after each upload to the GPU.
+pub extern "js" fn Texture::set_on_update(
+  self : Texture,
+  callback : (Texture) -> Unit,
+) -> Unit =
+  #| (self, callback) => { self.onUpdate = callback; }
+
+///|
+pub extern "js" fn Texture::clear_on_update(self : Texture) -> Unit =
+  #| (self) => { self.onUpdate = null; }
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn Texture::default_anisotropy() -> Int32 = "Texture_default_anisotropy"
+
+///|
+#module("@mizchi/three-mbt/statics")
+pub extern "js" fn Texture::set_default_anisotropy(value : Int32) -> Unit = "Texture_set_default_anisotropy"

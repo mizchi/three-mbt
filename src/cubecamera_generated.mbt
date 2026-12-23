@@ -24,6 +24,55 @@ pub extern "js" fn CubeCamera::update(
   #| (self, renderer, scene) => self.update(renderer, scene)
 
 ///|
+pub extern "js" fn CubeCamera::render_target(
+  self : CubeCamera,
+) -> WebGLCubeRenderTarget =
+  #| (self) => self.renderTarget
+
+///|
+pub extern "js" fn CubeCamera::active_mipmap_level(self : CubeCamera) -> Int32 =
+  #| (self) => self.activeMipmapLevel
+
+///|
+pub extern "js" fn CubeCamera::set_active_mipmap_level(
+  self : CubeCamera,
+  value : Int32,
+) -> Unit =
+  #| (self, value) => { self.activeMipmapLevel = value; }
+
+///|
+extern "js" fn CubeCamera::ffi_coordinate_system(
+  self : CubeCamera,
+) -> Nullable[CoordinateSystem] =
+  #| (self) => self.coordinateSystem
+
+///|
+pub fn CubeCamera::coordinate_system(self : CubeCamera) -> CoordinateSystem? {
+  self.ffi_coordinate_system().to_option()
+}
+
+///|
+extern "js" fn CubeCamera::ffi_set_coordinate_system(
+  self : CubeCamera,
+  value : Nullable[CoordinateSystem],
+) -> Unit =
+  #| (self, value) => { self.coordinateSystem = value; }
+
+///|
+pub fn CubeCamera::set_coordinate_system(
+  self : CubeCamera,
+  value : CoordinateSystem?,
+) -> Unit {
+  self.ffi_set_coordinate_system(Nullable::from_option(value))
+}
+
+///|
+pub extern "js" fn CubeCamera::update_coordinate_system(
+  self : CubeCamera,
+) -> Unit =
+  #| (self) => self.updateCoordinateSystem()
+
+///|
 pub extern "js" fn CubeCamera::cast_shadow(self : CubeCamera) -> Bool =
   #| (self) => self.castShadow
 

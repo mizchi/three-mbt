@@ -193,3 +193,7 @@ pub extern "js" fn ShapeGeometry::center(
 ///|
 pub extern "js" fn ShapeGeometry::dispose(self : ShapeGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn ShapeGeometry::kind(self : ShapeGeometry) -> String =
+  #| (self) => self.type

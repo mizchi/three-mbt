@@ -172,3 +172,9 @@ pub extern "js" fn QuadraticBezierCurve3::compute_frenet_frames(
   closed : Bool,
 ) -> FrenetFrames =
   #| (self, segments, closed) => self.computeFrenetFrames(segments, closed)
+
+///|
+pub extern "js" fn QuadraticBezierCurve3::kind(
+  self : QuadraticBezierCurve3,
+) -> String =
+  #| (self) => self.type

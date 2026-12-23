@@ -187,3 +187,7 @@ pub extern "js" fn LoftGeometry::center(self : LoftGeometry) -> BufferGeometry =
 ///|
 pub extern "js" fn LoftGeometry::dispose(self : LoftGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn LoftGeometry::kind(self : LoftGeometry) -> String =
+  #| (self) => self.type

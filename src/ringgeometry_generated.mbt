@@ -201,3 +201,7 @@ pub extern "js" fn RingGeometry::center(self : RingGeometry) -> BufferGeometry =
 ///|
 pub extern "js" fn RingGeometry::dispose(self : RingGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn RingGeometry::kind(self : RingGeometry) -> String =
+  #| (self) => self.type

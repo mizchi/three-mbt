@@ -674,3 +674,29 @@ pub extern "js" fn Material::set_on_before_render(
 ///|
 pub extern "js" fn Material::clear_on_before_render(self : Material) -> Unit =
   #| (self) => { self.onBeforeRender = () => {}; }
+
+///|
+extern "js" fn Material::ffi_precision(
+  self : Material,
+) -> Nullable[ShaderPrecision] =
+  #| (self) => { const index = ["highp","mediump","lowp"].indexOf(self.precision); return index < 0 ? null : index; }
+
+///|
+pub fn Material::precision(self : Material) -> ShaderPrecision? {
+  self.ffi_precision().to_option()
+}
+
+///|
+extern "js" fn Material::ffi_set_precision(
+  self : Material,
+  value : Nullable[ShaderPrecision],
+) -> Unit =
+  #| (self, value) => { self.precision = value == null ? null : ["highp","mediump","lowp"][value]; }
+
+///|
+pub fn Material::set_precision(
+  self : Material,
+  value : ShaderPrecision?,
+) -> Unit {
+  self.ffi_set_precision(Nullable::from_option(value))
+}

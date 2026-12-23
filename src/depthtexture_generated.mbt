@@ -13,3 +13,57 @@ pub extern "js" fn DepthTexture::DepthTexture(
 
 ///|
 pub fn DepthTexture::as_texture(self : DepthTexture) -> Texture = "%identity"
+
+///|
+pub extern "js" fn DepthTexture::format(
+  self : DepthTexture,
+) -> DepthTextureFormat =
+  #| (self) => self.format
+
+///|
+pub extern "js" fn DepthTexture::set_format(
+  self : DepthTexture,
+  value : DepthTextureFormat,
+) -> Unit =
+  #| (self, value) => { self.format = value; }
+
+///|
+pub extern "js" fn DepthTexture::data_type(
+  self : DepthTexture,
+) -> TextureDataType =
+  #| (self) => self.type
+
+///|
+pub extern "js" fn DepthTexture::set_data_type(
+  self : DepthTexture,
+  value : TextureDataType,
+) -> Unit =
+  #| (self, value) => { self.type = value; }
+
+///|
+extern "js" fn DepthTexture::ffi_compare_function(
+  self : DepthTexture,
+) -> Nullable[TextureComparison] =
+  #| (self) => self.compareFunction
+
+///|
+pub fn DepthTexture::compare_function(
+  self : DepthTexture,
+) -> TextureComparison? {
+  self.ffi_compare_function().to_option()
+}
+
+///|
+extern "js" fn DepthTexture::ffi_set_compare_function(
+  self : DepthTexture,
+  value : Nullable[TextureComparison],
+) -> Unit =
+  #| (self, value) => { self.compareFunction = value; }
+
+///|
+pub fn DepthTexture::set_compare_function(
+  self : DepthTexture,
+  value : TextureComparison?,
+) -> Unit {
+  self.ffi_set_compare_function(Nullable::from_option(value))
+}

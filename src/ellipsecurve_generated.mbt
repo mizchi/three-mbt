@@ -203,3 +203,7 @@ pub extern "js" fn EllipseCurve::update_arc_lengths(
   self : EllipseCurve,
 ) -> Unit =
   #| (self) => self.updateArcLengths()
+
+///|
+pub extern "js" fn EllipseCurve::kind(self : EllipseCurve) -> String =
+  #| (self) => self.type

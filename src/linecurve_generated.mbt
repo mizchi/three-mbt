@@ -134,3 +134,7 @@ pub extern "js" fn LineCurve::get_length(self : LineCurve) -> Double =
 ///|
 pub extern "js" fn LineCurve::update_arc_lengths(self : LineCurve) -> Unit =
   #| (self) => self.updateArcLengths()
+
+///|
+pub extern "js" fn LineCurve::kind(self : LineCurve) -> String =
+  #| (self) => self.type

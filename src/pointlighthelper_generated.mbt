@@ -23,6 +23,38 @@ pub extern "js" fn PointLightHelper::dispose(self : PointLightHelper) -> Unit =
   #| (self) => self.dispose()
 
 ///|
+pub extern "js" fn PointLightHelper::light(
+  self : PointLightHelper,
+) -> PointLight =
+  #| (self) => self.light
+
+///|
+extern "js" fn PointLightHelper::ffi_color(
+  self : PointLightHelper,
+) -> Nullable[Color] =
+  #| (self) => self.color
+
+///|
+pub fn PointLightHelper::color(self : PointLightHelper) -> Color? {
+  self.ffi_color().to_option()
+}
+
+///|
+extern "js" fn PointLightHelper::ffi_set_color(
+  self : PointLightHelper,
+  value : Nullable[Color],
+) -> Unit =
+  #| (self, value) => { self.color = value ?? undefined; self.update(); }
+
+///|
+pub fn PointLightHelper::set_color(
+  self : PointLightHelper,
+  value : Color?,
+) -> Unit {
+  self.ffi_set_color(Nullable::from_option(value))
+}
+
+///|
 pub extern "js" fn PointLightHelper::cast_shadow(
   self : PointLightHelper,
 ) -> Bool =

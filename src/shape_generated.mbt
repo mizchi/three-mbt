@@ -214,3 +214,7 @@ pub extern "js" fn Shape::get_length(self : Shape) -> Double =
 ///|
 pub extern "js" fn Shape::update_arc_lengths(self : Shape) -> Unit =
   #| (self) => self.updateArcLengths()
+
+///|
+pub extern "js" fn Shape::kind(self : Shape) -> String =
+  #| (self) => self.type

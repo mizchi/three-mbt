@@ -100,6 +100,58 @@ pub extern "js" fn InstancedMesh::get_morph_at(
   #| (self, index, mesh) => self.getMorphAt(index, mesh)
 
 ///|
+pub extern "js" fn InstancedMesh::instance_matrix(
+  self : InstancedMesh,
+) -> InstancedBufferAttribute =
+  #| (self) => self.instanceMatrix
+
+///|
+extern "js" fn InstancedMesh::ffi_instance_color(
+  self : InstancedMesh,
+) -> Nullable[InstancedBufferAttribute] =
+  #| (self) => self.instanceColor
+
+///|
+pub fn InstancedMesh::instance_color(
+  self : InstancedMesh,
+) -> InstancedBufferAttribute? {
+  self.ffi_instance_color().to_option()
+}
+
+///|
+extern "js" fn InstancedMesh::ffi_bounding_box(
+  self : InstancedMesh,
+) -> Nullable[Box3] =
+  #| (self) => self.boundingBox
+
+///|
+pub fn InstancedMesh::bounding_box(self : InstancedMesh) -> Box3? {
+  self.ffi_bounding_box().to_option()
+}
+
+///|
+extern "js" fn InstancedMesh::ffi_bounding_sphere(
+  self : InstancedMesh,
+) -> Nullable[Sphere] =
+  #| (self) => self.boundingSphere
+
+///|
+pub fn InstancedMesh::bounding_sphere(self : InstancedMesh) -> Sphere? {
+  self.ffi_bounding_sphere().to_option()
+}
+
+///|
+extern "js" fn InstancedMesh::ffi_morph_texture(
+  self : InstancedMesh,
+) -> Nullable[DataTexture] =
+  #| (self) => self.morphTexture
+
+///|
+pub fn InstancedMesh::morph_texture(self : InstancedMesh) -> DataTexture? {
+  self.ffi_morph_texture().to_option()
+}
+
+///|
 pub extern "js" fn InstancedMesh::cast_shadow(self : InstancedMesh) -> Bool =
   #| (self) => self.castShadow
 

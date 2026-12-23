@@ -24,3 +24,108 @@ pub extern "js" fn RenderPass::set_clear_depth(
   value : Bool,
 ) -> Unit =
   #| (self, value) => { self.clearDepth = value; }
+
+///|
+pub extern "js" fn RenderPass::scene(self : RenderPass) -> Scene =
+  #| (self) => self.scene
+
+///|
+pub extern "js" fn RenderPass::set_scene(
+  self : RenderPass,
+  value : Scene,
+) -> Unit =
+  #| (self, value) => { self.scene = value; }
+
+///|
+pub extern "js" fn RenderPass::camera(self : RenderPass) -> Camera =
+  #| (self) => self.camera
+
+///|
+pub extern "js" fn RenderPass::set_camera(
+  self : RenderPass,
+  value : Camera,
+) -> Unit =
+  #| (self, value) => { self.camera = value; }
+
+///|
+pub extern "js" fn RenderPass::clear(self : RenderPass) -> Bool =
+  #| (self) => self.clear
+
+///|
+pub extern "js" fn RenderPass::set_clear(
+  self : RenderPass,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.clear = value; }
+
+///|
+extern "js" fn RenderPass::ffi_override_material(
+  self : RenderPass,
+) -> Nullable[Material] =
+  #| (self) => self.overrideMaterial
+
+///|
+pub fn RenderPass::override_material(self : RenderPass) -> Material? {
+  self.ffi_override_material().to_option()
+}
+
+///|
+extern "js" fn RenderPass::ffi_set_override_material(
+  self : RenderPass,
+  value : Nullable[Material],
+) -> Unit =
+  #| (self, value) => { self.overrideMaterial = value; }
+
+///|
+pub fn RenderPass::set_override_material(
+  self : RenderPass,
+  value : Material?,
+) -> Unit {
+  self.ffi_set_override_material(Nullable::from_option(value))
+}
+
+///|
+extern "js" fn RenderPass::ffi_clear_color(
+  self : RenderPass,
+) -> Nullable[Color] =
+  #| (self) => self.clearColor
+
+///|
+pub fn RenderPass::clear_color(self : RenderPass) -> Color? {
+  self.ffi_clear_color().to_option()
+}
+
+///|
+extern "js" fn RenderPass::ffi_set_clear_color(
+  self : RenderPass,
+  value : Nullable[Color],
+) -> Unit =
+  #| (self, value) => { self.clearColor = value; }
+
+///|
+pub fn RenderPass::set_clear_color(self : RenderPass, value : Color?) -> Unit {
+  self.ffi_set_clear_color(Nullable::from_option(value))
+}
+
+///|
+extern "js" fn RenderPass::ffi_clear_alpha(
+  self : RenderPass,
+) -> Nullable[Double] =
+  #| (self) => self.clearAlpha
+
+///|
+pub fn RenderPass::clear_alpha(self : RenderPass) -> Double? {
+  self.ffi_clear_alpha().to_option()
+}
+
+///|
+extern "js" fn RenderPass::ffi_set_clear_alpha(
+  self : RenderPass,
+  value : Nullable[Double],
+) -> Unit =
+  #| (self, value) => { self.clearAlpha = value; }
+
+///|
+pub fn RenderPass::set_clear_alpha(self : RenderPass, value : Double?) -> Unit {
+  self.ffi_set_clear_alpha(Nullable::from_option(value))
+}

@@ -202,3 +202,7 @@ pub extern "js" fn PlaneGeometry::center(
 ///|
 pub extern "js" fn PlaneGeometry::dispose(self : PlaneGeometry) -> Unit =
   #| (self) => self.dispose()
+
+///|
+pub extern "js" fn PlaneGeometry::kind(self : PlaneGeometry) -> String =
+  #| (self) => self.type

@@ -326,3 +326,72 @@ pub(all) enum GTAOOutput {
   AO = 4
   Denoise = 5
 }
+
+///|
+/// WebGL component type of texture data.
+#derive(Eq, Debug)
+pub(all) enum TextureDataType {
+  UnsignedByte = 1009
+  Byte = 1010
+  Short = 1011
+  UnsignedShort = 1012
+  Int = 1013
+  UnsignedInt = 1014
+  Float = 1015
+  HalfFloat = 1016
+  UnsignedShort4444 = 1017
+  UnsignedShort5551 = 1018
+  UnsignedInt248 = 1020
+  UnsignedInt5999 = 35902
+  UnsignedInt101111 = 35899
+}
+
+///|
+#derive(Eq, Debug)
+pub(all) enum DepthTextureFormat {
+  Depth = 1026
+  DepthStencil = 1027
+}
+
+///|
+/// Depth comparison used when sampling a depth texture as a shadow sampler.
+#derive(Eq, Debug)
+pub(all) enum TextureComparison {
+  Never = 512
+  Less = 513
+  Equal = 514
+  LessEqual = 515
+  Greater = 516
+  NotEqual = 517
+  GreaterEqual = 518
+  Always = 519
+}
+
+///|
+#derive(Eq, Debug)
+pub(all) enum ShaderPrecision {
+  HighP
+  MediumP
+  LowP
+}
+
+///|
+/// Attached meshes share world space with their skeleton. Detached meshes keep
+/// bind_matrix, which allows several meshes to share one skeleton.
+#derive(Eq, Debug)
+pub(all) enum SkinBindMode {
+  Attached
+  Detached
+}
+
+///|
+/// Axis sequences for classic (proper) Euler angles.
+#derive(Eq, Debug)
+pub(all) enum ProperEulerOrder {
+  XYX
+  YZY
+  ZXZ
+  XZX
+  YXY
+  ZYZ
+}

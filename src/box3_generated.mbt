@@ -206,3 +206,39 @@ pub fn Box3::to_json_string(self : Box3) -> String raise SerializationError {
     Err(message) => raise SerializationError(message)
   }
 }
+
+///|
+extern "js" fn Box3::ffi_from_json(
+  self : Box3,
+  json : String,
+) -> JsResult[Box3] =
+  #| (self, json) => { try { return { ok: true, value: (() => self.fromJSON(JSON.parse(json)))() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+pub fn Box3::from_json(
+  self : Box3,
+  json : Json,
+) -> Box3 raise SerializationError {
+  match self.ffi_from_json(json.stringify()).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}
+
+///|
+extern "js" fn Box3::ffi_from_json_string(
+  self : Box3,
+  text : String,
+) -> JsResult[Box3] =
+  #| (self, text) => { try { return { ok: true, value: (() => self.fromJSON(JSON.parse(text)))() }; } catch (error) { return { ok: false, error: String(error) }; } }
+
+///|
+pub fn Box3::from_json_string(
+  self : Box3,
+  text : String,
+) -> Box3 raise SerializationError {
+  match self.ffi_from_json_string(text).into_result() {
+    Ok(value) => value
+    Err(message) => raise SerializationError(message)
+  }
+}

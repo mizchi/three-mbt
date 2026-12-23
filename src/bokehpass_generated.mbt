@@ -53,3 +53,25 @@ pub extern "js" fn BokehPass::set_max_blur(
   value : Double,
 ) -> Unit =
   #| (self, value) => { self.uniforms.maxblur.value=value; }
+
+///|
+pub extern "js" fn BokehPass::scene(self : BokehPass) -> Scene =
+  #| (self) => self.scene
+
+///|
+pub extern "js" fn BokehPass::set_scene(
+  self : BokehPass,
+  value : Scene,
+) -> Unit =
+  #| (self, value) => { self.scene = value; }
+
+///|
+pub extern "js" fn BokehPass::camera(self : BokehPass) -> PerspectiveCamera =
+  #| (self) => self.camera
+
+///|
+pub extern "js" fn BokehPass::set_camera(
+  self : BokehPass,
+  value : PerspectiveCamera,
+) -> Unit =
+  #| (self, value) => { self.camera = value; }

@@ -109,3 +109,71 @@ pub fn WebGLRenderTarget::set_depth_texture(
 ) -> Unit {
   self.ffi_set_depth_texture(Nullable::from_option(value))
 }
+
+///|
+pub extern "js" fn WebGLRenderTarget::depth(self : WebGLRenderTarget) -> Int32 =
+  #| (self) => self.depth
+
+///|
+pub extern "js" fn WebGLRenderTarget::scissor(
+  self : WebGLRenderTarget,
+) -> Vector4 =
+  #| (self) => self.scissor
+
+///|
+pub extern "js" fn WebGLRenderTarget::viewport(
+  self : WebGLRenderTarget,
+) -> Vector4 =
+  #| (self) => self.viewport
+
+///|
+pub extern "js" fn WebGLRenderTarget::scissor_test(
+  self : WebGLRenderTarget,
+) -> Bool =
+  #| (self) => self.scissorTest
+
+///|
+pub extern "js" fn WebGLRenderTarget::set_scissor_test(
+  self : WebGLRenderTarget,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.scissorTest = value; }
+
+///|
+pub extern "js" fn WebGLRenderTarget::resolve_depth_buffer(
+  self : WebGLRenderTarget,
+) -> Bool =
+  #| (self) => self.resolveDepthBuffer
+
+///|
+pub extern "js" fn WebGLRenderTarget::set_resolve_depth_buffer(
+  self : WebGLRenderTarget,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.resolveDepthBuffer = value; }
+
+///|
+pub extern "js" fn WebGLRenderTarget::resolve_stencil_buffer(
+  self : WebGLRenderTarget,
+) -> Bool =
+  #| (self) => self.resolveStencilBuffer
+
+///|
+pub extern "js" fn WebGLRenderTarget::set_resolve_stencil_buffer(
+  self : WebGLRenderTarget,
+  value : Bool,
+) -> Unit =
+  #| (self, value) => { self.resolveStencilBuffer = value; }
+
+///|
+pub extern "js" fn WebGLRenderTarget::clone(
+  self : WebGLRenderTarget,
+) -> WebGLRenderTarget =
+  #| (self) => self.clone()
+
+///|
+pub extern "js" fn WebGLRenderTarget::copy(
+  self : WebGLRenderTarget,
+  source : WebGLRenderTarget,
+) -> WebGLRenderTarget =
+  #| (self, source) => self.copy(source)

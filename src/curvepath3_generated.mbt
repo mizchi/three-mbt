@@ -218,3 +218,7 @@ pub extern "js" fn CurvePath3::compute_frenet_frames(
   closed : Bool,
 ) -> FrenetFrames =
   #| (self, segments, closed) => self.computeFrenetFrames(segments, closed)
+
+///|
+pub extern "js" fn CurvePath3::kind(self : CurvePath3) -> String =
+  #| (self) => self.type

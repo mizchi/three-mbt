@@ -95,7 +95,7 @@ the companion's export map in both development and production.
 
 | Area | Supported types |
 | --- | --- |
-| Math | `Vector2/3/4`, `Euler`, `Quaternion`, `Matrix2/3/4`, `Color`, `ColorHSL`, `Box2/3`, `Line3`, `Triangle`, `Sphere`, `Plane`, `Ray`, `Frustum`, `Spherical`, `Cylindrical`, `SphericalHarmonics3` |
+| Math | `Vector2/3/4`, `Euler`, `Quaternion`, `Matrix2/3/4`, `Color`, `ColorHSL`, `Box2/3`, `Line3`, `Triangle`, `Sphere`, `Plane`, `Ray`, `Frustum`, `FrustumArray`, `Spherical`, `Cylindrical`, `SphericalHarmonics3` |
 | Scene graph | `Object3D`, `Group`, `Scene`, `Layers`, `UserData`, `EventSubscription`, `LOD` |
 | Cameras | `Camera`, `PerspectiveCamera`, `OrthographicCamera`, `CubeCamera`, `ArrayCamera`, `StereoCamera`, `CameraView` |
 | Geometry | `BufferGeometry`, `BufferAttribute`, and the `Box`, `Plane`, `Sphere`, `Cylinder`, `Cone`, `Torus`, `TorusKnot`, `Circle`, `Ring`, `Icosahedron`, `Capsule`, `Edges`, `Wireframe`, `Polyhedron`, `Tetrahedron`, `Octahedron`, `Dodecahedron` Geometry classes |
@@ -103,9 +103,9 @@ the companion's export map in both development and production.
 | Objects | `Mesh`, `SkinnedMesh`, `Bone`, `Skeleton`, `InstancedMesh`, `BatchedMesh`, `Line2`, `LineGeometry`, `LineMaterial`, `Line`, `LineSegments`, `LineLoop`, `Points`, `Sprite` |
 | Lights and environment | `AmbientLight`, `DirectionalLight`, `PointLight`, `SpotLight`, `HemisphereLight`, `RectAreaLight`, `LightProbe`, `LightShadow`, `Fog`, `FogExp2`, `PMREMGenerator` |
 | Textures and rendering | `Texture`, `DataTexture`, `CanvasTexture`, `CubeTexture`, `DepthTexture`, `Data3DTexture`, `DataArrayTexture`, `Video`, `VideoTexture`, `WebGLRenderer`, `WebGLRenderTarget`, `WebGLCubeRenderTarget`, `RendererInfo`, `RendererCapabilities`, `Canvas` |
-| Loaders | `ObjectLoader`, `BufferGeometryLoader`, `MaterialLoader`, `AnimationLoader`, `FileLoader`, `Loader`, `RequestHeaders`, `TextureDictionary`, `GLTFLoader`, `GLTF`, `TextureLoader`, `CubeTextureLoader`, `HDRLoader`, `EXRLoader`, `LoadingManager`, `DRACOLoader`, `KTX2Loader`, Meshopt decoder integration |
-| Animation | `AnimationMixer`, `AnimationClip`, `AnimationAction`, `Number/Vector/Quaternion/Color/Boolean/StringKeyframeTrack`, `AnimationObjectGroup`, `clone_skinned` |
-| Controls and helpers | `Raycaster`, `Intersection`, `OrbitControls`, `MapControls`, `TransformControls`, `PointerLockControls`, `Timer`, `Axes/Grid/Box/CameraHelper`, `ArrowHelper`, `SkeletonHelper`, `Box3Helper`, `PlaneHelper`, light helpers |
+| Loaders | `ObjectLoader`, `BufferGeometryLoader`, `MaterialLoader`, `AnimationLoader`, `FileLoader`, `Loader`, `RequestHeaders`, `TextureDictionary`, `GLTFLoader`, `GLTF`, `TextureLoader`, `CubeTextureLoader`, `HDRLoader`, `EXRLoader`, `LoadingManager`, `DRACOLoader`, `KTX2Loader`, `LoaderUtils`, Meshopt decoder integration |
+| Animation | `AnimationMixer`, `AnimationClip`, `AnimationAction`, `Number/Vector/Quaternion/Color/Boolean/StringKeyframeTrack`, `AnimationObjectGroup`, `PropertyBinding`, `TrackName`, `clone_skinned` |
+| Controls and helpers | `Raycaster`, `Intersection`, `OrbitControls`, `MapControls`, `TransformControls`, `PointerLockControls`, `Timer`, `Axes/Grid/PolarGrid/Box/CameraHelper`, `ArrowHelper`, `SkeletonHelper`, `Box3Helper`, `PlaneHelper`, light helpers |
 | Post-processing | `EffectComposer`, `Pass`, `RenderPass`, `OutputPass`, `UnrealBloomPass`, `OutlinePass` |
 | Dynamic geometry | `PackedBufferAttribute`, signed/unsigned integer and half-float buffer attributes, `InstancedInterleavedBuffer`, `InstancedBufferGeometry`, `InstancedBufferAttribute`, `InterleavedBuffer`, `InterleavedBufferAttribute`, geometry merge/weld utilities |
 | Curves and shapes | `Curve2/3`, `CurvePath2/3`, Line / Quadratic / Cubic Bezier curves, `CatmullRomCurve3`, `SplineCurve`, `EllipseCurve`, `Path`, `Shape`, `ShapeGeometry`, `ExtrudeGeometry`, `TubeGeometry`, `LatheGeometry` |
@@ -771,6 +771,10 @@ render statistics through `info()`, and GPU limits through `capabilities()`.
 `read_render_target_pixels_async(...)` are MoonBit async functions that raise `RenderError` on rejection.
 Pixel reads currently accept RGBA8 targets and a `Bytes` buffer of at least `width * height * 4` bytes.
 Shader compilation diagnostics still follow three.js; a resolved promise alone does not prove that a shader is valid.
+
+`set_auto_clear_color` / `set_auto_clear_depth` / `set_auto_clear_stencil` control what each render clears.
+`set_opaque_sort` and `set_transparent_sort` replace the draw order with a comparison of two `RenderItem` values,
+and `Scene::set_override_material` draws the whole scene with one material.
 
 ```moonbit
 let target = @three.WebGLRenderTarget(800, 600)

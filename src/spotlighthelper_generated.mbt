@@ -22,6 +22,36 @@ pub extern "js" fn SpotLightHelper::dispose(self : SpotLightHelper) -> Unit =
   #| (self) => self.dispose()
 
 ///|
+pub extern "js" fn SpotLightHelper::light(self : SpotLightHelper) -> SpotLight =
+  #| (self) => self.light
+
+///|
+extern "js" fn SpotLightHelper::ffi_color(
+  self : SpotLightHelper,
+) -> Nullable[Color] =
+  #| (self) => self.color
+
+///|
+pub fn SpotLightHelper::color(self : SpotLightHelper) -> Color? {
+  self.ffi_color().to_option()
+}
+
+///|
+extern "js" fn SpotLightHelper::ffi_set_color(
+  self : SpotLightHelper,
+  value : Nullable[Color],
+) -> Unit =
+  #| (self, value) => { self.color = value ?? undefined; self.update(); }
+
+///|
+pub fn SpotLightHelper::set_color(
+  self : SpotLightHelper,
+  value : Color?,
+) -> Unit {
+  self.ffi_set_color(Nullable::from_option(value))
+}
+
+///|
 pub extern "js" fn SpotLightHelper::cast_shadow(self : SpotLightHelper) -> Bool =
   #| (self) => self.castShadow
 

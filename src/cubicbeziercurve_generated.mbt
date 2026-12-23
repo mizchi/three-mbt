@@ -170,3 +170,7 @@ pub extern "js" fn CubicBezierCurve::update_arc_lengths(
   self : CubicBezierCurve,
 ) -> Unit =
   #| (self) => self.updateArcLengths()
+
+///|
+pub extern "js" fn CubicBezierCurve::kind(self : CubicBezierCurve) -> String =
+  #| (self) => self.type
