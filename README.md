@@ -12,7 +12,7 @@ Constructors are defined as `Type::Type` and called as `@three.Type(...)`.
 Add the MoonBit package to your project:
 
 ```sh
-moon add mizchi/three@0.1.4
+moon add mizchi/three@0.1.5
 ```
 
 The Mooncakes archive includes the JavaScript companion under `js/`, together
@@ -128,6 +128,7 @@ See [`src/pkg.generated.mbti`](src/pkg.generated.mbti) for the public API.
 ## Add-ons
 
 Every `three/addons` module that works with `WebGLRenderer` in a browser has a binding.
+The bindings in this section are available starting with `0.1.5`.
 `docs/type-audit.md` lists the modules without one, with the reason for each.
 
 | Area | Types |
@@ -2216,7 +2217,7 @@ Other projects also need this companion package in addition to the MoonBit depen
 Install the MoonBit package from Mooncakes:
 
 ```sh
-moon add mizchi/three@0.1.4
+moon add mizchi/three@0.1.5
 ```
 
 The companion is included in the same Mooncakes version. Link to the installed
@@ -2234,7 +2235,7 @@ the local library checkout's `js/` directory:
 members = ["three-mbt", "my-app"]
 ```
 
-Add `import { "mizchi/three@0.1.4" }` to the consuming project's `moon.mod` to use the local
+Add `import { "mizchi/three@0.1.5" }` to the consuming project's `moon.mod` to use the local
 implementation from the workspace. In browsers, bundle the generated ESM or configure an import map
 that resolves `@mizchi/three-mbt/constructors`, `@mizchi/three-mbt/loaders`,
 `@mizchi/three-mbt/events`, `@mizchi/three-mbt/controls`, `@mizchi/three-mbt/postprocessing`,
@@ -2248,7 +2249,11 @@ that resolves `@mizchi/three-mbt/constructors`, `@mizchi/three-mbt/loaders`,
 `@mizchi/three-mbt/scene-tools`, `@mizchi/three-mbt/rigging`,
 `@mizchi/three-mbt/asset-extra`, `@mizchi/three-mbt/render-extra`,
 `@mizchi/three-mbt/parametric`, `@mizchi/three-mbt/topology`,
-`@mizchi/three-mbt/csg`,
+`@mizchi/three-mbt/csg`, `@mizchi/three-mbt/core-extra`,
+`@mizchi/three-mbt/addon-controls`, `@mizchi/three-mbt/addon-geometry`,
+`@mizchi/three-mbt/addon-loaders`, `@mizchi/three-mbt/addon-passes`,
+`@mizchi/three-mbt/addon-scene`, `@mizchi/three-mbt/addon-shaders`,
+`@mizchi/three-mbt/addon-views`,
 `@mizchi/three-mbt/gltf-plugins`, `three`, and `three/addons/`.
 
 ## API contracts
