@@ -24,6 +24,7 @@ jobs:
       - name: Check that the public interface files are current
         run: |
           moon info --target js
+          git add --intent-to-add . # Also report files that were never committed.
           git diff --exit-code
       - run: just test-scripts
 
