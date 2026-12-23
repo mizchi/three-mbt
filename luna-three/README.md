@@ -5,7 +5,7 @@
 signals, using `mizchi/three` for the actual objects and GPU resources.
 It runs in Node.js for modeling/export and in a browser for rendering.
 
-This module uses `mizchi/three@0.1.4`, `mizchi/luna@0.25.2` and
+This module uses `mizchi/three@0.1.5`, `mizchi/luna@0.25.2` and
 `mizchi/signals@0.6.6`. Development in this repository's `moon.work` resolves
 the three dependency to the root library.
 There is no additional JavaScript companion or React dependency for this renderer.
@@ -17,8 +17,8 @@ Requires MoonBit with the JavaScript target. Tested with `moonc v1.0.0-rc3`. In 
 MoonBit module, install the packages and register the bundled JS companion:
 
 ```sh
-moon add mizchi/luna_three@0.1.0
-moon add mizchi/three@0.1.4
+moon add mizchi/luna_three@0.1.1
+moon add mizchi/three@0.1.5
 moon add mizchi/luna@0.25.2
 moon add mizchi/signals@0.6.6
 pnpm add three@0.185.1 @mizchi/three-mbt@link:./.mooncakes/mizchi/three/js
@@ -30,7 +30,7 @@ bundler such as Vite; see the [three installation guide](https://github.com/mizc
 
 ## Usage
 
-Add `"mizchi/luna_three@0.1.0"`, `"mizchi/luna@0.25.2"` and
+Add `"mizchi/luna_three@0.1.1"`, `"mizchi/luna@0.25.2"` and
 `"mizchi/signals@0.6.6"` to the consuming module's imports. Import the packages:
 
 ```moonbit
