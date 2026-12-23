@@ -1,0 +1,30 @@
+name: Set up the workspace
+description: Installs Node.js, pnpm, just, the pinned MoonBit toolchain, and the dependencies
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      with:
+        node-version: 24
+        cache: pnpm
+    - name: Install just
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y just
+    - name: Install MoonBit
+      shell: bash
+      env:
+        MOONBIT_INSTALL_VERSION: "1.0.0-rc3%2B59b6157b9"
+      run: |
+        curl -fsSL https://cli.moonbitlang.com/install/unix.sh -o /tmp/install-moonbit.sh
+        bash /tmp/install-moonbit.sh
+        echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+    - name: Install dependencies
+      shell: bash
+      run: |
+        just install
+        moon version --all
+        moon update
