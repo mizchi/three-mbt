@@ -1,0 +1,61 @@
+// Generated file, DON'T EDIT IT
+package "mizchi/three-viewer/addons"
+
+import {
+  "moonbitlang/async/js_async",
+}
+
+// Values
+pub fn ascii_frame() -> String
+
+pub fn baked_probes() -> FixedArray[Bytes]
+
+pub fn camera_controls(String) -> (Double) -> FixedArray[Double]
+
+pub fn cascaded_shadows() -> FixedArray[Bytes]
+
+pub fn dom_renderers() -> Unit
+
+pub fn drag_controls() -> () -> (FixedArray[String], FixedArray[Double])
+
+pub fn effect_frame(String) -> Bytes
+
+pub fn filtered_frame(String) -> Bytes
+
+pub fn gpu_computation() -> FixedArray[FixedArray[Double]]
+
+pub fn gpu_computation_errors() -> FixedArray[String]
+
+pub fn hdr_cube(String) -> @js_async.Promise[Bytes]
+
+pub fn html_panel() -> () -> (FixedArray[Int32], FixedArray[Double], String)
+
+pub fn load_texture(String, String) -> @js_async.Promise[String]
+
+pub fn masked_frames() -> FixedArray[Bytes]
+
+pub fn md2_character(String, (FixedArray[String]) -> Unit) -> Unit
+
+pub fn object_frame(String) -> Bytes
+
+pub fn parse_document(String, Bytes) -> Int32
+
+pub fn progressive_light_map() -> FixedArray[Double]
+
+pub fn publish_catalog() -> Unit
+
+pub fn saved_frame() -> Bytes
+
+pub fn scene_pass_frame(String) -> Bytes
+
+pub fn view_helper() -> Bytes
+
+pub fn volume_slice() -> FixedArray[Bytes]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

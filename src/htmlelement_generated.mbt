@@ -3,3 +3,69 @@
 ///|
 #external
 pub type HtmlElement
+
+///|
+pub extern "js" fn HtmlElement::append_to_body(self : HtmlElement) -> Unit =
+  #| (self) => { document.body.append(self); }
+
+///|
+pub extern "js" fn HtmlElement::append(
+  self : HtmlElement,
+  child : HtmlElement,
+) -> Unit =
+  #| (self, child) => { self.append(child); }
+
+///|
+pub extern "js" fn HtmlElement::remove(self : HtmlElement) -> Unit =
+  #| (self) => { self.remove(); }
+
+///|
+pub extern "js" fn HtmlElement::text_content(self : HtmlElement) -> String =
+  #| (self) => self.textContent
+
+///|
+pub extern "js" fn HtmlElement::set_text_content(
+  self : HtmlElement,
+  text : String,
+) -> Unit =
+  #| (self, text) => { self.textContent = text; }
+
+///|
+extern "js" fn HtmlElement::ffi_attribute(
+  self : HtmlElement,
+  name : String,
+) -> Nullable[String] =
+  #| (self, name) => self.getAttribute(name)
+
+///|
+pub fn HtmlElement::attribute(self : HtmlElement, name : String) -> String? {
+  self.ffi_attribute(name).to_option()
+}
+
+///|
+pub extern "js" fn HtmlElement::set_attribute(
+  self : HtmlElement,
+  name : String,
+  value : String,
+) -> Unit =
+  #| (self, name, value) => { self.setAttribute(name, value); }
+
+///|
+/// Replaces the inline style. CSS renderers write transform and display themselves.
+pub extern "js" fn HtmlElement::set_css_text(
+  self : HtmlElement,
+  css : String,
+) -> Unit =
+  #| (self, css) => { self.style.cssText = css; }
+
+///|
+pub extern "js" fn HtmlElement::is_connected(self : HtmlElement) -> Bool =
+  #| (self) => self.isConnected
+
+///|
+#module("@mizchi/three-mbt/addon-views")
+pub extern "js" fn HtmlElement::on_event(
+  self : HtmlElement,
+  kind : String,
+  callback : () -> Unit,
+) -> EventSubscription = "HtmlElement_on_event"

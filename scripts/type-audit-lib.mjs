@@ -155,3 +155,51 @@ export function inheritedBinding(name, key, basesByName, coverage, reachable) {
  }
  return null;
 }
+
+// Exported names of an ES module, without evaluating it: add-ons may need a DOM.
+export function runtimeExports(text) {
+ const source = ts.createSourceFile('module.js', text, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+ return source.statements.flatMap(node => {
+  if (ts.isExportDeclaration(node)) return node.exportClause && ts.isNamedExports(node.exportClause) ? node.exportClause.elements.map(element => element.name.text) : [];
+  if (ts.isExportAssignment(node)) return ['default'];
+  if (!node.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) return [];
+  return ts.isVariableStatement(node) ? node.declarationList.declarations.map(d => d.name.getText(source)) : [node.name?.text ?? 'default'];
+ });
+}
+
+// Add-on module → names that a companion module imports from it.
+export function addonImports(texts) {
+ const imports = new Map();
+ for (const text of texts) for (const [, clause, path] of text.matchAll(/import\s*(\{[^}]+\}|\*\s*as\s+\w+)\s*from\s*['"]three\/addons\/([^'"]+)\.js['"]/g)) {
+  const names = imports.get(path) ?? new Set();
+  imports.set(path, names);
+  for (const name of clause.startsWith('*') ? ['*'] : clause.slice(1, -1).split(',').map(part => part.trim().split(/\s+as\s+/)[0])) if (name) names.add(name);
+ }
+ return imports;
+}
+
+// Sorts every add-on module and export into bound, excluded with a reason, or
+// missing. Rules that match nothing, or something that is bound, are stale.
+export function moduleCoverage(modules, imports, claimed, fileRules, exportRules) {
+ const used = new Set();
+ const reasonFor = (rules, matches) => {
+  for (const rule of rules) for (const pattern of rule.patterns) if (matches(pattern)) { used.add(`${rule.id} ${pattern}`); return rule.id; }
+  return null;
+ };
+ const result = modules.map(({ path, exports }) => {
+  const names = imports.get(path);
+  if (!names && !claimed.has(path)) {
+   const exclusion = reasonFor(fileRules, pattern => pattern.endsWith('/') ? path.startsWith(pattern) : pattern === path);
+   return { path, status: exclusion ? 'excluded' : 'missing', ...(exclusion && { exclusion }) };
+  }
+  for (const name of names ?? []) if (name !== '*' && !exports.includes(name)) throw Error(`three/addons/${path}.js has no export ${name}`);
+  const rest = exports.filter(name => !names?.has(name) && !names?.has('*') && !claimed.get(path)?.has(name)).map(name => {
+   const exclusion = reasonFor(exportRules, pattern => pattern === `${path}#${name}`);
+   return { name, status: exclusion ? 'excluded' : 'missing', ...(exclusion && { exclusion }) };
+  });
+  return { path, status: 'bound', ...(rest.length && { exports: rest }) };
+ });
+ const stale = [...fileRules, ...exportRules].flatMap(rule => rule.patterns.map(pattern => `${rule.id} ${pattern}`)).filter(key => !used.has(key));
+ if (stale.length) throw Error(`Stale add-on exclusion in type-audit-scope.mjs: ${stale.join(', ')}`);
+ return result;
+}

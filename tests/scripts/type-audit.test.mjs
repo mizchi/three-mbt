@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseDeclarations, bindingCoverage } from '../../scripts/type-audit-lib.mjs';
+import { addonImports, bindingCoverage, moduleCoverage, parseDeclarations, runtimeExports } from '../../scripts/type-audit-lib.mjs';
 test('audit preserves overloads and distinguishes static/instance members', () => {
  const declarations = parseDeclarations('export class Example { constructor(x?: number); foo(x: number): this; foo(x: string): this; static foo(): void; value: number; readonly id: number; private secret: string; protected hidden(): void; _internal(): void; }','example.d.ts');
  const item = declarations[0];
@@ -93,4 +93,23 @@ test('factory bindings can name a static upstream member', () => {
  const coverage = bindingCoverage([{type:'Clip',factory:{name:'Clip'},factories:[{name:'from_json',upstream:'static parse'}],methods:[]}]);
  assert.deepEqual(coverage.get('Clip').get('static parse').bindings,['from_json']);
  assert.deepEqual(coverage.get('Clip').get('constructor').bindings,['Clip']);
+});
+test('runtime exports list declarations, lists and defaults', () => {
+ assert.deepEqual(runtimeExports('export class A {}\nexport function b() {}\nexport const c = 1, d = 2;\nclass E {}\nexport { E, E as F };\nexport default E;\nexport * as all from "./x.js";'), ['A', 'b', 'c', 'd', 'E', 'F', 'default']);
+});
+test('add-on imports keep upstream names and namespaces per module', () => {
+ const imports = addonImports(["import { A, B as C } from 'three/addons/x/One.js';\nimport * as Two from 'three/addons/Two.js';\nimport { D } from 'three';", "import { D } from 'three/addons/x/One.js';"]);
+ assert.deepEqual([...imports].map(([path, names]) => [path, [...names]]), [['x/One', ['A', 'B', 'D']], ['Two', ['*']]]);
+});
+test('module coverage needs a binding or a reason for every add-on and export', () => {
+ const modules = [{ path: 'a/Bound', exports: ['A', 'Helper', 'Extra'] }, { path: 'libs/x', exports: ['X'] }, { path: 'New', exports: ['New'] }];
+ const cover = (imports, fileRules, exportRules) => moduleCoverage(modules, new Map(imports), new Map(), fileRules, exportRules);
+ const libs = { id: 'third-party', patterns: ['libs/'] }, helper = { id: 'internal', patterns: ['a/Bound#Helper'] };
+ assert.deepEqual(cover([['a/Bound', new Set(['A'])]], [libs], [helper]), [
+  { path: 'a/Bound', status: 'bound', exports: [{ name: 'Helper', status: 'excluded', exclusion: 'internal' }, { name: 'Extra', status: 'missing' }] },
+  { path: 'libs/x', status: 'excluded', exclusion: 'third-party' },
+  { path: 'New', status: 'missing' },
+ ]);
+ assert.throws(() => cover([['a/Bound', new Set(['Gone'])]], [libs], [helper]), /no export Gone/);
+ assert.throws(() => cover([['a/Bound', new Set(['A', 'Helper'])]], [libs], [helper]), /Stale add-on exclusion.*a\/Bound#Helper/);
 });

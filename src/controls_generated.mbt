@@ -52,3 +52,11 @@ pub extern "js" fn Controls::update(
   delta_seconds : Double,
 ) -> Unit =
   #| (self, delta_seconds) => { self.update(delta_seconds); }
+
+///|
+/// Listens on an element that is not a canvas, such as the one of a CSS or SVG renderer.
+pub extern "js" fn Controls::connect_element(
+  self : Controls,
+  element : HtmlElement,
+) -> Unit =
+  #| (self, element) => self.connect(element)

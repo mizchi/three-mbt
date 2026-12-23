@@ -21,7 +21,7 @@ export const assetExtra=[
   ...rw('animate_bone_positions','Bool','animateBonePositions'),...rw('animate_bone_rotations','Bool','animateBoneRotations'),
  ]),
  cls('BVHResult','',[p('skeleton','Skeleton'),p('clip','AnimationClip')],{factory:null}),
- addon('EXRExportOptions','',[...rw('data_type','HDRDataType','type')]),
+ addon('EXRExportOptions','',[...rw('data_type','HDRDataType','type'),...rw('compression','EXRCompression')]),
  addon('EXRExporter','',[
   {...m('export_texture','texture : DataTexture, options : EXRExportOptions','Bytes','parse'),throws:'ExportError',async:true},
   {...m('export_target','renderer : WebGLRenderer, target : WebGLRenderTarget, options : EXRExportOptions','Bytes','parse'),throws:'ExportError',async:true},

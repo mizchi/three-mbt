@@ -1,5 +1,5 @@
 // Retain the exact listener identity; releasing a subscription is idempotent.
-function subscribe(target, type, listener) {
+export function subscribe(target, type, listener) {
   target.addEventListener(type, listener);
   return () => {
     if (target === null) return;
