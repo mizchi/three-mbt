@@ -1,18 +1,20 @@
-import {Group,Mesh,Color,BufferGeometry} from 'three';
+import {Mesh,Color,BufferGeometry} from 'three';
 import * as SceneUtils from 'three/addons/utils/SceneUtils.js';
 import {UVsDebug} from 'three/addons/utils/UVsDebug.js';
 import {batchInstanceIds,batchGeometry,meshesFromBatch} from './batch-expand.js';
+import {copyDrawSettings,groupLike} from './mesh-settings.js';
 
 function meshesFromInstances(source) {
- const group=new Group().copy(source,false);
+ if(source.instanceColor&&[source.material].flat().some(material=>!material.color))throw new TypeError('Instance colors require a color-based material');
+ const group=groupLike(source);
  for(let i=0;i<source.count;i++) {
   let material=source.material;
   if(source.instanceColor) {
    const color=new Color();source.getColorAt(i,color);
-   const tint=m=>{const copy=m.clone();if(!copy.color)throw new TypeError('Instance colors require a color-based material');copy.color.multiply(color);return copy;};
+   const tint=m=>{const copy=m.clone();copy.color.multiply(color);return copy;};
    material=Array.isArray(material)?material.map(tint):tint(material);
   }
-  const mesh=new Mesh(source.geometry,material);
+  const mesh=copyDrawSettings(new Mesh(source.geometry,material),source);
   source.getMatrixAt(i,mesh.matrix);
   mesh.matrix.decompose(mesh.position,mesh.quaternion,mesh.scale);
   mesh.matrixAutoUpdate=false;
@@ -25,7 +27,7 @@ function meshesFromInstances(source) {
 
 function meshesFromMaterials(source) {
  if(source.isSkinnedMesh||source.isInstancedMesh||source.isBatchedMesh)throw new TypeError('Bake or expand dynamic meshes first');
- const group=new Group().copy(source,false),input=source.geometry;
+ const group=groupLike(source),input=source.geometry;
  const count=input.index?.count??input.getAttribute('position')?.count??0;
  const ranges=Array.isArray(source.material)?input.groups:[{start:0,count,materialIndex:0}];
  for(const range of ranges) {
@@ -37,7 +39,7 @@ function meshesFromMaterials(source) {
   const geometry=new BufferGeometry().copy(input);
   geometry.clearGroups();geometry.setDrawRange(0,Infinity);
   geometry.setIndex(Array.from({length:end-start},(_,i)=>input.index?input.index.getX(start+i):start+i));
-  const mesh=new Mesh(geometry,material);
+  const mesh=copyDrawSettings(new Mesh(geometry,material),source);
   if(source.morphTargetInfluences)mesh.morphTargetInfluences=source.morphTargetInfluences.slice();
   group.add(mesh);
  }

@@ -1,4 +1,5 @@
-import {BufferGeometry,BufferAttribute,Group,Mesh,Vector4,Color} from 'three';
+import {BufferGeometry,BufferAttribute,Mesh,Vector4,Color} from 'three';
+import {copyDrawSettings,groupLike} from './mesh-settings.js';
 
 export function batchInstanceIds(batch) {
   const ids=[];
@@ -30,7 +31,7 @@ export function batchGeometry(batch,id) {
 
 export function meshesFromBatch(batch,onlyVisible) {
   if(Array.isArray(batch.material))throw new TypeError('A single batch material is required');
-  const group=new Group().copy(batch,false);
+  const group=groupLike(batch);
   const geometries=[],materials=[];
   try {
     for(const id of batchInstanceIds(batch)) {
@@ -42,9 +43,8 @@ export function meshesFromBatch(batch,onlyVisible) {
       if(material.color)material.color.multiply(new Color(tint.x,tint.y,tint.z));
       else if(tint.x!==1||tint.y!==1||tint.z!==1)throw new TypeError('Instance tint requires a color-based material');
       material.opacity*=tint.w;
-      const mesh=new Mesh(geometry,material);
-      mesh.visible=visible;mesh.castShadow=batch.castShadow;mesh.receiveShadow=batch.receiveShadow;
-      mesh.layers.mask=batch.layers.mask;mesh.renderOrder=batch.renderOrder;mesh.frustumCulled=batch.frustumCulled;
+      const mesh=copyDrawSettings(new Mesh(geometry,material),batch);
+      mesh.visible=visible;
       batch.getMatrixAt(id,mesh.matrix);
       mesh.matrix.decompose(mesh.position,mesh.quaternion,mesh.scale);mesh.matrixAutoUpdate=false;
       group.add(mesh);
