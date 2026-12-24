@@ -1,5 +1,5 @@
 import { Vector3, Matrix4, BufferGeometry, Mesh, Group, Float32BufferAttribute, DataUtils, HalfFloatType, LinearFilter, RepeatWrapping } from 'three';
-import { copyDrawSettings } from './mesh-settings.js';
+import { copyDrawSettings, inheritedGroupOrder } from './mesh-settings.js';
 
 // Match CurveModifier's WebGL shader, including half-float quantization and
 // linear filtering at texel centers. Sampling the curve directly would differ
@@ -122,5 +122,5 @@ export const bakeMeshHierarchy=checked(root=>{
     for(const child of node.children) output.add(visit(child));
     return output;
   }
-  const group=new Group();group.add(visit(root,true));group.updateMatrixWorld(true);return group;
+  const group=new Group();group.renderOrder=inheritedGroupOrder(root);group.add(visit(root,true));group.updateMatrixWorld(true);return group;
 });

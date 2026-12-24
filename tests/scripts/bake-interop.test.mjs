@@ -31,5 +31,6 @@ test('baked hierarchies keep the shadow and drawing-order settings of every mesh
  const [baked]=result.value.children,[child,empty]=baked.children;
  assert.equal(baked.renderOrder,3);assert.equal(baked.castShadow,false);assert.equal(baked.frustumCulled,true);
  assert.equal(child.castShadow,true);assert.equal(child.receiveShadow,true);assert.equal(child.renderOrder,5);assert.equal(child.frustumCulled,false);
- assert.equal(empty.renderOrder,0);
+ assert.equal(empty.renderOrder,3);assert.equal(result.value.renderOrder,0);
+ const nested=bakeMeshHierarchy(plain);assert.equal(nested.value.renderOrder,3);assert.equal(nested.value.children[0].renderOrder,3);
 });
