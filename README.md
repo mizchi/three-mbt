@@ -1234,7 +1234,7 @@ and preserves morph weights. It leaves source indices, groups, and attributes un
 Single-material input also returns a Group. Bake skinned/batched meshes first.
 
 These operations process one mesh, not its child nodes. The returned Group preserves
-the source's local transform; attach it under the same parent to preserve placement.
+the source's local transform; attach it under the same parent to preserve placement and drawing order.
 `multi_material_object` creates one overlapping mesh per material, sharing geometry.
 `sort_instances` sorts instance data in place with an index comparator.
 

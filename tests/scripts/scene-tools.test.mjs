@@ -29,6 +29,22 @@ test('expanded meshes keep the shadow, layer and drawing-order settings of their
   for(const mesh of group.children)assert.deepEqual(drawing(mesh),expected);
  }
 });
+test('expanded meshes keep the sorting group of a source inside an ordered group',()=>{
+ const geometry=new T.BoxGeometry(),material=new T.MeshBasicMaterial();
+ const batch=new T.BatchedMesh(1,24,36,material);batch.addInstance(batch.addGeometry(geometry));
+ const tools=sceneUtils();
+ for(const [source,expand] of [
+  [new T.InstancedMesh(geometry,material,1),tools.meshesFromInstances],
+  [new T.Mesh(geometry,material),tools.meshesFromMaterials],
+  [batch,mesh=>tools.meshesFromBatch(mesh,false)],
+ ]) {
+  // The nearest Group decides, also through objects that are not groups.
+  const outer=new T.Group(),inner=new T.Group(),plain=new T.Object3D();
+  outer.renderOrder=9;inner.renderOrder=5;outer.add(inner);inner.add(plain);plain.add(source);source.renderOrder=2;
+  const group=expand(source);
+  assert.equal(group.renderOrder,5);assert.equal(group.children[0].renderOrder,2);
+ }
+});
 test('instance expansion rejects untintable materials before cloning any',()=>{
  const tinted=new T.MeshBasicMaterial(),untintable=new T.MeshNormalMaterial();let clones=0;
  tinted.clone=()=>{clones++;return new T.MeshBasicMaterial();};
