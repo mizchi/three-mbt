@@ -11016,13 +11016,11 @@ pub fn Skeleton::calculate_inverses(Self) -> Unit
 pub fn Skeleton::clone(Self) -> Self
 pub fn Skeleton::compute_bone_texture(Self) -> Self
 pub fn Skeleton::dispose(Self) -> Unit
-pub fn Skeleton::frame(Self) -> Int32
 pub fn Skeleton::from_json(Self, @json.Json, FixedArray[Bone]) -> Self raise SerializationError
 pub fn Skeleton::from_json_string(Self, String, FixedArray[Bone]) -> Self raise SerializationError
 pub fn Skeleton::get_bone_by_name(Self, String) -> Bone?
 pub fn Skeleton::init(Self) -> Unit
 pub fn Skeleton::pose(Self) -> Unit
-pub fn Skeleton::set_frame(Self, Int32) -> Unit
 pub fn Skeleton::to_json(Self) -> @json.Json raise SerializationError
 pub fn Skeleton::to_json_string(Self) -> String raise SerializationError
 pub fn Skeleton::update(Self) -> Unit

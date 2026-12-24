@@ -54,7 +54,7 @@ export function extendSurfaces(bindings) {
   add('LightShadow', [...rw('intensity', 'Double'), p('matrix', 'Matrix4'),
     call('getViewportCount', '', 'Int'), call('getFrustum', '', 'Frustum'), call('updateMatrices', 'light : Light'), call('getViewport', 'index : Int', 'Vector4'), call('getFrameExtents', '', 'Vector2'),
     m('copy', 'source : LightShadow', 'LightShadow'), m('clone', '', 'LightShadow')]);
-  add('Skeleton', [p('uuid', 'String'), ...rw('frame', 'Int'), expr('bone_inverses', '', 'FixedArray[Matrix4]', 'self.boneInverses.slice()'),
+  add('Skeleton', [p('uuid', 'String'), expr('bone_inverses', '', 'FixedArray[Matrix4]', 'self.boneInverses.slice()'),
     nullable('bone_matrices', '', 'FixedArray[Double]', 'self.boneMatrices ? Array.from(self.boneMatrices) : null'), nullable('bone_texture', '', 'DataTexture', 'self.boneTexture'),
     m('init'), call('calculateInverses'), call('computeBoneTexture', '', 'Skeleton'), m('clone', '', 'Skeleton')]);
   add('SkinnedMesh', [p('bind_matrix', 'Matrix4', 'bindMatrix'), p('bind_matrix_inverse', 'Matrix4', 'bindMatrixInverse'),

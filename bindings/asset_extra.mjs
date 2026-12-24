@@ -14,7 +14,7 @@ export const assetExtra=[
  cls('ColladaResult','',[p('scene','Object3D'),expr('animations','','FixedArray[AnimationClip]','self.scene.animations.slice()')],{factory:null}),
  addon('Rhino3dmLoader','',[upcast('loader','Loader'),load('Object3D'),
   {...expr('parse','data : Bytes','Object3D',`new Promise((resolve,reject)=>self.parse(${bytes},resolve,reject))`),throws:'LoadError',async:true},
-  m('set_library_path','path : String','Rhino3dmLoader','setLibraryPath'),m('set_worker_limit','count : Int','Rhino3dmLoader','setWorkerLimit'),m('dispose','','Rhino3dmLoader'),
+  m('set_library_path','path : String','Rhino3dmLoader','setLibraryPath'),m('set_worker_limit','count : Int','Rhino3dmLoader','setWorkerLimit'),expr('dispose','','Rhino3dmLoader','(self.dispose(), self)'),
  ]),
  addon('BVHLoader','',[upcast('loader','Loader'),load('BVHResult'),
   {...m('parse','text : String','BVHResult'),throws:'LoadError'},

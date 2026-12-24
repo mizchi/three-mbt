@@ -218,6 +218,6 @@ pub extern "js" fn Octree::calc_box(self : Octree) -> Octree =
   #| (self) => self.calcBox()
 
 ///|
-/// build() starts at level 0.
+/// build() starts at level 0. Does nothing before calc_box().
 pub extern "js" fn Octree::split(self : Octree, level : Int32) -> Octree =
-  #| (self, level) => self.split(level)
+  #| (self, level) => self.split(level) ?? self

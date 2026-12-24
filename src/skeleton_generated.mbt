@@ -41,14 +41,6 @@ pub extern "js" fn Skeleton::uuid(self : Skeleton) -> String =
   #| (self) => self.uuid
 
 ///|
-pub extern "js" fn Skeleton::frame(self : Skeleton) -> Int32 =
-  #| (self) => self.frame
-
-///|
-pub extern "js" fn Skeleton::set_frame(self : Skeleton, value : Int32) -> Unit =
-  #| (self, value) => { self.frame = value; }
-
-///|
 pub extern "js" fn Skeleton::bone_inverses(
   self : Skeleton,
 ) -> FixedArray[Matrix4] =

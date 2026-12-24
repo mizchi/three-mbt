@@ -69,4 +69,4 @@ pub extern "js" fn Rhino3dmLoader::set_worker_limit(
 pub extern "js" fn Rhino3dmLoader::dispose(
   self : Rhino3dmLoader,
 ) -> Rhino3dmLoader =
-  #| (self) => self.dispose()
+  #| (self) => (self.dispose(), self)

@@ -6,7 +6,7 @@ Runtime-exported WebGL core classes, existing core facades and every examples/js
 
 Mapped means at least one typed facade/overload exists, not full signature compatibility or both getter and setter coverage; a qualified binding name means another type or an equivalent function serves the member. Inherited means a subclass redeclares a member that a base facade binds and an as_*() conversion reaches. Excluded means deliberately unbound, for the stated reason. Partial means an indirect reference was detected. Unavailable means a math method declared in the types is absent from the pinned runtime. Namespace counts are separate. Other functions, constants, interfaces and structural option objects are inventoried in otherExports, outside class-member counts.
 
-Classes with bindings: 419/421. Member names: 3350 mapped, 90 inherited, 28 partial, 0 missing, 523 excluded, 7 unavailable.
+Classes with bindings: 419/421. Member names: 3349 mapped, 90 inherited, 28 partial, 0 missing, 524 excluded, 7 unavailable.
 
 Run `just audit-api` to regenerate; `just check` rejects stale reports. Signatures, source locations, excluded classes and other exported contracts: [type-audit.json](type-audit.json).
 
@@ -53,7 +53,7 @@ Run `just audit-api` to regenerate; `just check` rejects stale reports. Signatur
 | WebXR is outside the binding scope. | 4 |
 | Deprecated by three.js. Use `Timer` for `Clock`. | 12 |
 | Base-class constructor. Construct a concrete type. | 6 |
-| Declared in the types but private or absent in the r185 runtime. | 37 |
+| Declared in the types but private or absent in the r185 runtime. | 38 |
 | Internal state of the WebGL renderer. | 8 |
 | Internal targets, materials and steps of a post-processing pass. The settings and outputs are bound. | 172 |
 | Intermediate stage or state of a loader, parser or exporter. The complete operation is bound. | 69 |
@@ -418,7 +418,7 @@ Run `just audit-api` to regenerate; `just check` rejects stale reports. Signatur
 | ShapeUtils | 3 | 0 | 0 | 0 | 0 | 0 |
 | SimplexNoise | 4 | 0 | 0 | 0 | 3 | 0 |
 | SimplifyModifier | 2 | 0 | 0 | 0 | 0 | 0 |
-| Skeleton | 17 | 0 | 0 | 0 | 0 | 0 |
+| Skeleton | 16 | 0 | 0 | 0 | 1 | 0 |
 | SkeletonHelper | 5 | 0 | 0 | 0 | 1 | 0 |
 | SkinnedMesh | 14 | 1 | 0 | 0 | 1 | 0 |
 | Sky | 2 | 1 | 0 | 0 | 1 | 0 |
@@ -872,6 +872,10 @@ Members without a label are missing. Excluded and inherited members are listed i
 ### SimplexNoise
 
 `dot` (excluded: not-at-runtime), `dot3` (excluded: not-at-runtime), `dot4` (excluded: not-at-runtime)
+
+### Skeleton
+
+`frame` (excluded: not-at-runtime)
 
 ### Sky
 
