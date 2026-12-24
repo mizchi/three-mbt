@@ -80,7 +80,7 @@ export const exclusions = [
     Light: 'constructor', LightShadow: 'constructor', Loader: 'constructor', Material: 'constructor' } },
   { id: 'not-at-runtime', reason: 'Declared in the types but private or absent in the r185 runtime.', members: { Capsule: 'checkAABBAxis',
     MeshSurfaceSampler: 'binarySearch sampleFace', SelectionHelper: 'pointBottomRight pointTopLeft startPoint onSelectStart onSelectMove onSelectOver',
-    SimplexNoise: 'dot dot3 dot4', UnrealBloomPass: 'needsUpdate', LineSegments2: 'resolution', ReflectorForSSRPass: 'options renderTarget', SSAOPass: 'dipose',
+    SimplexNoise: 'dot dot3 dot4', Skeleton: 'frame', UnrealBloomPass: 'needsUpdate', LineSegments2: 'resolution', ReflectorForSSRPass: 'options renderTarget', SSAOPass: 'dipose',
     MarchingCubes: 'hasPositions hasNormals hasColors hasUvs begin end render generateGeometry generateBufferGeometry',
     OutlineEffect: 'domElement shadowMap clear getPixelRatio getSize setRenderTarget setPixelRatio setScissor setScissorTest setViewport',
     WebGL: 'static.getErrorMessage' } },

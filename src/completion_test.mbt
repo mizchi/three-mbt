@@ -70,3 +70,13 @@ test "OBJ and MTL export use stable material names and texture paths" {
   near(restored.color().r(), 1)
   near(restored.color().g(), 0)
 }
+
+///|
+test "chainable cleanup and octree methods return their receiver" {
+  let loader = @three.Rhino3dmLoader()
+  loader.dispose().as_loader().set_path("models/") |> ignore
+  assert_eq(loader.as_loader().path(), "models/")
+  // Without triangles there is no bounding box to split.
+  let tree = @three.Octree().split(0)
+  assert_true(tree.box() is None)
+}

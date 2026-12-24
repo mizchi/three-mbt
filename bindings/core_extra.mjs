@@ -192,7 +192,7 @@ export function extendCoreExtra(bindings) {
   add('Interpolant', [documented('Boundary behavior of smooth interpolation; other interpolants ignore it.', expr('set_endings', 'start : InterpolationEnding, end : InterpolationEnding', 'Unit',
     '{ self.settings = { endingStart: start, endingEnd: end }; }'))]);
   add('Line2', [...rw('geometry', 'LineGeometry'), ...rw('material', 'LineMaterial')]);
-  add('Octree', [call('calcBox', '', 'Octree'), documented('build() starts at level 0.', call('split', 'level : Int', 'Octree'))]);
+  add('Octree', [call('calcBox', '', 'Octree'), documented('build() starts at level 0. Does nothing before calc_box().', expr('split', 'level : Int', 'Octree', 'self.split(level) ?? self'))]);
   // Assignable properties whose getters alone were bound.
   const setters = (type, properties) => add(type, properties.map(([name, value, js = name]) => rw(name, value, js)[1]));
   for (const type of ['BufferGeometry', 'BatchedMesh', 'InstancedMesh', 'SkinnedMesh']) add(type, [

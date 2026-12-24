@@ -8,11 +8,11 @@
   "counts": {
     "classes": 421,
     "boundClasses": 419,
-    "mapped": 3350,
+    "mapped": 3349,
     "inherited": 90,
     "partial": 28,
     "missing": 0,
-    "excluded": 523,
+    "excluded": 524,
     "unavailable": 7
   },
   "addons": {
@@ -379,7 +379,7 @@
     {
       "id": "not-at-runtime",
       "reason": "Declared in the types but private or absent in the r185 runtime.",
-      "members": 37
+      "members": 38
     },
     {
       "id": "renderer-internal",
@@ -56075,11 +56075,9 @@
           ],
           "line": 71,
           "runtimePresent": null,
-          "status": "mapped",
-          "bindings": [
-            "frame",
-            "set_frame"
-          ]
+          "status": "excluded",
+          "exclusion": "not-at-runtime",
+          "bindings": []
         },
         {
           "key": "init",
