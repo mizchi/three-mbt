@@ -2060,7 +2060,8 @@ video.play()
 Video elements default to muted, inline playback and anonymous CORS.
 `ready()`, `play()`, and `seek(seconds)` raise MediaError on failure. Seek times must be finite
 and within the video duration. Serve seekable videos with HTTP Range support.
-After seeking a paused video, call `mark_needs_update()` to upload the selected frame.
+`seek()` returns once the frame at the new time can be uploaded. After seeking a paused video, call
+`mark_needs_update()` to upload it.
 VideoTexture otherwise follows three.js frame callbacks. `looping`, `muted`, and `volume` are configurable.
 Dispose the texture and video when finished; complete pending media operations before disposing the video.
 
