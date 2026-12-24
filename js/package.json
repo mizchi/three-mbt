@@ -70,6 +70,7 @@
     "obj-mtl.js",
     "scene-tools.js",
     "batch-expand.js",
+    "mesh-settings.js",
     "rigging.js",
     "asset-extra.js",
     "render-extra.js",

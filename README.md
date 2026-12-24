@@ -1226,6 +1226,7 @@ uv_canvas.append_to_body()
 ```
 
 Instance expansion preserves per-instance transforms, colors, and morph weights.
+Both operations copy shadow flags, layers, render order, and frustum culling to every mesh.
 Geometry remains shared. Materials are shared unless instance colors require cloned
 materials; dispose those clones separately. Material-group decomposition creates
 independent geometries with shared materials, respects triangle-aligned draw ranges,
@@ -1896,7 +1897,8 @@ Evaluate the animation mixer before calling it to capture the desired frame.
 Group. Its first child preserves the input root's world transform; descendants retain
 local transforms. Non-mesh nodes become transform groups, including bone attachment
 nodes. Matrices are frozen with `matrix_auto_update = false`; enable automatic updates
-before editing position/rotation/scale. Materials and textures remain shared with the
+before editing position/rotation/scale. Visibility, layers, shadow flags, render order,
+and frustum culling are kept. Materials and textures remain shared with the
 source, while output geometries are independently owned and must be disposed.
 
 InstancedMesh and BatchedMesh inputs are rejected with `ModelingError`. These methods

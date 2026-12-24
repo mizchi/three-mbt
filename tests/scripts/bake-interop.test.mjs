@@ -23,3 +23,13 @@ test('baking freezes morph positions and bone normals while preserving hierarchy
  assert.equal(hierarchy.value.children[0].position.x,3);assert.equal(hierarchy.value.children[0].children[0].isSkinnedMesh,undefined);
  assert.equal(mesh.morphTargetInfluences[0],0.5);assert.equal(geometry.getAttribute('position').getZ(0),0);
 });
+
+test('baked hierarchies keep the shadow and drawing-order settings of every mesh', () => {
+ const root=new T.Group(),plain=new T.Object3D(),mesh=new T.Mesh(new T.BoxGeometry(),new T.MeshStandardMaterial());root.add(mesh,plain);
+ root.renderOrder=3;plain.renderOrder=4;mesh.castShadow=mesh.receiveShadow=true;mesh.renderOrder=5;mesh.frustumCulled=false;
+ const result=bakeMeshHierarchy(root);assert.equal(result.ok,true,result.error);
+ const [baked]=result.value.children,[child,empty]=baked.children;
+ assert.equal(baked.renderOrder,3);assert.equal(baked.castShadow,false);assert.equal(baked.frustumCulled,true);
+ assert.equal(child.castShadow,true);assert.equal(child.receiveShadow,true);assert.equal(child.renderOrder,5);assert.equal(child.frustumCulled,false);
+ assert.equal(empty.renderOrder,0);
+});
